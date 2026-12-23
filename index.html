@@ -158,6 +158,11 @@ body.desk #view:not(:fullscreen) #big{display:none}
 .vers{display:flex;flex-wrap:wrap;gap:4px}
 .vers button{min-width:36px;padding:6px 8px}
 .vers button[aria-pressed=true]{background:var(--solid);color:var(--onsolid)}
+#modes{width:128px;flex:none}#tuneField,#sayField{margin-top:8px}#tuneField label,#sayField label{justify-content:flex-start;gap:8px;margin:0}#boomField[hidden],#tuneField[hidden],#sayField[hidden]{display:none}
+body.desk.easy :is(#askCams,#cutBack,#stepBack,#stepNext,#cutNext,#freeze,#mark,#showKeys,#tools .cut .bar,#tools .cut label){display:none}
+body.easy :is(#at-freeze,#at-mark){display:none}body.desk .media{cursor:grab}#carry{position:fixed;left:0;top:0;z-index:30;width:96px;pointer-events:none;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0c152999}#carry canvas{display:block;width:100%;height:60px;object-fit:cover}#carry span{display:block;padding:6px 8px;background:var(--raised);color:var(--text);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap .out{display:none;grid-column:2;justify-self:start;padding:4px 8px;margin:0 0 6px;font-size:12px;background:none;color:var(--dim)}.cap.on .out{display:block}.cap .out:hover:not(:disabled){color:var(--text)}
+#expMore{margin-top:4px}#expMore summary{padding:8px 0}
 #makeBar{position:sticky;bottom:-16px;margin:0 -16px -16px;padding:16px;background:var(--bg)}
 #make{width:100%;padding:10px}
 @keyframes rise{from{opacity:0;transform:translateY(5px)}}
@@ -253,7 +258,7 @@ dialog{max-height:calc(100vh - 32px);overflow:auto}
 #ph{position:absolute;top:0;bottom:0;left:0;will-change:transform;width:3px;margin-left:-1.5px;background:var(--coral);pointer-events:none;z-index:3;box-shadow:0 0 0 1px #14213d80}
 #ph::before{content:"";position:absolute;top:0;left:-5px;border:6.5px solid transparent;border-top:10px solid var(--coral)}
 
-#toast{position:fixed;inset:60px auto auto 50%;margin:0;border:0;overflow:visible;background:var(--cream);color:var(--navy);padding:12px 16px;border-radius:12px;width:max-content;max-width:min(520px,calc(100vw - 40px));z-index:20;box-shadow:0 8px 30px #0c152966}
+#toast{position:fixed;inset:auto auto 16px 50%;cursor:default;margin:0;border:0;overflow:visible;background:var(--cream);color:var(--navy);padding:12px 16px;border-radius:12px;width:max-content;max-width:min(520px,calc(100vw - 40px));z-index:20;box-shadow:0 8px 30px #0c152966}
 dialog{background:var(--bg);color:var(--text);border:0;border-radius:12px;padding:24px;width:410px;box-shadow:0 0 0 1px var(--line),0 24px 60px #0c152966}
 dialog h2{font-size:20px;line-height:24px;letter-spacing:-.01em;margin-bottom:8px}
 dialog video{display:block;max-width:100%;max-height:46vh;margin:16px auto;border-radius:8px;background:#000}
@@ -298,7 +303,7 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   #bin section{border:0;padding-top:0}body[data-sheet=bin] #bin section:not(:first-of-type),body[data-sheet=sound] #bin section:first-of-type{display:none}
   .media{grid-template-columns:64px minmax(0,1fr)}.media canvas,.media .ph{width:64px;height:44px}
   #more .field{margin-top:12px}#more input:not([type=checkbox]){width:100%;max-width:none;min-height:44px;padding:8px 12px;background:var(--raised);border:0;border-radius:8px}#more .both button,#more select{width:100%;margin:0;min-height:44px;background-color:var(--raised);border-radius:8px}#more .grab button{width:auto;min-height:0;background:var(--solid)}#more .both button,#more .both .wide{display:block}#more .both .long,#more #at-snap .long{display:inline}#more #at-snap label{justify-content:flex-start}#more .both{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#more label{margin:0;gap:8px;display:flex;align-items:center;min-height:40px}
-  #big{display:none}#toast{top:calc(60px + env(safe-area-inset-top,0px))}#mic{top:12px}
+  #big{display:none}#toast{inset:calc(60px + env(safe-area-inset-top,0px)) auto auto 50%}#mic{top:12px}
   dialog,#caps,#cams,#exp,#keys{width:min(500px,calc(100vw - 24px));padding:20px;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--safe,0px))}dialog h2{font-size:22px;line-height:28px}body{font-size:14px}.edge,.bar{display:none!important}.deskOnly{display:none}#setup{inset:auto 12px calc(12px + var(--safe)) 12px;width:auto;border-radius:16px}#setup button{min-height:44px}.acts{flex-wrap:wrap}.pair{grid-template-columns:112px 1fr}
   body.cinema #stage{position:fixed;inset:0;z-index:30;background:#0c1529}body.cinema #view{padding:0}body.cinema #big{display:block;opacity:1;top:calc(12px + env(safe-area-inset-top,0px))}
 }
@@ -322,8 +327,9 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   <button class="quiet" id="addText" title="Add text. T. Goes over your clips, at the playhead">Add text</button>
   <button class="quiet" id="addCaps" title="Captions. Words that follow what is said">Captions</button>
   <select id="ratio" aria-label="Video shape">
-    <option value="9:16">Vertical 9:16</option><option value="16:9">Wide 16:9</option><option value="1:1">Square 1:1</option><option value="4:5">Portrait 4:5</option>
+    <option value="9:16">TikTok, Reels 9:16</option><option value="16:9">YouTube 16:9</option><option value="1:1">Square 1:1</option><option value="4:5">Portrait 4:5</option>
   </select>
+  <div class="seg3" id="modes" role="group" aria-label="How much to show"><button data-v="easy" title="Only what most videos need">Simple</button><button data-v="full" title="Every tool">Full</button></div>
   <button class="quiet" id="showSetup" popovertarget="setup" title="Dark or light, panels and buttons">View</button>
   <button class="solid" id="export">Export<span class="xl"> video</span></button>
 </header>
@@ -374,7 +380,9 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   <div id="autoPane">
     <div id="styles"></div>
     <div class="field" id="lenField"><label for="len">Length</label>
-      <select id="len"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option><option value="0">Whole song</option></select></div>
+      <select id="len"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option><option value="120">2 minutes</option><option value="0">Whole song</option></select></div>
+    <div class="field" id="tuneField"><label><input type="checkbox" id="tune" checked> Write a song for it</label></div>
+    <div class="field" id="sayField" hidden><label title="Your Mac listens and writes them"><input type="checkbox" id="say" checked> Add captions</label></div>
     <div class="field" id="boomField"><label title="A riser and a hit on the drop, and a whoosh over the big cuts"><input type="checkbox" id="boom"> Add sound effects</label></div>
     <div id="makeBar"><div id="versField" hidden><div class="hint">Versions</div><div class="vers" id="vers"></div></div><button class="main" id="make">Make edit</button></div>
   </div>
@@ -382,7 +390,7 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   <div id="capPane" hidden><div id="capNone"><p class="hint">Words on the video that follow what is said.</p><button class="wideBtn" id="capFirst">Make captions</button></div>
     <div id="capHas"><div class="seg3" id="capViews" role="group" aria-label="Captions"><button data-v="words">Words</button><button data-v="look">Style</button></div>
       <div id="capWords"><input type="search" id="capFind" placeholder="Find a word" aria-label="Find a word in the captions"><div id="capSwap" hidden><input id="capWith" placeholder="Replace with" aria-label="Replace with" autocomplete="off"><button id="capSwapGo">Replace</button></div>
-        <div id="capList"></div><p class="hint" id="capTip">Enter splits a caption in two. Backspace at the start joins it to the one before.</p><button class="wideBtn" id="capAgain">Write them again</button><button class="wideBtn" id="capGone">Remove all captions</button></div>
+        <div id="capList"></div><p class="hint" id="capTip">Enter splits a caption in two. Backspace at the start joins it to the one before.</p><button class="wideBtn" id="capTidy" hidden></button><button class="wideBtn" id="capAgain">Write them again</button><button class="wideBtn" id="capGone">Remove all captions</button></div>
       <div id="capStyle" hidden></div></div></div>
 </aside>
 
@@ -414,6 +422,7 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   <div class="grab"><strong id="moreTitle"></strong><button class="solid" data-close>Done</button></div>
   <div class="field"><label>Project name</label><div id="at-name"></div></div>
   <div class="field"><label>Video shape</label><div id="at-ratio"></div></div>
+  <div class="field"><label>Show</label><div id="at-modes"></div></div>
   <div class="both"><div id="at-rec"></div><div id="at-freeze"></div><div id="at-mark"></div><div id="at-showKeys"></div><div id="at-showSetup"></div></div>
   <div class="field" id="at-snap"></div>
 </aside>
@@ -441,6 +450,7 @@ const fmt=t=>{t=Math.round(Math.max(0,t)*10)/10;return Math.floor(t/60)+':'+(t%6
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 // a popover, so it also shows over an open window and in full screen
 let toastT;function toast(m,ms=4500){const t=$('toast');t.textContent=m;if(t.matches(':popover-open'))t.hidePopover();t.showPopover();clearTimeout(toastT);toastT=setTimeout(()=>t.hidePopover(),ms);if(!acted)chime('no')}
+const hush=()=>{const t=$('toast');if(t.matches(':popover-open'))t.hidePopover()};$('toast').onclick=hush;for(const d of document.querySelectorAll('dialog')){const open=d.showModal.bind(d);d.showModal=()=>{hush();open()}}
 
 /* ───────── Click sounds ─────────
    Short sounds made from plain waves, with an audio output of their own, so they can never end up in the edit or the export.
@@ -490,7 +500,7 @@ const TITLES={bin:'Clips',sound:'Sound',auto:'Auto edit',clip:'Change',caps:'Cap
 function openSheet(k){if(!phone())return;const was=document.body.dataset.sheet;document.body.dataset.sheet=k;for(const id of['binTitle','sideTitle','moreTitle'])$(id).textContent=TITLES[k];const side=k==='auto'||k==='clip'||k==='caps';if(side)showTab(k);const a=$(k==='more'?'more':side?'side':'bin');if(was!==k)a.scrollTop=0;$('dock').inert=$('bar').inert=true;chime('open')}
 function closeSheet(){if(!document.body.dataset.sheet)return;const a=document.activeElement;if(a&&a.closest('aside'))a.blur();delete document.body.dataset.sheet;$('dock').inert=$('bar').inert=false;chime('shut')}
 function layOut(){ // on a phone some of the buttons live in the panel called More
-  const on=phone();for(const id of['name','ratio','rec','freeze','mark','showKeys','showSetup','snap']){const e=id==='snap'?$('snap').closest('label'):$(id);if(on){if(!homes.has(id)){const m=document.createComment(id);e.before(m);homes.set(id,m);$('at-'+id).append(e)}}else if(homes.has(id)){homes.get(id).replaceWith(e);homes.delete(id)}}
+  const on=phone();for(const id of['name','ratio','modes','rec','freeze','mark','showKeys','showSetup','snap']){const e=id==='snap'?$('snap').closest('label'):$(id);if(on){if(!homes.has(id)){const m=document.createComment(id);e.before(m);homes.set(id,m);$('at-'+id).append(e)}}else if(homes.has(id)){homes.get(id).replaceWith(e);homes.delete(id)}}
   if(on)$('bigToo').before($('transport'));else $('under').append($('transport'));
   if(!on){delete document.body.dataset.sheet;$('dock').inert=$('bar').inert=false}document.body.classList.remove('cinema');document.body.style.setProperty('--pad',(on?Math.round($('tl').clientWidth/2):0)+'px')}
 if(window.visualViewport){const fit=()=>{const v=visualViewport,typing=innerHeight-v.height>120;document.body.style.setProperty('--vh',typing?v.height+'px':'100%');if(phone())scrollTo(0,0)};visualViewport.addEventListener('resize',fit)} // the keyboard takes its part of the screen
@@ -504,23 +514,25 @@ function grip(e,begin,tap){
 
 /* ───────── View: panels, sizes and buttons, the way you like them ─────────
    `bin` and `side` are widths, `dock` the height of the timeline (0 means as large as it needs). Phones have their own layout and only use the theme. */
-const USUAL={bin:0,side:0,dock:0,noBin:false,noSide:false,swap:false,names:true,heads:true,meter:true,cards:true,off:[]},V={...USUAL,off:[]};
+const USUAL={bin:0,side:0,dock:0,noBin:false,noSide:false,swap:false,names:true,heads:true,meter:true,cards:true,easy:true,off:[]},V={...USUAL,off:[]};
 const CAN={split:'Split',dup:'Duplicate',del:'Delete',freeze:'Freeze',mark:'Marker',snap:'Snap',toStart:'Back to start',rec:'Record voice',addText:'Add text',addCaps:'Captions'};
-try{const v=JSON.parse(localStorage.getItem('chop.view')||'{}');for(const k of['bin','side','dock'])if(Number.isFinite(v[k]))V[k]=clamp(v[k],0,2000);for(const k of['noBin','noSide','swap','names','heads','meter','cards'])if(typeof v[k]==='boolean')V[k]=v[k];if(Array.isArray(v.off))V.off=v.off.filter(k=>CAN[k])}catch(e){}
+try{const had=localStorage.getItem('chop.view'),v=JSON.parse(had||'{}');V.easy=typeof v.easy==='boolean'?v.easy:!had; /* whoever set things up before there was a choice keeps every tool */for(const k of['bin','side','dock'])if(Number.isFinite(v[k]))V[k]=clamp(v[k],0,2000);for(const k of['noBin','noSide','swap','names','heads','meter','cards'])if(typeof v[k]==='boolean')V[k]=v[k];if(Array.isArray(v.off))V.off=v.off.filter(k=>CAN[k])}catch(e){}
 const dockFit=h=>Math.round(clamp(h,150,Math.max(150,innerHeight-48-160)));
 const wideOf=k=>{const n=innerWidth<=1000,w=V[k]||(k==='bin'?n?208:280:n?232:312),room=innerWidth-320,o=k==='bin'?V.noSide?0:200:V.noBin?0:180;return Math.round(clamp(w,k==='bin'?180:220,Math.max(k==='bin'?180:220,Math.min(560,room-o))))};
 function setView(keep){
-  const b=document.body,on=!phone(),left=V.swap?'side':'bin',right=V.swap?'bin':'side',shut=k=>k==='bin'?V.noBin:V.noSide;b.classList.toggle('desk',on);for(const k of['heads','meter','cards'])b.classList.toggle(k,on&&V[k]);$('asCards').textContent=$('asCards').title=V.cards?'Show as a list':'Show as pictures';b.classList.toggle('swap',on&&V.swap);b.classList.toggle('bare',on&&(!V.names||innerWidth<1380));
+  const b=document.body,on=!phone(),left=V.swap?'side':'bin',right=V.swap?'bin':'side',shut=k=>k==='bin'?V.noBin:V.noSide;b.classList.toggle('desk',on);for(const k of['heads','meter','cards'])b.classList.toggle(k,on&&V[k]&&(k==='cards'||!V.easy));b.classList.toggle('easy',V.easy);for(const c of $('modes').children)c.setAttribute('aria-pressed',(c.dataset.v==='easy')===V.easy);$('asCards').textContent=$('asCards').title=V.cards?'Show as a list':'Show as pictures';b.classList.toggle('swap',on&&V.swap);b.classList.toggle('bare',on&&(!V.names||innerWidth<1380));
   $('bin').classList.toggle('off',on&&V.noBin);$('side').classList.toggle('off',on&&V.noSide);$('edgeL').classList.toggle('off',shut(left));$('edgeR').classList.toggle('off',shut(right));
   if(on){b.style.setProperty('--a',shut(left)?'0px':wideOf(left)+'px');b.style.setProperty('--b',shut(right)?'0px':wideOf(right)+'px')}
   $('edgeL').setAttribute('aria-valuenow',wideOf(left));$('edgeR').setAttribute('aria-valuenow',wideOf(right));
   for(const k in CAN)(k==='snap'?$('snap').closest('label'):$(k)).classList.toggle('off',on&&V.off.includes(k));
   $('tools').querySelector('.bar').classList.toggle('off',V.off.includes('snap')||['split','dup','del','freeze','mark'].every(k=>V.off.includes(k)));
   if(keep)try{localStorage.setItem('chop.view',JSON.stringify(V))}catch(e){}}
+function setEasy(v){if(V.easy===v)return;V.easy=v;setView(true);tiles.dock=0;tlW=tl.clientWidth;if(v&&many.size)many.clear();refresh();if($('setup').matches(':popover-open'))drawSetup()}
+const pro=(...kids)=>V.easy?[]:kids; // only with every tool on screen
 function drawSetup(){ // the ticks and what is pressed
   const tick=(name,on,set)=>{const c=el('input',{type:'checkbox',checked:on});c.onchange=()=>{set(c.checked);setView(true);tiles.dock=0;renderTimeline();drawShapes()};return el('label',{},c,el('span',{textContent:name}))};
-  $('setPanels').replaceChildren(tick('Clips panel',!V.noBin,v=>V.noBin=!v),tick('Edit panel',!V.noSide,v=>V.noSide=!v),tick('Swap sides',V.swap,v=>V.swap=v),tick('Names on buttons',V.names,v=>V.names=v),tick('Track names',V.heads,v=>V.heads=v),tick('Sound meter',V.meter,v=>V.meter=v));
-  $('setButtons').replaceChildren(...Object.entries(CAN).map(([k,n])=>tick(n,!V.off.includes(k),v=>V.off=v?V.off.filter(x=>x!==k):[...V.off,k])));
+  $('setPanels').replaceChildren(tick('Clips panel',!V.noBin,v=>V.noBin=!v),tick('Edit panel',!V.noSide,v=>V.noSide=!v),tick('Swap sides',V.swap,v=>V.swap=v),tick('Names on buttons',V.names,v=>V.names=v),...pro(tick('Track names',V.heads,v=>V.heads=v),tick('Sound meter',V.meter,v=>V.meter=v)));
+  $('setButtons').replaceChildren(...Object.entries(CAN).filter(([k])=>!V.easy||!/^(freeze|mark|snap)$/.test(k)).map(([k,n])=>tick(n,!V.off.includes(k),v=>V.off=v?V.off.filter(x=>x!==k):[...V.off,k])));
   let t='';try{t=localStorage.getItem('chop.theme')||''}catch(e){}for(const b of $('themes').children)b.setAttribute('aria-pressed',b.dataset.v===t);drawShapes()}
 const SHAPES={usual:()=>({bin:0,side:0,dock:0}),picture:()=>({bin:200,side:240,dock:176}),time:()=>({bin:220,side:260,dock:Math.round(innerHeight*.5)})};
 function drawShapes(){for(const b of $('shapes').children){const s=SHAPES[b.dataset.v]();b.setAttribute('aria-pressed',!V.noBin&&!V.noSide&&Object.keys(s).every(k=>s[k]===V[k]))}}
@@ -592,6 +604,7 @@ function tidy(){ // nothing overlaps in a row where it can be helped, and no emp
     P.off=P.off.flatMap(k=>k[0]!==lane||k.length>2?[k]:used.includes(+k[1])?[lane+used.indexOf(+k[1])]:[])}
   if(!P.songId)P.off=P.off.filter(k=>k!=='song')}
 const rowsOf=lane=>P.layers.reduce((n,g)=>g.lane===lane?Math.max(n,g.row+1):n,0);
+const unhide=g=>{P.off=P.off.filter(k=>k!==g.lane+g.row)}; // what you just added can be seen and heard
 const lateBy=g=>g.at+g.dur-total(),nameOf=g=>g.lane==='t'?g.text.trim().split('\n')[0]||'Text':media.get(g.mid).name;
 function warnLate(g){const by=lateBy(g);if(by>.05)toast(by>=g.dur-.01?`${nameOf(g)} starts after your clips end, so it won't be in the video.`:`The last ${by.toFixed(1)} seconds of ${nameOf(g)} run past your clips, so they won't be in the video.`,6500)}
 function addLayer(m,o={}){
@@ -599,7 +612,7 @@ function addLayer(m,o={}){
   const T=total(),at=now<T-.3?now:Math.max(0,T-3),words=!m.id,pic=m.kind==='pic'||words,snd=m.kind==='sound',g=newLayer(m,{lane:words?'t':snd?'a':'v',at,dur:pic?Math.min(3,Math.max(.5,T-at)):snd?m.dur:Math.min(m.dur,Math.max(.5,T-at)),...(snd?{vol:1}:words?{size:1,text:'Your text'}:pic?{size:.6}:{size:.45,x:45,y:-50}),...o});
   if(!P.layers.some(q=>q.lane===g.lane))g.row=0;
   if(!place(g)){toast(`All ${ROWS[g.lane]} tracks are taken here. Move the playhead, or make room first.`);return null}
-  commit(()=>{P.layers.push(g);sel=g.id});chime('drop');showTab('clip');placeHead(true);if(!o.at&&o.at!==0)warnLate(g);return g}
+  commit(()=>{P.layers.push(g);sel=g.id;unhide(g)});chime('drop');showTab('clip');placeHead(true);if(!o.at&&o.at!==0)warnLate(g);return g}
 function addText(){if(addLayer({id:null})){openSheet('clip');const t=$('segText');if(t){t.focus();t.select()}}}
 // the clip's own sound as a separate thing below, so it can start before the picture or run on after it
 function splitSound(g){const s=starts()[P.segs.indexOf(g)],m=media.get(g.ear||g.mid),a=g.in+(g.ear?g.earBy:0),b=a+g.dur*g.speed,lo=Math.max(0,a),hi=Math.min(m.dur,b);if(hi-lo<.1){toast('This camera has no sound of its own here.');return}
@@ -745,6 +758,22 @@ function spotAt(m,a,b){let x=0,y=0,k=0,n=0;for(const s of m.samples)if(s.fx!=nul
 function aimAt(g,m){ // for a new piece whose footage has another shape than the frame
   if(g.fit||g.turn)return;const f=m.kind?m.spot||(m.spot=spotOf(m.img)):spotAt(m,...span(g));if(f&&f.sure>.05)Object.assign(g,placeFor({...g,zoom:Math.max(g.zoom,g.move==='left'||g.move==='right'?1.25:1)},m,f),g.move==='left'||g.move==='right'?{x:0}:{})}
 function spotOf(c){const W=64,H=36,x=el('canvas',{width:W,height:H}).getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(c,0,0,W,H);const d=x.getImageData(0,0,W,H).data,g=new Float32Array(W*H);for(let i=0;i<g.length;i++)g[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;return subject(g,null,d,W,H)}
+/* What a clip looks like, from the small pictures of it: how bright its middle is, how far dark and light are apart, how strong its colors
+   are, and whether things that should be gray lean to orange or blue. The sums are the ones the picture itself goes through. */
+function colorsOf(g,with_){
+  const m=media.get(g.mid),px=[],src=m.thumbs&&m.thumbs.length?m.thumbs:m.img?[m.img]:[];if(!src.length)return null;const n=Math.min(6,src.length),a=g.hold?g.in:Math.min(srcTime(g,0),srcTime(g,g.dur)),b=g.hold?g.in:Math.max(srcTime(g,0),srcTime(g,g.dur)),c=el('canvas',{width:32,height:32}),x=c.getContext('2d',{willReadFrequently:true}),seen=new Set();
+  for(let i=0;i<n;i++){const k=src.length===1?0:clamp(Math.round((a+(b-a)*(i+.5)/n)/(m.gap||1)),0,src.length-1);if(seen.has(k))continue;seen.add(k);x.drawImage(src[k],0,0,32,32);const d=x.getImageData(0,0,32,32).data;for(let j=0;j<d.length;j+=4)px.push([d[j]/255,d[j+1]/255,d[j+2]/255])}
+  const L=with_?1+with_.light/200:1,C=with_?1+with_.contrast/200:1,K=with_?1+with_.color/100:1,lum=[];let chroma=0,lean=0,gray=0;
+  for(const p of px){let q=p.map(v=>clamp((clamp(v*L,0,1)-.5)*C+.5,0,1));const y=q[0]*.213+q[1]*.715+q[2]*.072;q=q.map(v=>clamp(y+(v-y)*K,0,1));const hi=Math.max(...q),lo=Math.min(...q);lum.push(y);chroma+=hi-lo;if(hi-lo<.22&&y>.12&&y<.92){lean+=q[0]-q[2];gray++}}
+  lum.sort((a,b)=>a-b);const at=u=>lum[Math.floor(u*(lum.length-1))];return{mid:at(.5),low:at(.05),high:at(.95),chroma:chroma/px.length,lean:gray>px.length*.15?lean/gray+(with_?with_.warm/400:0):null}}
+function goodColors(g){ // part of the way to an even picture, so a night stays a night
+  const c=colorsOf(g);if(!c)return null;const light=clamp(((c.mid+(.45-c.mid)*.55)/Math.max(.02,c.mid)-1)*200,-40,70),L=1+light/200,wide=Math.max(.08,Math.min(1,c.high*L)-c.low*L),contrast=clamp((.78/wide-1)*.5*200,-20,40);
+  return{light:Math.round(light),contrast:Math.round(contrast),color:c.chroma<.03?0:Math.round(clamp((.26/c.chroma-1)*35,-12,25)),warm:c.lean==null?0:Math.round(clamp(-c.lean*160,-30,30))}}
+function fixColors(list){const todo=list.map(g=>[g,goodColors(g)]).filter(q=>q[1]);if(!todo.length){toast("Scrublane can't see the colors of this clip.");return}commit(()=>{for(const[g,c]of todo)Object.assign(g,c)});chime('done');toast(todo.length>1?`Evened out the colors of ${todo.length} clips. Undo takes it back.`:'Evened out the colors. Undo takes it back.')}
+function matchColors(g){
+  const p=P.segs[P.segs.indexOf(g)-1],a=p&&colorsOf(p,p),b=colorsOf(g);if(!a||!b){toast("Scrublane can't see the colors of these clips.");return}
+  const light=clamp((a.mid/Math.max(.02,b.mid)-1)*200,-90,100),L=1+light/200,contrast=clamp(((a.high-a.low)/Math.max(.08,Math.min(1,b.high*L)-b.low*L)-1)*200,-60,80);
+  commit(()=>Object.assign(g,{light:Math.round(light),contrast:Math.round(contrast),color:Math.round(clamp((a.chroma/Math.max(.03,b.chroma)-1)*100,-60,60)),warm:a.lean==null||b.lean==null?p.warm:Math.round(clamp((a.lean-b.lean)*300,-60,60)),look:p.look,lookBy:p.lookBy,vig:p.vig}));chime('done');toast('This clip now looks like the one before it. Undo takes it back.')}
 function followIt(g){ // points every half second, evened out so the frame glides
   const m=media.get(g.mid),n=Math.max(2,Math.ceil(g.dur/.5)+1),at=i=>Math.min(g.dur,i*g.dur/(n-1)),raw=Array.from({length:n},(_,i)=>{const t=srcTime(g,at(i));return spotAt(m,t-.35,t+.35)});if(raw.some(f=>!f)||raw.every(f=>f.sure<.08)){toast("Scrublane can't tell what to follow here. Drag the picture in the preview instead.");return}
   let S=raw;for(let k=0;k<2;k++)S=S.map((f,i)=>{const a=S[Math.max(0,i-1)],b=S[Math.min(n-1,i+1)];return{fx:(a.fx+2*f.fx+b.fx)/4,fy:(a.fy+2*f.fy+b.fy)/4}});
@@ -909,12 +938,12 @@ const wavOf=(b,name)=>{const L=b.getChannelData(0),R=b.numberOfChannels>1?b.getC
 // a song written here lets go of its sound once another one takes its place, and gets it back from its file when an undo brings it in
 async function wakeSong(){const s=song;if(s&&!s.buf&&!waking&&s.file)try{s.buf=await decode(s.file)}catch(e){console.warn(e)}}
 let mood='upbeat',songLen='60',composing=false;
-async function makeSong(){
-  if(composing)return;composing=true;renderSong();renderButtons();
-  try{const seed=1+Math.floor(Math.random()*1e6),q=await compose_(mood,+songLen,seed),taken=new Set([...songs.values()].map(s=>s.name));let k=1;while(taken.has(`${TUNES[mood].name} ${k}`))k++;const name=`${TUNES[mood].name} ${k}`,b=await findBeats(q.buf);
-    const s={id:uid(),file:wavOf(q.buf,name+'.wav'),name,buf:q.buf,dur:q.buf.duration,finder:FINDER,...b,beats:q.beats,phase:0,bpm:q.bpm};for(const o of songs.values())if(o.made)o.buf=null;s.made=true;songs.set(s.id,s);composing=false;commit(()=>{song=s;P.songId=s.id;P.songStart=0;P.offbeat=false});chime('made');toast(P.segs.length?`${name} is in. Make another version to cut on its beat.`:`${name} is ready, ${Math.round(q.bpm)} BPM.`)}
+async function makeSong(kind=mood,secs=songLen){
+  if(composing)return;composing=true;let good=false;renderSong();renderButtons();
+  try{const seed=1+Math.floor(Math.random()*1e6),q=await compose_(kind,+secs,seed),taken=new Set([...songs.values()].map(s=>s.name));let k=1;while(taken.has(`${TUNES[kind].name} ${k}`))k++;const name=`${TUNES[kind].name} ${k}`,b=await findBeats(q.buf);
+    const s={id:uid(),file:wavOf(q.buf,name+'.wav'),name,buf:q.buf,dur:q.buf.duration,finder:FINDER,...b,beats:q.beats,phase:0,bpm:q.bpm};for(const o of songs.values())if(o.made)o.buf=null;s.made=true;songs.set(s.id,s);composing=false;commit(()=>{song=s;P.songId=s.id;P.songStart=0;P.offbeat=false});good=true;chime('made');toast(P.segs.length?`${name} is in. Make another version to cut on its beat.`:`${name} is ready, ${Math.round(q.bpm)} BPM.`)}
   catch(e){console.warn('song',e);toast("Scrublane couldn't make a song just now. Try again.")}
-  composing=false;renderSong();renderButtons()}
+  composing=false;renderSong();renderButtons();return good}
 
 /* short sounds for cuts and jokes, made the same way */
 const BLIPS={Whoosh:[.55,(t,i,v,z)=>{const e=Math.sin(Math.PI*Math.min(1,t/.55))**2,k=.03+.32*Math.sin(Math.PI*t/.55);return v+(z*e-v)*k}],
@@ -935,7 +964,9 @@ const STYLES={
   hype:{name:'Hype',desc:'Quick cuts, speed ramps, shakes and flashes. Not safe for people with photosensitive epilepsy.'},
   cinematic:{name:'Cinematic',desc:'Long slow shots, film color, fades and black bars.'},
   highlights:{name:'Highlights',desc:'The best moments of long clips, with their own sound.'},
-  talking:{name:'Talking',desc:'Cuts the silences out of someone speaking.'}};
+  talking:{name:'Talking',desc:'Cuts the silences out of someone speaking.'},
+  whole:{name:'Full clips',desc:'Every clip in full, in the order you added them. The song goes quiet when someone talks.'}};
+const talky=k=>k==='talking'||k==='whole',TUNE={beat:'upbeat',hype:'hard',cinematic:'dreamy',highlights:'upbeat'}; // edits that follow what is said; the mood of a song for the others
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 function scored(){ // rank every sampled moment against all the footage
@@ -1034,23 +1065,35 @@ function talkingEdit(seed){
   if(!segs.length)throw new Error(quiet.length?"There's no speech to cut around: these clips have no sound Scrublane can read.":'No speech found.');
   return{segs,songStart:0,songVol:.15,bars:false,saved};
 }
+function wholeEdit(seed){return{segs:shots().filter(m=>m.state==='ready').map((m,i)=>newShot(m,{...(m.kind?{move:GLIDES[i%4]}:{}),trans:i?['none','mix','dip'][(seed-1)%3]:'none'})),songStart:0,songVol:.5,duck:true,bars:false}}
+const tuneIt=()=>!song&&!talky(style)&&$('tune').checked;
+async function makeNow(){ // what the button does: a song first if there is none, and captions after if someone talks
+  if(composing||waking)return;if(tuneIt()){const n=+$('len').value;if(!await makeSong(TUNE[style],n>60?'120':n>30?'60':'30'))return}
+  const n=versions.length;makeEdit();if(versions.length===n)return;if(talky(style)&&$('say').checked&&!capsOf().length&&await canHear()&&!$('caps').open){askCaptions();hearCaptions()}}
+/* captions stay with what is said when the same footage is cut another way: every word goes to where its moment is now */
+function carryCaps(was){
+  const C=capsOf();if(!C.length||was===P.segs)return;const S=starts(),old=t=>{let s=0;for(const g of was){if(t<s+g.dur-1e-6||g===was.at(-1))return{mid:g.mid,at:srcTime(g,clamp(t-s,0,g.dur))};s+=g.dur}};
+  const spot=t=>{const o=old(t);if(!o)return null;let best=null;P.segs.forEach((g,i)=>{if(g.mid!==o.mid||g.hold)return;const a=srcTime(g,0),b=srcTime(g,g.dur),lo=Math.min(a,b),hi=Math.max(a,b),d=Math.max(0,lo-o.at,o.at-hi);if(!best||d<best.d)best={d,t:S[i]+Math.min(g.dur,Math.abs(clamp(o.at,lo,hi)-a)/g.speed)}});return best};
+  const all=C.map(g=>({g,W:wordsOf(g).map(w=>spot(w.s)),end:spot(g.at+g.dur-.01)})),every=all.flatMap(q=>q.W);if(!every.length||every.filter(w=>w&&w.d<.3).length<every.length*.5)return; // other footage, or an edit that has little of it
+  const now_=[];for(const{g,W,end}of all){const T=W.filter(Boolean).map(w=>w.t);if(!T.length){now_.push(g);continue}const at=Math.min(...T),to=end&&end.t>at?end.t+.01:at;Object.assign(g,{at,dur:Math.max(.3,to-at,Math.max(...T)-at+.1),times:g.times.length===W.length?W.map(w=>w?Math.max(0,w.t-at):0):[]});now_.push(g)}
+  now_.sort((a,b)=>a.at-b.at).forEach((g,i)=>{const n=now_[i+1];if(n&&n.at<g.at+g.dur&&n.at-g.at>.1)g.dur=n.at-g.at})}
 function makeEdit(){
   const ready=shots().filter(m=>m.state==='ready');if(!ready.length)return;
-  let out;try{out=style==='talking'?talkingEdit(versions.filter(v=>v.style==='talking').length+1):style==='highlights'?highlightEdit(+$('len').value,seedN++):musicEdit(style,+$('len').value,seedN++)}catch(e){console.warn(e);toast(e.message);return}
-  stop();keepVersion();remember();
-  P={...P,segs:out.segs,songStart:out.songStart,songVol:out.songVol,bars:out.bars,...(out.duck?{duck:true}:{}),layers:P.layers.filter(g=>!g.auto)};if($('boom').checked&&style!=='talking')dress(out);tidy(); // the sounds of the last edit may leave an empty row
+  let out;try{out=style==='whole'?wholeEdit(versions.filter(v=>v.style==='whole').length+1):style==='talking'?talkingEdit(versions.filter(v=>v.style==='talking').length+1):style==='highlights'?highlightEdit(+$('len').value,seedN++):musicEdit(style,+$('len').value,seedN++)}catch(e){console.warn(e);toast(e.message);return}
+  stop();keepVersion();remember();const was=P.segs;
+  P={...P,segs:out.segs,songStart:out.songStart,songVol:out.songVol,bars:out.bars,...(out.duck?{duck:true}:{}),layers:P.layers.filter(g=>!g.auto)};if($('boom').checked&&!talky(style))dress(out);if(talky(style))carryCaps(was);tidy(); // the sounds of the last edit may leave an empty row
   versions.push({style,P:snapshot()});curVer=versions.length-1;now=0;sel=null;showTab('auto');closeSheet();fitZoom();refresh();chime('made');
   if(out.saved!=null)toast(`Cut ${out.saved.toFixed(1)} seconds of silence.`);
   else if(out.repeats>out.segs.length*.15)toast("There isn't enough footage for this length, so some moments repeat. Add clips or go shorter.",6500);
   else if(style==='highlights'){if(out.short)toast("There isn't more to show in these clips, so the edit is a bit shorter.")}
-  else if(!song)toast('No song yet, so the cuts follow a steady 120 BPM.');
+  else if(!song&&!talky(style))toast('No song yet, so the cuts follow a steady 120 BPM.');
 }
 // sound effects for a fresh edit: a riser into the drop, a hit on it, and a whoosh over the liveliest cuts. `auto` marks them, so the next version starts clean
 function dress(out){const S=starts(),put_=(name,at,vol)=>{const m=blip(name),g=newLayer(m,{lane:'a',at:Math.max(0,at),dur:m.dur,vol,auto:true});if(place(g))P.layers.push(g)};let last=-9;
   const drop=P.segs.findIndex(g=>g.fx==='flash');if(drop>0){if(S[drop]>1.9)put_('Riser',S[drop]-1.8,.5);put_('Hit',S[drop],.8);last=S[drop]}
   P.segs.forEach((g,i)=>{if(!i||i===drop||Math.abs(S[i]-last)<1.5||drop>0&&S[i]>S[drop]-2&&S[i]<S[drop])return;if(/ramp|shake|glitch/.test(g.fx)||/zoom|whip|mix/.test(g.trans)||style==='highlights'){put_('Whoosh',S[i]-.27,.5);last=S[i]}})}
 function keepVersion(){if(curVer>=0)versions[curVer].P=snapshot()}
-function useVersion(i){if(i===curVer)return;stop();keepVersion();remember();past.at(-1).w=versions[i].P; /* as it was, in case pieces of a removed clip drop out below */ const{ratio,songId,hidden,name,layers,cams,off,capFit}=P;const shift=P.offbeat;P=JSON.parse(versions[i].P);if(P.songId!==songId)P.songStart=0;const own=P.layers.filter(g=>g.auto);Object.assign(P,{ratio,songId,hidden,name,layers:[...layers.filter(g=>!g.auto),...own],cams,off,capFit,offbeat:shift}); /* a voice recorded since then stays */ drops(P,id=>media.has(id)&&!hidden.includes(id));tidy();curVer=i;style=versions[i].style;now=0;sel=null;fitZoom();refresh()}
+function useVersion(i){if(i===curVer)return;stop();keepVersion();remember();past.at(-1).w=versions[i].P; /* as it was, in case pieces of a removed clip drop out below */ const{ratio,songId,hidden,name,layers,cams,off,capFit}=P;const shift=P.offbeat,was=P.segs;P=JSON.parse(versions[i].P);if(P.songId!==songId)P.songStart=0;const own=P.layers.filter(g=>g.auto);Object.assign(P,{ratio,songId,hidden,name,layers:[...layers.filter(g=>!g.auto),...own],cams,off,capFit,offbeat:shift}); /* a voice recorded since then stays */ drops(P,id=>media.has(id)&&!hidden.includes(id));if(talky(versions[i].style))carryCaps(was);tidy();curVer=i;style=versions[i].style;now=0;sel=null;fitZoom();refresh()}
 
 /* ───────── Drawing a frame ───────── */
 const SANS='-apple-system,"Helvetica Neue",Arial,sans-serif',textFont=(fs,w=800,f=SANS)=>`${w} ${fs}px ${f}`;
@@ -1539,7 +1582,7 @@ function level(chans,gain,top=.89){
 /* ───────── Playback ───────── */
 let playing=false,nodes=[],t0=0,raf=0,playId=0;
 async function play(quiet){
-  if(playing||waking||!P.segs.length)return;if(now>=total()-.05)now=0;
+  race=0;if(playing||waking||!P.segs.length)return;if(now>=total()-.05)now=0;
   const me=++playId;playing=true;fresh.clear();$('play').textContent='Pause';$('play').classList.add('on');
   const c=audio();await c.resume();
   const h=segAt(now),r=behind(h.g),v=(r?rear:pool).get(h.g);
@@ -1547,7 +1590,9 @@ async function play(quiet){
   if(!playing||me!==playId)return;
   const when=c.currentTime+.06;t0=when-now;nodes=quiet===true?[]:scheduleSound(c,bus(),now,when);tick();listen();
 }
-function stop(){if(!playing)return;playing=false;playId++;cancelAnimationFrame(raf);for(const n of nodes)try{n.stop()}catch(e){}nodes=[];pool.pause();upper.pause();rear.pause();views.pause();$('play').textContent='Play';$('play').classList.remove('on');paint();if(mic)mic.stop()}
+// J, K and L: back, stop and on, faster with every press. Faster than normal is without sound
+let race=0;function shuttle(v){if(!P.segs.length||waking||mic)return;if(v===1){play();return}stop();race=v;let last=performance.now();const go=t=>{if(race!==v)return;now=clamp(now+Math.max(0,t-last)/1000*v,0,total());last=t;placeHead(true);paint();if(v<0?now<=0:now>=total()){race=0;return}requestAnimationFrame(go)};requestAnimationFrame(go)}
+function stop(){race=0;if(!playing)return;playing=false;playId++;cancelAnimationFrame(raf);for(const n of nodes)try{n.stop()}catch(e){}nodes=[];pool.pause();upper.pause();rear.pause();views.pause();$('play').textContent='Play';$('play').classList.remove('on');paint();if(mic)mic.stop()}
 const behind=g=>g.rev&&!g.hold&&found(g,'back'); // the small copy that plays a piece backwards, once it is made
 function reel(from,g,l,keep){const r=behind(g),v=(r?rear:from).get(g,keep);steer(v,g,l,r);return v} // the video element of a piece, running at the right place
 function cue(from,g,keep){const r=behind(g),w=(r?rear:from).get(g,keep),t=r?Math.max(0,r.b-srcTime(g,0)):srcTime(g,0);if(w.readyState>=1&&!w.seeking&&Math.abs(w.currentTime-t)>.02&&t<w.duration)w.currentTime=t} // waits at its first frame
@@ -1703,7 +1748,7 @@ function renderTimeline(){
   P.segs.forEach((g,i)=>{
     const m=media.get(g.mid),w=g.dur*pps,left=at*pps;at+=g.dur;live.add(g.id);let t=tiles.get(g.id);if(!t)tiles.set(g.id,t=makeTile(g));const d=t.d;
     if(lane.children[i]!==d)lane.insertBefore(d,lane.children[i]||null);
-    put(t,'left',left,v=>d.style.left=v+'px');put(t,'width',Math.max(2,w-1),v=>d.style.width=v+'px');put(t,'on',g.id===sel,v=>mark(d,v));
+    put(t,'left',left,v=>d.style.left=v+'px');put(t,'width',Math.max(2,w-1),v=>d.style.width=v+'px');put(t,'on',g.id===sel||many.has(g.id),v=>mark(d,v));
     put(t,'label',`Clip ${i+1}, ${m.name}, ${g.dur.toFixed(1)} seconds`,v=>d.setAttribute('aria-label',v));
     const bits=[];if(w>40){if(g.trans!=='none'&&i)bits.push(TRANS[g.trans]||(extra(g.trans)||{name:'Transition'}).name);if(g.hold)bits.push(m.kind?'Photo':'Still');else if(g.speed!==1)bits.push(+g.speed.toFixed(2)+'×');if(g.rev&&!g.hold)bits.push('Backwards');{const c=crewOf(g.mid);if(c)bits.unshift('Camera '+(c.list.findIndex(q=>q.mid===g.mid)+1))}if(g.fx!=='none')bits.push(FX[g.fx]);if(g.text.trim())bits.push('Text');while(bits.length&&tagW(bits.join(' · '))>w-18)bits.pop()}put(t,'bits',bits.join(' · '),v=>t.tag.textContent=v);
     if(left<to&&left+w>from)drawStrip(t,g,m,w)});
@@ -1749,16 +1794,30 @@ for(const id of['txts','tops','snds']){$(id).addEventListener('pointerdown',e=>{
 
 // a tap: on a phone it chooses, and once more opens what can be changed; on a tablet the playhead goes there too
 function tapOn(e){const d=e.target.closest('.seg,.lay');if(!d)return;const id=d.dataset.id,again=sel===id;stop();chime('pick');select(id);if(phone()){if(again)openSheet('clip')}else jump((e.clientX-zeroX())/pps)}
-lane.addEventListener('pointerdown',e=>{if(e.target===lane)scrub(e);else grip(e,dragSeg,tapOn)});
+lane.addEventListener('pointerdown',e=>{const d=e.shiftKey&&!e.button&&e.target.closest('.seg');if(d&&P.segs.some(g=>g.id===sel)){e.preventDefault();chime('pick');pickTo(d.dataset.id);return}if(e.target===lane)scrub(e);else grip(e,dragSeg,tapOn)});
+const putClip=(m,i)=>{commit(()=>{const g=newShot(m,m.kind?{move:GLIDES[P.segs.length%4]}:{vol:song?0:1});P.segs.splice(i,0,g);now=starts()[P.segs.indexOf(g)];sel=g.id;if(P.segs.length===1)fitZoom()});chime('drop');placeHead(true)};
+function dragIn(e){ // a clip goes between the others, or above them; a sound goes below
+  const r=e.target.closest('.media');if(!r||e.button||e.pointerType==='touch'||phone()||e.target.closest('button'))return;const m=media.get(r.dataset.id);if(!m||m.state&&m.state!=='ready')return;
+  e.preventDefault();const x0=e.clientX,y0=e.clientY,snd=m.kind==='sound';let box=null,to=null;const line=()=>{let b=$('drop');if(!b){b=el('div',{id:'drop'});lane.append(b)}return b};
+  const end=v=>{document.removeEventListener('keydown',esc,true);if(box)box.remove();if($('drop'))$('drop').remove();const t=to;to=null;if(!box||!t||v.type!=='pointerup')return;t.i!=null?putClip(m,t.i):addLayer(m,{at:t.at})},esc=k=>{if(k.key==='Escape'){k.stopPropagation();to=null;if(box)box.style.opacity=0;x1=true}};let x1=false;document.addEventListener('keydown',esc,true);
+  track(e,v=>{if(x1)return;if(!box){if(Math.hypot(v.clientX-x0,v.clientY-y0)<5)return;stop();const c=r.querySelector('canvas');let k=null;if(c){k=el('canvas',{width:c.width,height:c.height});k.getContext('2d').drawImage(c,0,0)}box=el('div',{id:'carry',ariaHidden:'true'},...(k?[k]:[el('span',{textContent:m.name})]));document.body.append(box)}
+    box.style.transform=`translate(${v.clientX+10}px,${v.clientY+10}px)`;const q=tl.getBoundingClientRect(),l=lane.getBoundingClientRect(),in_=v.clientX>=q.left&&v.clientX<=q.right&&v.clientY>=q.top&&v.clientY<=q.bottom;to=null;if(!in_){if($('drop'))$('drop').remove();return}
+    const t=Math.max(0,(v.clientX-zeroX())/pps),b=line();if(snd||P.segs.length&&v.clientY<l.top-2){to={at:P.segs.length?Math.min(t,Math.max(0,total()-.3)):0};b.style.cssText=`transform:translateX(${to.at*pps-1}px);opacity:.6`;return}
+    const S=starts();let i=P.segs.findIndex((g,k)=>t<S[k]+g.dur/2);if(i<0)i=P.segs.length;to={i};b.style.cssText=`transform:translateX(${(i<P.segs.length?S[i]:total())*pps-1}px)`},end)}
+for(const id of['mediaList','soundList'])$(id).addEventListener('pointerdown',dragIn);
 function dragSeg(e,whole){
   const d=e.target.closest('.seg');if(!d||e.button)return;e.preventDefault();stop();
   const g=P.segs.find(s=>s.id===d.dataset.id),edge=whole?'':e.target.className,m=media.get(g.mid),i=P.segs.indexOf(g),s0=starts()[i],x0=e.clientX,sl0=tl.scrollLeft,head=now,o={...g};let moved=false,to=i,edgeT=0;
+  const slip=!edge&&!whole&&e.altKey&&!g.hold,A=edge==='l'?P.segs[i-1]:g,B=edge==='l'?g:P.segs[i+1],roll2=edge&&e.altKey&&A&&B,oa={...A},ob={...B};
   select(g.id);(lane.querySelector(`[data-id="${g.id}"]`)||lane).focus({preventScroll:true});
   chime('pick');const cur=tiles.get(g.id).d;for(const a of cur.getAnimations())a.finish();const lane0=lane.getBoundingClientRect().left+tl.scrollLeft;let last=null;
   const apply=()=>{
     const ev=last;last=null;if(!ev||!P.segs.includes(g))return; // an undo in the middle of a drag ends it
     const dx=ev.clientX-x0+tl.scrollLeft-sl0;if(!moved){if(Math.abs(dx)<4)return;moved=true;remember();renderButtons()}
-    if(edge==='r'||edge==='l'){
+    if(slip){const by=clamp(-dx/pps*o.speed*(o.rev?-1:1),-o.in,Math.max(0,m.dur-o.in-o.dur*o.speed));g.in=o.in+by;renderTimeline();clipInfo(g);paint()}
+    else if(roll2){const lo=Math.max(.1-oa.dur,ob.hold?-60:-spare(ob,media.get(ob.mid))[0]/ob.speed),hi=Math.min(ob.dur-.1,oa.hold?60:spare(oa,media.get(oa.mid))[1]/oa.speed),by=clamp(dx/pps,Math.min(0,lo),Math.max(0,hi));
+      A.dur=oa.dur+by;if(oa.rev&&!oa.hold)A.in=Math.max(0,oa.in-by*oa.speed);B.dur=ob.dur-by;if(!ob.rev&&!ob.hold)B.in=Math.max(0,ob.in+by*ob.speed);B.keys=shifted(ob.keys,by);now=starts()[P.segs.indexOf(B)]-(edge==='r'?.02:0);renderTimeline();clipInfo(g);paint()}
+    else if(edge==='r'||edge==='l'){
       const min=.1,sp=o.hold?0:o.speed; // a still can be any length, up to a minute
       if(edge==='r'){const max=sp?o.dur+spare(o,m)[1]/sp:60;const raw=s0+o.dur+dx/pps,at=snapEnd(raw,head);g.dur=clamp(at-s0,min,Math.max(min,max));caught(at!==raw&&Math.abs(s0+g.dur-at)<1e-6?at:null);if(o.rev)g.in=Math.max(0,o.in+(o.dur-g.dur)*sp)}
       else{const max=sp?o.dur+spare(o,m)[0]/sp:60,at=head>s0&&head<s0+o.dur&&$('snap').checked&&Math.abs(s0+dx/pps-head)<9/pps?s0+o.dur-(head-s0):snapEnd(s0+o.dur-dx/pps);g.dur=clamp(at-s0,min,max);caught(at!==s0+o.dur-dx/pps&&Math.abs(s0+g.dur-at)<1e-6?at:null);if(!o.rev)g.in=Math.max(0,o.in+(o.dur-g.dur)*sp);g.keys=shifted(o.keys,o.dur-g.dur)}
@@ -1775,7 +1834,7 @@ function dragSeg(e,whole){
     queue.delete('drag');apply();caught(null);letGo();const pull=/translateX\((.+)px/.exec(cur.style.transform);cur.classList.remove('lift');cur.style.transform=cur.style.zIndex='';if($('drop'))$('drop').remove();
     if(!P.segs.includes(g)){refresh();return}
     if(!moved){if(!phone())now=clamp((x0-lane0+tl.scrollLeft)/pps,s0,s0+g.dur-.01);placeHead();paint();return}
-    if(edge!=='l'&&edge!=='r'){P.segs.splice(i,1);P.segs.splice(to>i?to-1:to,0,g);if(!phone())now=starts()[P.segs.indexOf(g)]}
+    if(edge!=='l'&&edge!=='r'&&!slip){P.segs.splice(i,1);P.segs.splice(to>i?to-1:to,0,g);if(!phone())now=starts()[P.segs.indexOf(g)]}
     const t=tiles.get(g.id);if(t&&pull)t.pull=+pull[1];settle();refresh();if(t)t.pull=0;chime('drop')};
   track(e,move,up)}
 lane.addEventListener('keydown',e=>{if(e.key==='Enter'){const d=e.target.closest('.seg');if(d){chime('pick');select(d.dataset.id);jump(starts()[P.segs.findIndex(g=>g.id===sel)])}}});
@@ -1797,7 +1856,18 @@ tl.addEventListener('touchstart',e=>{if(e.touches.length!==2||lifted)return;cons
 tl.addEventListener('touchmove',e=>{if(!pinch||e.touches.length<2)return;const d=gap2(e.touches);soon('pinch',()=>{if(!pinch)return;pps=clamp(pinch.pps*d/pinch.d,8,320);$('zoom').value=100*Math.log(pps/8)/Math.log(40);renderTimeline();if(!phone())tl.scrollLeft=pinch.t*pps-pinch.x})},{passive:true});
 for(const k of['touchend','touchcancel'])tl.addEventListener(k,e=>{if(e.touches.length<2)pinch=null});
 
-function select(id){sel=id;for(const[k,t]of tiles)put(t,'on',k===id,v=>mark(t.d,v));const g=layer(id);showTab(!$('capPane').hidden&&(!id||g&&g.cap)?'caps':id?'clip':'auto');renderButtons();outline()}
+let many=new Set(); // several clips: shift and a press takes everything up to there
+function pickTo(id){const i=P.segs.findIndex(g=>g.id===sel),j=P.segs.findIndex(g=>g.id===id);if(i<0||j<0){select(id);return}many=new Set(P.segs.slice(Math.min(i,j),Math.max(i,j)+1).map(g=>g.id));shown_()}
+function pickAll(){if(P.segs.length<2)return;if(!P.segs.some(g=>g.id===sel))sel=P.segs[0].id;many=new Set(P.segs.map(g=>g.id));shown_()}
+function shown_(){stop();if(many.size<2)many.clear();renderTimeline();showTab('clip');renderButtons();outline()}
+const chosen=()=>P.segs.filter(g=>many.has(g.id));
+function renderMany(p){
+  const C=chosen(),same=k=>C.every(g=>g[k]===C[0][k])?C[0][k]:'',mixed=(o,v)=>v===''?{'':'Different',...o}:o,all=k=>v=>{if(v!=='')commit(()=>{for(const g of C)if(k!=='trans'||P.segs[0]!==g)g[k]=v})};
+  p.replaceChildren(el('div',{textContent:`${C.length} clips`,style:'font-weight:500'}),el('div',{className:'hint',textContent:`${C.reduce((a,g)=>a+g.dur,0).toFixed(1)} seconds together`}),
+    picker('Starts with',mixed(TRANS,same('trans')),same('trans'),null,all('trans')),picker('Look',mixed(LOOKS,same('look')),same('look'),null,all('look')),
+    slider('Volume',C[0].vol,0,2,.05,v=>v?Math.round(v*100)+'%':'Off',v=>{for(const g of C)if(!g.hold)g.vol=v}),
+    button('Fix the colors',()=>fixColors(C)),button('Duplicate',dupSel),button('Delete',removeSel))}
+function select(id){many.clear();sel=id;for(const[k,t]of tiles)put(t,'on',k===id,v=>mark(t.d,v));const g=layer(id);showTab(!$('capPane').hidden&&(!id||g&&g.cap)?'caps':id?'clip':'auto');renderButtons();outline()}
 // the two halves of a piece, cut at the playhead; together they show exactly what the whole did
 function cutHere(what){
   const h=segAt(now);if(!h||h.local<.1||h.g.dur-h.local<.1){toast(`Move the playhead to the middle of a clip, then ${what}.`);return null}
@@ -1806,6 +1876,21 @@ function cutHere(what){
   if(CURVE[g.fx]){a.speed=Math.abs(cut-srcTime(g,0))/a.dur;b.speed=Math.abs(srcTime(g,g.dur)-cut)/b.dur;a.fx=b.fx='none'}else if(g.fx!=='drift')b.fx='none';
   if(g.fade){a.fade=g.fade==='out'?false:'in';b.fade=g.fade==='in'?false:'out'} // the cut itself stays invisible
   if(!g.hold)b.in=Math.min(b.in,media.get(b.mid).dur-b.dur*b.speed);return{...h,a,b}}
+// a part of a piece, from `a` to `b` seconds into it, that shows exactly what the whole did there
+function partOf(g,a,b,id){
+  const K=bake(g),x=srcTime(g,a),y=srcTime(g,b),q={...g,...K,id,dur:b-a,in:g.hold?g.in:Math.min(x,y)};q.keys=shifted(q.keys,a);if(a>1e-3){q.trans='none';if(g.fx!=='drift')q.fx='none'}
+  if(CURVE[g.fx]){q.speed=Math.abs(y-x)/q.dur;q.fx='none'}if(g.fade){const f=a<1e-3&&g.fade!=='out',l=b>g.dur-1e-3&&g.fade!=='in';q.fade=f&&l?true:f?'in':l?'out':false}return q}
+function cutOut(R){ // takes stretches of time out of the edit; captions lose the words said there, and everything after moves up
+  const T=total(),S=starts(),keep=[],segs=[];R=R.map(([a,b])=>[Math.max(0,a),Math.min(T,b)]).filter(([a,b])=>b-a>.03).sort((a,b)=>a[0]-b[0]);if(!R.length)return 0;
+  P.segs.forEach((g,i)=>{const s=S[i];let parts=[[s,s+g.dur]];for(const[a,b]of R)parts=parts.flatMap(([c,d])=>b<=c||a>=d?[[c,d]]:[[c,a],[b,d]].filter(([p,q])=>q-p>=.1));parts.forEach(([c,d],k)=>{keep.push([c,d]);segs.push(d-c>g.dur-1e-6?g:partOf(g,c-s,d-s,k?uid():g.id))})});
+  if(!segs.length){toast('That would leave nothing of your video.');return 0}
+  const map=t=>{let n=0;for(const[a,b]of keep){if(t<=a)break;n+=Math.min(t,b)-a}return n},gone=t=>!keep.some(([a,b])=>t>=a-1e-6&&t<b+1e-6),left=map(T);
+  commit(()=>{hitched=[];P.segs=segs;P.marks=[...new Set(P.marks.filter(t=>t>T||!gone(t)).map(t=>t>T?t-T+left:map(t)))];
+    P.layers=P.layers.filter(g=>{const a=g.at>T?g.at-T+left:map(g.at);if(!g.cap){g.at=a;return true}const W=wordsOf(g),K=W.filter(w=>!gone((w.s+w.e)/2)),b=map(g.at+g.dur);if(!K.length||b-a<.05)return false;if(K.length<W.length)g.text=K.map(w=>w.w).join(' ');if(g.times.length)g.times=K.map(w=>Math.max(0,map(w.s)-a));g.at=a;g.dur=b-a;return true});now=map(now);tidy()});
+  placeHead(true);return T-left}
+const UM=/^(u+h*m+|u+h+|e+r+m*|e+h+m+|h+m+|m+h+m+|a+h+)$/;
+function slack(){ // the ums, and the silences between the words, in the captions there are
+  const W=capsOf().filter(g=>g.times.length).flatMap(wordsOf),ums=[],gaps=[];W.forEach((w,i)=>{if(UM.test(plain(w.w)))ums.push([w.s,w.e]);const n=W[i+1];if(n&&n.s-w.e>.5)gaps.push([w.e,n.s-.15])});return{ums,gaps}}
 // the same actions for something on another track; true when they took care of it
 function onLayer(what){
   const g=layer(sel);if(!g)return false;const m=media.get(g.mid),still=!m||m.kind==='pic',l=now-g.at;
@@ -1826,7 +1911,8 @@ function markHere(){if(!P.segs.length&&!song)return;const i=P.marks.findIndex(t=
 function hop(by){const all=[0,...starts(),total(),...P.marks.filter(t=>t<=total()),...points()].sort((a,b)=>a-b),t=by<0?all.findLast(t=>t<now-.02):all.find(t=>t>now+.02);if(t!=null)jump(t)}
 const points=()=>{const g=layer(sel)||P.segs.find(g=>g.id===sel);if(!g||g.move!=='own')return[];const s=g.lane?g.at:starts()[P.segs.indexOf(g)];return g.keys.filter(k=>k.t>=0&&k.t<=g.dur).map(k=>s+Math.min(k.t,g.dur-.01))}; // the selected thing's points
 function moveSel(by){if(nudge(by))return;const i=P.segs.findIndex(g=>g.id===sel),to=i+by;if(i<0||to<0||to>=P.segs.length)return;commit(()=>{const[g]=P.segs.splice(i,1);P.segs.splice(to,0,g);now=starts()[to]});placeHead(true);const t=tiles.get(sel);if(t)t.d.focus({preventScroll:true})}
-function removeSel(){if(onLayer('del'))return;const i=P.segs.findIndex(g=>g.id===sel);if(i<0)return;commit(()=>{P.segs.splice(i,1);sel=(P.segs[i]||P.segs[i-1]||{}).id||null;now=clamp(now,0,total())});chime('gone')}
+function removeSel(){if(many.size>1){const i=P.segs.findIndex(g=>many.has(g.id));commit(()=>{P.segs=P.segs.filter(g=>!many.has(g.id));many.clear();sel=(P.segs[i]||P.segs[i-1]||{}).id||null;now=clamp(now,0,total())});chime('gone');return}
+  if(onLayer('del'))return;const i=P.segs.findIndex(g=>g.id===sel);if(i<0)return;commit(()=>{P.segs.splice(i,1);sel=(P.segs[i]||P.segs[i-1]||{}).id||null;now=clamp(now,0,total())});chime('gone')}
 function removeClip(m){
   if(m.state!=='ready'){media.delete(m.id);URL.revokeObjectURL(m.url);renderBin();return}
   const n=[...P.segs,...P.layers].filter(g=>g.mid===m.id).length;
@@ -1847,7 +1933,8 @@ function swapSeg(g,m){
     for(const[a,b]of used)over+=Math.max(0,Math.min(b,t+need)-Math.max(a,t));v=v/c-1.6*Math.min(1,over/need)-.9*cut;if(!best||v>best.v)best={v,t}}
   const slow=speed<g.speed-1e-6,at=Math.max(0,best.t),keep=g.ear&&!slow&&!g.rev;commit(()=>Object.assign(g,{mid:m.id,in:at,speed,...(keep?{earBy:g.in+g.earBy-at}:{ear:'',earBy:0})})); // over a shared sound the new picture just covers it
   if(slow)toast(`${m.name} is shorter than this piece, so it plays slower to fill it.`)}
-function dupSel(){if(onLayer('dup'))return;const i=P.segs.findIndex(g=>g.id===sel);if(i<0)return;commit(()=>{const c={...P.segs[i],id:uid()};P.segs.splice(i+1,0,c);sel=c.id});chime('drop')}
+function dupSel(){if(many.size>1){const C=chosen(),i=P.segs.indexOf(C.at(-1));commit(()=>{const N=C.map(g=>({...g,id:uid()}));P.segs.splice(i+1,0,...N);many=new Set(N.map(g=>g.id));sel=N[0].id});chime('drop');return}
+  if(onLayer('dup'))return;const i=P.segs.findIndex(g=>g.id===sel);if(i<0)return;commit(()=>{const c={...P.segs[i],id:uid()};P.segs.splice(i+1,0,c);sel=c.id});chime('drop')}
 let copied=null;
 function copySel(){const g=layer(sel)||P.segs.find(g=>g.id===sel);if(!g)return false;copied=JSON.stringify(g);return true}
 function pasteHere(){
@@ -1985,7 +2072,7 @@ const LOOKED=['font','tstyle','tint','hue','upper','anim'],PLACED=['size','x','y
 function putCaptions(K,hot,also){ // in place of the captions that were there, in their style. `also` changes something else in the same step, and leaves you where you were
   const was=capsOf()[0],look=was?Object.fromEntries([...LOOKED,...PLACED].map(k=>[k,was[k]])):{size:.8,y:lowY()};if(hot!=null)look.anim=hot?wordy(look.anim)?look.anim:'hot':wordy(look.anim)?'none':look.anim||'none';
   commit(()=>{if(also)also();P.layers=P.layers.filter(g=>!g.cap);const mine=K.map(([a,b,text,times=[]])=>newLayer({id:null},{lane:'t',cap:true,at:a,dur:b-a,text,times,...look}));P.layers.push(...mine);
-    for(const g of P.layers)if(g.lane==='t'&&!g.cap&&clash(g,g.row))place(g);tidy();if(also)sel=null;else if(mine.length){sel=mine[0].id;now=mine[0].at+Math.min(.3,mine[0].dur/2)}});if(mine_())showTab('caps');placeHead(true)}
+    for(const g of P.layers)if(g.lane==='t'&&!g.cap&&clash(g,g.row))place(g);tidy();if(also)sel=null;else if(mine.length){sel=mine[0].id;now=mine[0].at+Math.min(.3,mine[0].dur/2)}if(!also)for(const g of mine)unhide(g)});if(mine_())showTab('caps');placeHead(true)}
 const mine_=()=>P.layers.some(g=>g.cap);
 function regroup(fit){const was=P.capFit;if(fit===was)return;const W=capsOf().flatMap(wordsOf);if(!W.length)return;P.capFit=fit;const K=capsFrom(wordGroups(W),0);P.capFit=was;putCaptions(K,null,()=>P.capFit=fit)}
 const tokens=t=>t.split(/\s+/).filter(Boolean),plain=w=>w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')||w;
@@ -2110,12 +2197,12 @@ function renderBin(){
 function renderSounds(){
   const list=assets().filter(m=>m.kind==='sound'),key=list.map(m=>m.id).join();if(renderSounds.key===key)return;renderSounds.key=key;
   $('soundList').replaceChildren(...(list.length?list.map(m=>{const add=el('button',{textContent:'Add',title:'Goes under your clips, at the playhead',onclick:()=>addLayer(m)}),rm=el('button',{textContent:'Remove',onclick:()=>removeClip(m)});add.setAttribute('aria-label','Add '+m.name+' at the playhead');rm.setAttribute('aria-label','Remove '+m.name+' from this project');
-    return el('div',{className:'media',title:m.name,style:'grid-template-columns:minmax(0,1fr)'},el('div',{style:'min-width:0'},el('div',{className:'nm',textContent:m.name}),el('div',{className:'sub',textContent:fmt(m.dur)})),el('div',{className:'do',style:'grid-column:1'},add,rm))}):[el('p',{className:'hint',textContent:'Your recordings and sound effects go here. Record voice is just above the timeline.'})]));
+    const r=el('div',{className:'media',title:m.name,style:'grid-template-columns:minmax(0,1fr)'},el('div',{style:'min-width:0'},el('div',{className:'nm',textContent:m.name}),el('div',{className:'sub',textContent:fmt(m.dur)})),el('div',{className:'do',style:'grid-column:1'},add,rm));r.dataset.id=m.id;return r}):[el('p',{className:'hint',textContent:'Your recordings and sound effects go here. Record voice is just above the timeline.'})]));
   if(!$('blips').firstChild)$('blips').append(fold('Sound effects',el('div',{className:'grid2'},...Object.keys(BLIPS).map(k=>el('button',{textContent:k,title:'Goes under your clips, at the playhead',onclick:()=>{if(!P.segs.length){toast('Add a clip to the timeline first. Everything else goes around it.');return}const m=blip(k);if(!addLayer(m))renderBin()}})))));
   if(!$('hearBox').firstChild){const b=el('input',{type:'checkbox',checked:hearIt});b.onchange=()=>{hearIt=b.checked;try{localStorage.setItem('chop.hear',hearIt?'1':'')}catch(e){}};$('hearBox').append(el('div',{className:'field',title:'Best with headphones, or the microphone picks it up'},el('label',{style:'justify-content:flex-start;gap:8px'},b,'Hear the edit while recording')))}}
 function renderSong(){
   $('addSong').textContent=song?'Change':'Add song';$('delSong').hidden=!song;
-  const own=[el('p',{className:'hint',textContent:'Written on this '+HERE+' from plain sound waves, without anyone\'s recordings. Every press gives a new one.'}),picker('Mood',Object.fromEntries(Object.entries(TUNES).map(([k,t])=>[k,t.name])),mood,null,v=>mood=v),picker('Length',{'30':'30 seconds','60':'1 minute','120':'2 minutes'},songLen,null,v=>songLen=v),(()=>{const b=button(composing?'Writing the song…':'Make a song',makeSong);b.id='makeSong';b.disabled=composing;return b})()];
+  const own=[el('p',{className:'hint',textContent:'Written on this '+HERE+' from plain sound waves, without anyone\'s recordings. Every press gives a new one.'}),picker('Mood',Object.fromEntries(Object.entries(TUNES).map(([k,t])=>[k,t.name])),mood,null,v=>mood=v),picker('Length',{'30':'30 seconds','60':'1 minute','120':'2 minutes'},songLen,null,v=>songLen=v),(()=>{const b=button(composing?'Writing the song…':'Make a song',()=>makeSong());b.id='makeSong';b.disabled=composing;return b})()];
   if(!song){folds['Make a song']??=true;$('songBox').replaceChildren(el('p',{className:'hint',textContent:'Cuts follow its beat.'}),fold('Make a song',...own));return}
   const vol=slider('Volume',P.songVol,0,1,.05,v=>Math.round(v*100)+'%',v=>P.songVol=v),off=slider('Starts at',P.songStart,0,Math.max(.1,song.dur-1),.05,fmt,v=>P.songStart=v);
   const shift=tick_('Move the beat by half',P.offbeat,v=>{P.offbeat=v;toast(P.segs.length?'Beat moved. Make another version to cut on it.':'Beat moved.')});shift.title='For songs where the cuts land between the beats';
@@ -2141,30 +2228,32 @@ function moveFold(g){
     kids.push(el('div',{className:'two'},el('button',{textContent:'Previous',onclick:()=>hop_(-1)}),el('button',{textContent:'Next',onclick:()=>hop_(1)})),el('div',{className:'two'},b),el('p',{className:'hint',textContent:'Move the playhead, then change the place or size. It glides from one point to the next.'}))}
   return fold('Movement',...kids)}
 function tint(name,val,set){const id=uid(),i=el('input',{type:'color',id,value:val});let live=false;i.oninput=()=>{if(!live){stop();remember();live=true}set(i.value);touch();soon('paint',paint)};i.onchange=()=>{if(live){live=false;settle();renderButtons()}};const l=el('label',{},name,i);l.htmlFor=id;return el('div',{className:'field'},l)}
+const allOf=()=>V.easy?[button('Show all settings',()=>setEasy(false))]:[];
 const button=(text,onclick,title='')=>el('button',{className:'wideBtn',textContent:text,onclick,title});
 function picker(name,opts,val,set,act){const id=uid(),s=el('select',{id});for(const k in opts)s.append(el('option',{value:k,textContent:opts[k]}));s.value=val;s.disabled=Object.keys(opts).length<2;s.onchange=()=>act?act(s.value):commit(()=>set(s.value));const lab=el('label',{textContent:name});lab.htmlFor=id;return el('div',{className:'field'},lab,s)}
 function renderClip(){
   const g=P.segs.find(s=>s.id===sel),p=$('clipPane'),up=layer(sel);live_=[];
   if(up){if(up.lane==='t')renderText(up,p);else{renderClip.id=null;renderLayer(up,p)}return}
+  if(many.size>1){renderMany(p);return}
   if(!g){p.replaceChildren(el('p',{className:'hint',textContent:Tap+' a clip in the timeline to change it.'}));return}
   const m=media.get(g.mid);let was={in:g.in,dur:g.dur,speed:g.speed};
   const typing=document.activeElement&&document.activeElement.id==='segText'&&renderClip.id===g.id?document.activeElement.selectionStart:-1;renderClip.id=g.id;
   const txt=el('textarea',{id:'segText',value:g.text,placeholder:'Shown while this clip plays'});let live=false;
   txt.oninput=()=>{if(!live){stop();remember();live=true;renderButtons()}g.text=txt.value;touch();soon('timeline',renderTimeline);soon('paint',paint)};txt.onblur=()=>{if(live){live=false;settle();renderButtons()}};
-  const tl_=el('label',{textContent:'Text'});tl_.htmlFor='segText';
+  const tl_=el('label',{textContent:'What it says'});tl_.htmlFor='segText';
   const pct=v=>v>0?'+'+v:''+v,side=v=>pct(Math.round(v)),set=k=>v=>g[k]=v,adj=(name,k)=>slider(name,g[k],-100,100,1,pct,set(k));
   const em=media.get(g.ear||g.mid)||m,quiet=m.sound==='none'?'This clip has no sound.':m.sound==='long'?'This clip is too long for Scrublane to load its sound.':"Scrublane can't read this clip's sound, so it plays silent.";
   p.replaceChildren(el('div',{className:'nm',textContent:m.name,style:'font-weight:500;overflow:hidden;text-overflow:ellipsis'}),el('div',{className:'hint',id:'segInfo'}),
     ...camFields(g),picker('Swap clip',Object.fromEntries(shots().filter(c=>c.state==='ready').map(c=>[c.id,c.name])),g.mid,null,v=>swapSeg(g,media.get(v))),
     picker('Effect',g.hold?Object.fromEntries(Object.entries(FX).filter(([k])=>!CURVE[k])):FX,g.fx,set('fx')),
-    ...(P.segs[0]===g?[]:[picker('Starts with',withExtras(TRANS,g.trans,'glsl','wipe'),g.trans,null,v=>pickExtra(g,'trans',v)),extraField(g,'trans'),...(g.trans==='none'?[]:[slider('Transition length',g.transLen,.1,1.5,.05,v=>v.toFixed(2)+' s',set('transLen'))])]),
+    ...(P.segs[0]===g?[]:[picker('Starts with',withExtras(TRANS,g.trans,'glsl','wipe'),g.trans,null,v=>pickExtra(g,'trans',v)),...pro(extraField(g,'trans')),...(g.trans==='none'||V.easy?[]:[slider('Transition length',g.transLen,.1,1.5,.05,v=>v.toFixed(2)+' s',set('transLen'))])]),
     ...(g.hold?[]:[slider('Speed',g.speed,.25,3,.05,v=>+v.toFixed(2)+'×',v=>{g.speed=v;const need=was.dur*v;if(need>m.dur){g.dur=m.dur/v;g.in=0}else{g.dur=was.dur;g.in=g.rev?clamp(was.in+was.dur*was.speed-need,0,m.dur-need):Math.min(was.in,m.dur-need)}clipInfo(g)},()=>was={in:g.in,dur:g.dur,speed:g.speed}),
-      tick_('Play backwards',g.rev,set('rev'))]),...(m.kind?[]:[steadyField(g)]),
-    tick_('Fade in and out',g.fade,set('fade')),
+      ...pro(tick_('Play backwards',g.rev,set('rev')))]),...(m.kind?[]:pro(steadyField(g))),
+    ...pro(tick_('Fade in and out',g.fade,set('fade'))),
     fold('Text',el('div',{className:'field'},tl_,txt),picker('Style',TEXTS,g.tstyle,set('tstyle')),picker('Position',SPOTS,g.tpos,set('tpos')),slider('Size',g.tsize,.5,1.6,.05,v=>Math.round(v*100)+'%',set('tsize'))),
-    fold('Framing',picker('Shape',{fill:'Fill the frame',fit:'Show the whole picture'},g.fit?'fit':'fill',v=>g.fit=v==='fit'),poseSlider(g,'Zoom','zoom',1,3.75,.01,v=>Math.round(v*100)+'%'),poseSlider(g,'Left or right','x',-100,100,1,side),poseSlider(g,'Up or down','y',-100,100,1,side),poseSlider(g,'Tilt','rot',-45,45,.5,deg),picker('Turn',TURNS,g.turn,v=>g.turn=+v),tick_('Mirror',g.mirror,set('mirror')),...(g.hold||g.fit||g.turn||!m.samples.some(s=>s.fx!=null)?[]:[button('Follow the action',()=>followIt(g),'Keeps what moves inside the frame')]),el('p',{className:'hint',textContent:'You can also drag the picture in the preview.'})),moveFold(g),
-    fold('Color',picker('Look',withExtras(LOOKS,g.look,'cube'),g.look,null,v=>pickExtra(g,'look',v)),extraField(g,'look'),...(extra(g.look)?[slider('Look strength',g.lookBy,0,1,.05,v=>Math.round(v*100)+'%',set('lookBy'))]:[]),adj('Brightness','light'),adj('Contrast','contrast'),adj('Color strength','color'),adj('Warmth','warm'),slider('Dark corners',g.vig,0,100,1,v=>v||'Off',set('vig')),slider('Blur',g.blur,0,100,1,v=>v||'Off',set('blur')),...(P.segs.length>1?[button('Use on all clips',()=>{commit(()=>{for(const q of P.segs)for(const k of LOOKKEYS)q[k]=g[k]});toast('Every clip has this color now. Undo takes it back.')},'Gives every clip these colors. Blur stays on this clip only')]:[])),
-    ...(g.hold?[]:[fold('Sound',...(em.audio?[slider('Volume',g.vol,0,2,.05,v=>v?Math.round(v*100)+'%':'Off',set('vol')),...(CURVE[g.fx]?[]:[button('Put sound on its own track',()=>splitSound(g),'Then the sound can start before the picture, or run on after it')]),tick_('Clean up speech',g.clean,set('clean')),el('p',{className:'hint',textContent:'Cuts low rumble and turns the background down between words.'})]:[el('p',{className:'hint field',textContent:quiet})]))]));clipInfo(g);
+    fold('Framing',picker('Shape',{fill:'Fill the frame',fit:'Show the whole picture'},g.fit?'fit':'fill',v=>g.fit=v==='fit'),poseSlider(g,'Zoom','zoom',1,3.75,.01,v=>Math.round(v*100)+'%'),...pro(poseSlider(g,'Left or right','x',-100,100,1,side),poseSlider(g,'Up or down','y',-100,100,1,side),poseSlider(g,'Tilt','rot',-45,45,.5,deg)),picker('Turn',TURNS,g.turn,v=>g.turn=+v),tick_('Mirror',g.mirror,set('mirror')),...(g.hold||g.fit||g.turn||!m.samples.some(s=>s.fx!=null)?[]:[button('Follow the action',()=>followIt(g),'Keeps what moves inside the frame')]),el('p',{className:'hint',textContent:'You can also drag the picture in the preview.'})),...pro(moveFold(g)),
+    fold('Color',picker('Look',withExtras(LOOKS,g.look,'cube'),g.look,null,v=>pickExtra(g,'look',v)),...pro(extraField(g,'look')),...(extra(g.look)?[slider('Look strength',g.lookBy,0,1,.05,v=>Math.round(v*100)+'%',set('lookBy'))]:[]),button('Fix the colors',()=>fixColors([g]),'Evens out light, contrast and color casts'),...(P.segs.length>1?[button('Fix the colors of every clip',()=>fixColors(P.segs))]:[]),...(P.segs[0]===g?[]:pro(button('Match the clip before',()=>matchColors(g),'Gives it the light and color of the clip before it'))),adj('Brightness','light'),...pro(adj('Contrast','contrast'),adj('Color strength','color')),adj('Warmth','warm'),...pro(slider('Dark corners',g.vig,0,100,1,v=>v||'Off',set('vig')),slider('Blur',g.blur,0,100,1,v=>v||'Off',set('blur'))),...(P.segs.length>1?[button('Use on all clips',()=>{commit(()=>{for(const q of P.segs)for(const k of LOOKKEYS)q[k]=g[k]});toast('Every clip has this color now. Undo takes it back.')},'Gives every clip these colors. Blur stays on this clip only')]:[])),
+    ...(g.hold?[]:[fold('Sound',...(em.audio?[slider('Volume',g.vol,0,2,.05,v=>v?Math.round(v*100)+'%':'Off',set('vol')),...(CURVE[g.fx]||V.easy?[]:[button('Put sound on its own track',()=>splitSound(g),'Then the sound can start before the picture, or run on after it')]),tick_('Clean up speech',g.clean,set('clean')),el('p',{className:'hint',textContent:'Cuts low rumble and turns the background down between words.'})]:[el('p',{className:'hint field',textContent:quiet})]))]),...allOf());clipInfo(g);
   if(typing>=0){txt.focus({preventScroll:true});txt.setSelectionRange(typing,typing)} // the panel was redrawn under someone typing
 }
 const deg=v=>(v>0?'+':'')+Math.round(v*2)/2+'°';
@@ -2179,7 +2268,7 @@ function renderText(g,p){
   p.replaceChildren(el('div',{textContent:g.cap?'Caption':'Text',style:'font-weight:500'}),el('div',{className:'hint',id:'segInfo'}),box,
     picker('Font',Object.fromEntries(Object.entries(FONTS).map(([k,f])=>[k,f[0]])),g.font,set('font')),picker('Style',WORDS,g.tstyle,set('tstyle')),tint('Color',g.tint,set('tint')),picker('Animation',ANIMS,g.anim,null,v=>{commit(()=>g.anim=v);renderClip()}),...(wordy(g.anim)?[tint('Highlight',hueOf(g),set('hue'))]:[]),tick_('All capitals',g.upper,set('upper')),
     poseSlider(g,'Size','size',.3,3,.05,pct),...(others.length?[button(g.cap?'Use this style on all captions':'Use this style on all text',()=>{commit(()=>{for(const q of others){for(const k of[...LOOKED,...(g.cap?PLACED:[])])q[k]=shown(g)[k];if(g.cap){q.move='none';q.keys=[]}}});toast(g.cap?'All captions look like this one now.':'All text looks like this now.')})]:[]),...(g.cap?[button('See all captions',openCaps)]:[]),
-    fold('Place',poseSlider(g,'Left or right','x',-100,100,1,side),poseSlider(g,'Up or down','y',-100,100,1,side),poseSlider(g,'Tilt','rot',-180,180,1,deg),poseSlider(g,'See-through','alpha',0,1,.05,v=>v>0?pct(v):'Off',v=>1-v),el('p',{className:'hint',textContent:'You can also drag it in the preview, or pull a corner.'})),moveFold(g));
+    ...pro(fold('Place',poseSlider(g,'Left or right','x',-100,100,1,side),poseSlider(g,'Up or down','y',-100,100,1,side),poseSlider(g,'Tilt','rot',-180,180,1,deg),poseSlider(g,'See-through','alpha',0,1,.05,v=>v>0?pct(v):'Off',v=>1-v),el('p',{className:'hint',textContent:'You can also drag it in the preview, or pull a corner.'})),moveFold(g)),...allOf());
   layerInfo(g);back()}
 /* every caption in a list, to read and correct, and one style for all of them */
 const CAPLOOKS={plain:['Clean',{font:'sans',tstyle:'clean',tint:'#ffffff',hue:'',upper:false,anim:'none'}],loud:['Highlight',{font:'sans',tstyle:'bold',tint:'#ffffff',hue:'#ffd84a',upper:false,anim:'hot'}],
@@ -2190,7 +2279,9 @@ let capView='words',capLive=null,capOn=null;const capRows=new Map();
 function openCaps(){if(!mine_()||!phone()&&!$('side').offsetWidth){askCaptions();return}if(phone())openSheet('caps');else showTab('caps')}
 function capDone(){if(!capLive)return;capLive=null;settle();renderButtons()} // typing in one caption is one undo step
 function capRow(g){
-  const id=g.id,at=el('button',{title:'Go there',onclick:()=>{select(id);const g=layer(id);jump(g.at+Math.min(.02,g.dur/2))}}),t=el('textarea',{rows:1,spellcheck:true}),d=el('div',{className:'cap'},at,t);
+  const id=g.id,at=el('button',{title:'Go there',onclick:()=>{select(id);const g=layer(id);jump(g.at+Math.min(.02,g.dur/2))}}),t=el('textarea',{rows:1,spellcheck:true}),out=el('button',{className:'out',title:'Takes the picture and sound of these words out too'}),d=el('div',{className:'cap'},at,t,out);
+  const some=()=>{const v=t.value,a=t.selectionStart,b=t.selectionEnd;return b>a&&v.slice(a,b).trim()&&v.slice(a,b).trim()!==v.trim()?[tokens(v.slice(0,a)+'\u0001').length-1,tokens(v.slice(0,b).trimEnd()).length]:null},name=()=>out.textContent=some()?'Cut these words out of the video':'Cut this out of the video';name();for(const k of['select','keyup','pointerup','focus'])t.addEventListener(k,()=>setTimeout(name));
+  out.onclick=()=>{capDone();const g=layer(id);if(!g)return;const p=some(),W=wordsOf(g),K=p?W.slice(p[0],p[1]):W,n=K.length&&cutOut([[K[0].s,p&&p[1]<W.length?K.at(-1).e:g.at+g.dur]]);if(n){chime('gone');toast(`Cut ${n.toFixed(1)} seconds out of the video. Undo takes it back.`)}};
   t.onfocus=()=>{const g=layer(id);if(!g)return;stop();if(sel!==id)select(id);if(now<g.at||now>=g.at+g.dur)jump(g.at+Math.min(.02,g.dur/2))};
   t.oninput=()=>{const g=layer(id);if(!g)return;if(!capLive||capLive.id!==id){capDone();stop();remember();renderButtons();capLive={id,was:{...g}}}g.text=t.value;g.times=refit(capLive.was,g.text);tallRow(t);touch();soon('timeline',renderTimeline);soon('paint',paint)};
   t.onblur=capDone;
@@ -2203,13 +2294,14 @@ function capRow(g){
 const tallRow=CSS.supports('field-sizing','content')?()=>{}:t=>{t.style.height='0';t.style.height=t.scrollHeight+'px'};
 function capFocus(id,where){const r=capRows.get(id);if(r){r.t.focus();r.t.setSelectionRange(where,where)}}
 function capSplit(id,c){ // the words behind the cursor become the next caption, from the moment they are said
-  capDone();const g=layer(id),a=g.text.slice(0,c).trim(),b=g.text.slice(c).trim();if(!a||!b)return;const all=a+' '+b,W=wordsOf({...g,text:all,times:refit(g,all)}),n=tokens(a).length,cut=clamp(W[n].s,g.at+g.dur*.1,g.at+g.dur*.9),timed=g.times.length>0,l=cut-g.at,end=g.at+g.dur;let q;
+  capDone();const g=layer(id),a=g.text.slice(0,c).trim(),b=g.text.slice(c).trim();if(!a||!b)return;if(g.dur<.11){toast('This caption is too short to split.');return}const all=a+' '+b,W=wordsOf({...g,text:all,times:refit(g,all)}),n=tokens(a).length,cut=clamp(W[n].s,g.at+Math.max(.05,g.dur*.1),g.at+g.dur-Math.max(.05,g.dur*.1)),timed=g.times.length>0,l=cut-g.at,end=g.at+g.dur;let q;
   commit(()=>{Object.assign(g,bake(g));q={...g,id:uid(),at:cut,dur:end-cut,text:b,times:timed?W.slice(n).map(w=>Math.max(0,w.s-cut)):[],keys:shifted(g.keys,l)};g.dur=l;g.text=a;g.times=timed?W.slice(0,n).map(w=>Math.min(l,w.s-g.at)):[];P.layers.push(q);sel=q.id});chime('cut');capFocus(q.id,0)}
 function capJoin(one,two){
   capDone();const a=layer(one),b=layer(two),x=a.text.trim(),y=b.text.trim(),W=[...wordsOf({...a,text:x}),...wordsOf({...b,text:y})],timed=a.times.length+b.times.length>0;
   commit(()=>{if(x&&y||!x){a.dur=Math.max(a.at+a.dur,b.at+b.dur)-a.at;a.times=timed?W.map(w=>w.s-a.at):[]}a.text=[x,y].filter(Boolean).join(' ');P.layers=P.layers.filter(g=>g!==b);sel=a.id;tidy()});capFocus(a.id,x.length)}
 function capMatch(){ // what is in the search box, as whole words where it starts and ends with a letter
   const q=$('capFind').value.trim();if(!q)return null;const w=/[\p{L}\p{N}]/u,e=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+');return new RegExp((w.test(q[0])?'(?<![\\p{L}\\p{N}])':'')+e+(w.test(q.at(-1))?'(?![\\p{L}\\p{N}])':''),'giu')}
+$('capTidy').onclick=()=>{capDone();const{ums,gaps}=slack(),n=cutOut([...ums,...gaps]);if(n){chime('gone');toast(`Your video is ${n.toFixed(1)} seconds shorter. Undo takes it back.`)}};
 function swapWords(){const re=capMatch(),to=$('capWith').value.trim();if(!re)return;let n=0;const C=capsOf().map(g=>[g,g.text.replace(re,()=>{n++;return to}).replace(/ {2,}/g,' ').trim()]);
   if(!n){toast(`No caption has the word "${$('capFind').value.trim()}".`);return}
   commit(()=>{for(const[g,t]of C)if(t!==g.text){g.times=refit(g,t);g.text=t}P.layers=P.layers.filter(g=>!g.cap||g.text.trim());tidy()});$('capFind').value=to;renderCaps();chime('done');toast(`Changed ${n} ${n===1?'place':'places'}.`)}
@@ -2224,7 +2316,8 @@ function renderCaps(){
   for(const g of C){if(q&&!g.text.toLowerCase().includes(q)&&!(capLive&&capLive.id===g.id))continue;live.add(g.id);let r=capRows.get(g.id);if(!r)capRows.set(g.id,r=capRow(g));if(box.children[k]!==r.d)box.insertBefore(r.d,box.children[k]||null);k++;
     const at=fmt(g.at);if(r.at.textContent!==at){r.at.textContent=at;r.at.setAttribute('aria-label','Go to '+at);r.t.setAttribute('aria-label','Caption at '+at)}if(r.t.value!==g.text){r.t.value=g.text;tallRow(r.t)}}
   for(const[id,r]of capRows)if(!live.has(id)){capRows.delete(id);r.d.remove()}
-  if(!capRows.has(capOn))capOn=null;capMark()}
+  if(!capRows.has(capOn))capOn=null;capMark();
+  const{ums,gaps}=slack(),n=ums.length+gaps.length,say=(k,w)=>k?`${k} ${w}${k===1?'':'s'}`:'';$('capTidy').hidden=!n;if(n)$('capTidy').textContent='Cut out '+[say(ums.length,'um'),say(gaps.length,'pause')].filter(Boolean).join(' and ')}
 function renderCapStyle(C){
   const g=C[0],all=fn=>v=>{for(const q of capsOf())fn(q,v)},set=k=>all((q,v)=>q[k]=v),still=k=>all((q,v)=>{if(q.move==='own')Object.assign(q,vals(posed(q,0)));q[k]=v;q.move='none';q.keys=[]}),again=fn=>v=>{commit(()=>fn(v));renderCaps()};
   const looks=el('div',{id:'capLooks',role:'group',ariaLabel:'Looks'},...Object.values(CAPLOOKS).map(([name,look])=>{const c=el('canvas',{width:240,height:120,ariaHidden:'true'}),on=Object.keys(look).every(k=>C.every(q=>q[k]===look[k]));
@@ -2245,38 +2338,39 @@ function renderLayer(g,p){
     ...(g.lane==='v'?[picker('Shape',{box:'Smaller, on top',fill:'Fill the frame'},g.fit,v=>{g.fit=v;g.x=g.y=0}),
       ...(full?[poseSlider(g,'Zoom','zoom',1,3.75,.01,pct)]:[poseSlider(g,'Size','size',.1,2,.01,pct),picker('Corners',{none:'Square',soft:'Rounded',circle:'Circle'},g.round,set('round'))]),
       poseSlider(g,'Left or right','x',-100,100,1,side),poseSlider(g,'Up or down','y',-100,100,1,side),...(full?[]:[el('p',{className:'hint',textContent:'You can also drag it in the preview, or pull a corner.'})]),
-      poseSlider(g,'See-through','alpha',0,1,.05,v=>v>0?pct(v):'Off',v=>1-v),...(m.kind==='pic'?[]:[speed,tick_('Play backwards',g.rev,set('rev')),steadyField(g)]),
-      fold('Turn and mirror',poseSlider(g,'Tilt','rot',-180,180,1,deg),picker('Turn',TURNS,g.turn,v=>g.turn=+v),tick_('Mirror',g.mirror,set('mirror'))),moveFold(g),
-      fold('Green screen and overlays',tick_('Remove a color',g.cut,v=>g.cut=v?cornerColor(m):''),...(g.cut?[tint('Color to remove',g.cut,set('cut')),slider('How much',g.cutBy,.05,1,.01,pct,set('cutBy'))]:[]),picker('Blend',BLENDS,g.blend,set('blend')))]:[]),
-    ...(g.lane==='a'||m.audio?[slider('Volume',g.vol,0,2,.05,v=>v?pct(v):'Off',set('vol'))]:[]),...(g.lane==='a'?[tick_('Play backwards',g.rev,set('rev'))]:[]),
+      ...pro(poseSlider(g,'See-through','alpha',0,1,.05,v=>v>0?pct(v):'Off',v=>1-v)),...(m.kind==='pic'?[]:[speed,...pro(tick_('Play backwards',g.rev,set('rev')),steadyField(g))]),
+      ...pro(fold('Turn and mirror',poseSlider(g,'Tilt','rot',-180,180,1,deg),picker('Turn',TURNS,g.turn,v=>g.turn=+v),tick_('Mirror',g.mirror,set('mirror'))),moveFold(g),
+      fold('Green screen and overlays',tick_('Remove a color',g.cut,v=>g.cut=v?cornerColor(m):''),...(g.cut?[tint('Color to remove',g.cut,set('cut')),slider('How much',g.cutBy,.05,1,.01,pct,set('cutBy'))]:[]),picker('Blend',BLENDS,g.blend,set('blend'))))]:[]),
+    ...(g.lane==='a'||m.audio?[slider('Volume',g.vol,0,2,.05,v=>v?pct(v):'Off',set('vol'))]:[]),...(g.lane==='a'?pro(tick_('Play backwards',g.rev,set('rev'))):[]),
     slider('Fade in and out',g.fade,0,3,.1,secs,set('fade')),
-    ...(g.lane==='a'||m.audio?[tick_('Clean up speech',g.clean,set('clean')),el('p',{className:'hint',textContent:'Cuts low rumble and turns the background down between words.'})]:[]));layerInfo(g)}
+    ...(g.lane==='a'||m.audio?[tick_('Clean up speech',g.clean,set('clean')),el('p',{className:'hint',textContent:'Cuts low rumble and turns the background down between words.'})]:[]),...allOf());layerInfo(g)}
 function clipInfo(g){const e=$('segInfo');if(e)e.textContent=g.hold?`${media.get(g.mid).kind?'Photo':'Still picture'}, ${g.dur.toFixed(2)} seconds`:`${g.dur.toFixed(2)} seconds, from ${fmt(srcTime(g,0))}${g.rev?' back':''}`;choreInfo()}
 function showTab(t){$('autoPane').hidden=t!=='auto';$('clipPane').hidden=t!=='clip';$('capPane').hidden=t!=='caps';$('tabCaps').setAttribute('aria-pressed',t==='caps');$('tabAuto').setAttribute('aria-pressed',t==='auto');$('tabClip').setAttribute('aria-pressed',t==='clip');if(t==='clip')renderClip();if(t==='caps')renderCaps()}
+let earsOn=false;setTimeout(()=>canHear().then(l=>{if(l){earsOn=true;renderAuto()}}),600);$('tune').onchange=()=>renderAuto();
 function renderAuto(){
   if(!$('styles').firstChild)$('styles').append(...Object.entries(STYLES).map(([k,s])=>{const b=el('button',{className:'style',onclick:()=>{style=k;renderAuto()}},el('b',{textContent:s.name}),el('span',{textContent:s.desc}));b.dataset.k=k;return b}));
   for(const b of $('styles').children)b.setAttribute('aria-pressed',b.dataset.k===style);
-  $('lenField').hidden=$('boomField').hidden=style==='talking';$('len').options[3].disabled=!song;
+  $('lenField').hidden=$('boomField').hidden=talky(style);$('len').lastElementChild.disabled=!song;if(!song&&$('len').value==='0')$('len').value='30';$('tuneField').hidden=!!song||talky(style);$('sayField').hidden=!talky(style)||!earsOn||capsOf().length>0;
   $('versField').hidden=!versions.length;
   $('vers').replaceChildren(...versions.map((v,i)=>{const b=el('button',{textContent:i+1,title:STYLES[v.style].name,onclick:()=>useVersion(i)});b.setAttribute('aria-label',`Version ${i+1}, ${STYLES[v.style].name}`);b.setAttribute('aria-pressed',i===curVer);return b}));
   renderButtons();
 }
 function renderButtons(){
   const ms=shots(),ready=ms.some(m=>m.state==='ready'),busy=ms.some(m=>m.state!=='ready'),has=P.segs.length>0,on=P.segs.some(g=>g.id===sel)||!!layer(sel);$('rec').disabled=!has&&!mic||waking;$('rec').firstChild.textContent=mic?'Stop':'Record';$('rec').lastChild.hidden=!!mic;$('rec').classList.toggle('on',!!mic);
-  $('make').disabled=!ready||busy;$('make').textContent=busy?'Scanning clips…':versions.some(v=>v.style===style)?'Make another version':'Make edit';
+  $('make').disabled=!ready||busy||composing||waking;$('make').textContent=busy?'Scanning clips…':composing?'Writing the song…':versions.some(v=>v.style===style)?'Make another version':'Make edit';
   $('bigToo').disabled=!has;$('export').disabled=$('play').disabled=$('toStart').disabled=$('split').disabled=$('freeze').disabled=$('addText').disabled=$('addCaps').disabled=!has;$('big').hidden=!has;for(const id of['cutBack','stepBack','stepNext','cutNext','full'])$(id).disabled=!has;$('mark').disabled=!has&&!song;$('del').disabled=$('dup').disabled=!on;
   // only the next step is coral: add clips, then make an edit, then export
-  $('make').className=has||!ready||busy||!song&&style!=='talking'?'solid':'main';$('export').className=has?'main':'solid';
+  $('make').className=has||!ready||busy||!phone()?'solid':'main';$('export').className=has?'main':'solid';
   $('undo').disabled=!past.length;$('redo').disabled=!future.length;
   $('barMain').hidden=on;$('barClip').hidden=!on;$('barText').disabled=$('barCaps').disabled=!has;$('barAuto').className=has||!ready||busy?'':'main';document.body.classList.toggle('blank',!has);if(!on&&document.body.dataset.sheet==='clip')closeSheet();
   if(waking){$('play').disabled=$('export').disabled=true}
   $('empty').hidden=has;if(has&&$('screen').style.visibility==='hidden'&&!calm.matches)$('screen').animate([{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'none'}],{duration:320,easing:EASE});$('screen').style.visibility=has?'visible':'hidden';
   $('emptyTitle').textContent=opening?'Opening your project':!ms.length?finger?'Add your clips and a song':'Drop your clips and a song here':busy?'Looking through your clips':'Ready to edit';
-  $('emptyText').textContent=opening?'':!ms.length?`Everything stays on this ${HERE}.`:busy?'Scrublane is finding the good moments.':song?'Pick a style, then make an edit.':'Add a song so the cuts can follow its beat, or let Scrublane write one.';
-  {const pick=phone()&&ms.length&&(song||style==='talking');$('emptyBtn').hidden=opening||ms.length>0&&(busy||!!song&&!pick);$('emptyBtn').dataset.next=pick?'auto':ms.length?'song':'clips';$('emptyBtn').textContent=pick?'Pick a style':ms.length?'Add song':'Add clips';$('emptySong').hidden=$('emptyBtn').hidden||$('emptyBtn').dataset.next!=='song';$('emptySong').disabled=composing;$('emptySong').textContent=composing?'Writing the song…':'Make a song'}$('emptyBtn').className=style==='talking'&&ms.length?'':'main';
+  $('emptyText').textContent=opening?'':!ms.length?`Everything stays on this ${HERE}.`:busy?'Scrublane is finding the good moments.':talky(style)||song?'Pick a style, then make an edit.':$('tune').checked?'Scrublane writes a song and cuts your clips to it. You can also add your own.':'Add a song so the cuts can follow its beat.';
+  {const b=$('emptyBtn'),next=!ms.length?'clips':phone()?'auto':'make';b.hidden=opening||ms.length>0&&busy;b.dataset.next=next;b.disabled=composing;b.className='main';b.textContent=composing?'Writing the song…':{clips:'Add clips',auto:'Pick a style',make:'Make edit'}[next];$('emptySong').hidden=b.hidden||!ms.length||!!song||composing;$('emptySong').textContent='Add song'}
 }
 function sizeScreen(){const[w,h]=SIZES[P.ratio];if(screen_.width!==w/2||screen_.height!==h/2){screen_.width=w/2;screen_.height=h/2;$('view').style.setProperty('--tall',h/w)}$('ratio').value=P.ratio}
-function refresh(){touch();if(document.activeElement!==$('name'))$('name').value=P.name;document.title=P.name+' in Scrublane';if(!P.segs.some(g=>g.id===sel)&&!layer(sel))sel=null;now=clamp(now,0,total());sizeScreen();renderBin();glide();renderSong();renderClip();renderCaps();renderAuto();if(!sel&&!$('clipPane').hidden)showTab('auto');paint()}
+function refresh(){touch();if(document.activeElement!==$('name'))$('name').value=P.name;document.title=P.name+' in Scrublane';if(!P.segs.some(g=>g.id===sel)&&!layer(sel))sel=null;if(many.size){many=new Set(chosen().map(g=>g.id));if(many.size<2||!many.has(sel))many.clear()}now=clamp(now,0,total());sizeScreen();renderBin();glide();renderSong();renderClip();renderCaps();renderAuto();if(!sel&&!$('clipPane').hidden)showTab('auto');paint()}
 
 /* ───────── Export: encode frame by frame, then write the MP4 ───────── */
 const FPS=30;
@@ -2312,7 +2406,7 @@ let aacLate=0;async function aacDelay(ac){
     aacDelay.seen=where-at-own;if(top<.1||aacDelay.seen<0||aacDelay.seen>4200)throw new Error('unclear');aacLate=/Mac/.test(navigator.userAgent)?usual:Math.round(aacDelay.seen/16)*16||usual}catch(e){aacLate=usual}
   return aacLate}
 let cancelExp=false,expUrl=null;
-const CHOICE={size:'1080',fps:'30',codec:'h264',quality:'high',loud:'mix'};let choice={...CHOICE};
+const CHOICE={size:'1080',fps:'30',codec:'h264',quality:'high',loud:'social'};let choice={...CHOICE};
 try{const c=JSON.parse(localStorage.getItem('chop.export')||'{}');for(const k in CHOICE)if(typeof c[k]==='string')choice[k]=c[k]}catch(e){}
 function videoSettings(){ // what the chosen size, speed and quality mean for the encoder
   const k={'720':2/3,'1080':1,'4k':2}[choice.size]||1,[W,H]=SIZES[P.ratio].map(n=>Math.round(n*k)),fps=+choice.fps||30,hevc=choice.codec==='hevc',rate=W*H*fps,step=rate<63e6?0:rate<126e6?1:rate<252e6?2:3;
@@ -2384,11 +2478,14 @@ function mp4(V,A,T){
   return new Blob([ftyp,moov(),...head,...data],{type:'video/mp4'});
 }
 const ASK=[['size','Size',{'720':'720p, smaller file','1080':'1080p','4k':'4K'}],['fps','Frames per second',{'30':'30','60':'60'}],['quality','Quality',{small:'Small file',good:'Good',high:'Best'}],['codec','Video type',{h264:'H.264, plays anywhere',hevc:'HEVC, smaller file'}],['loud','Loudness',{mix:'As it sounds now',social:'Social media (-14 LUFS)',tv:'TV (-23 LUFS)'}]];
+const GOALS={post:['TikTok, YouTube, Instagram',{...CHOICE}],send:['Sending to someone, small file',{...CHOICE,size:'720',quality:'small'}],keep:['Keeping, in 4K',{...CHOICE,size:'4k',loud:'mix'}]},goalOf=()=>Object.keys(GOALS).find(k=>Object.keys(CHOICE).every(c=>choice[c]===GOALS[k][1][c]))||'own';
 function askExport(){ // the choices, before anything is made
   stop();$('expTitle').textContent='Export video';$('expForm').hidden=$('expGo').hidden=false;$('expBar').hidden=$('expVid').hidden=$('expSave').hidden=$('expShare').hidden=true;$('expCancel').textContent='Cancel';$('expPic').hidden=false;$('expSrt').hidden=!capsOf().length;
   const hint=async()=>{const{W,H,vc}=videoSettings();$('expText').textContent=`${fmt(total())}, ${W} × ${H}, about ${Math.max(1,Math.round((vc.bitrate+192e3)*total()/8e6))} MB${P.layers.some(g=>lateBy(g)>.05)?'. Whatever runs past the end of your clips is left out':''}`;
     let ok=true;try{ok=!window.VideoEncoder||!!await workable(videoSettings())}catch(e){ok=false}if(vc.codec!==videoSettings().vc.codec)return;$('expGo').disabled=!ok;if(!ok)$('expText').textContent="This "+HERE+" can't make that kind of video. Try another file type or size."};
-  $('expForm').replaceChildren(...ASK.map(([k,name,opts])=>{const s=el('select',{id:'exp-'+k});for(const o in opts)s.append(el('option',{value:o,textContent:opts[o]}));s.value=choice[k];if(!s.value)s.value=choice[k]=CHOICE[k];s.onchange=()=>{choice[k]=s.value;try{localStorage.setItem('chop.export',JSON.stringify(choice))}catch(e){}hint()};const l=el('label',{textContent:name});l.htmlFor=s.id;return el('div',{className:'pair'},l,s)}));
+  const keep_=()=>{try{localStorage.setItem('chop.export',JSON.stringify(choice))}catch(e){}hint()},goal=el('select',{id:'exp-for'}),fill=()=>{const at=goalOf();goal.replaceChildren(...Object.entries(GOALS).map(([k,g])=>el('option',{value:k,textContent:g[0]})),...(at==='own'?[el('option',{value:'own',textContent:'Your own choices'})]:[]));goal.value=at};fill();
+  goal.onchange=()=>{if(!GOALS[goal.value])return;Object.assign(choice,GOALS[goal.value][1]);for(const k in CHOICE)$('exp-'+k).value=choice[k];fill();keep_()};
+  const more=el('details',{id:'expMore',open:!V.easy||goalOf()==='own'},el('summary',{textContent:'More choices'}),...ASK.map(([k,name,opts])=>{const s=el('select',{id:'exp-'+k});for(const o in opts)s.append(el('option',{value:o,textContent:opts[o]}));s.value=choice[k];if(!s.value)s.value=choice[k]=CHOICE[k];s.onchange=()=>{choice[k]=s.value;fill();keep_()};const l=el('label',{textContent:name});l.htmlFor=s.id;return el('div',{className:'pair'},l,s)})),gl=el('label',{textContent:'For'});gl.htmlFor=goal.id;$('expForm').replaceChildren(el('div',{className:'pair'},gl,goal),more);
   hint();if(!$('exp').open){$('exp').showModal();chime('open')}$('expGo').focus()}
 async function savePicture(){ // the frame at the playhead, as large as the video would be
   $('expPic').disabled=true;const px=new Pool(2),up=new Pool(4);
@@ -2510,10 +2607,10 @@ async function openProject(){
 
 /* ───────── Wiring ───────── */
 $('addClips').onclick=()=>$('clipFile').click();$('addSong').onclick=()=>$('songFile').click();
-$('emptyBtn').onclick=()=>{const n=$('emptyBtn').dataset.next;n==='auto'?openSheet('auto'):$(n==='song'?'songFile':'clipFile').click()};
+$('emptyBtn').onclick=()=>{const n=$('emptyBtn').dataset.next;n==='auto'?openSheet('auto'):n==='make'?makeNow():$('clipFile').click()};
 for(const[f,how]of[['clipFile'],['songFile','song'],['soundFile','sound']])$(f).onchange=e=>{addFiles(e.target.files,how);e.target.value=''};
 for(const id of['lookFile','transFile'])$(id).onchange=e=>{const g=P.segs.find(g=>g.id===sel);addExtras([...e.target.files],g);e.target.value=''};
-$('emptySong').onclick=makeSong;$('addSound').onclick=()=>$('soundFile').click();$('rec').onclick=$('micStop').onclick=record;
+$('emptySong').onclick=()=>$('songFile').click();$('addSound').onclick=()=>$('soundFile').click();$('rec').onclick=$('micStop').onclick=record;
 $('delSong').onclick=removeSong;
 let naming=null; // the name before you started typing; what you type is saved as you go
 $('name').oninput=()=>{const v=$('name').value.trim();if(naming===null){naming=P.name;remember();renderButtons()}P.name=v||naming;document.title=P.name+' in Scrublane';touch()};
@@ -2581,7 +2678,7 @@ addEventListener('pageshow',e=>{if(e.persisted&&left)location.reload()});
 $('ratio').onchange=e=>commit(()=>P.ratio=e.target.value);
 $('undo').onclick=()=>step(past,future);$('redo').onclick=()=>step(future,past);
 $('play').onclick=()=>mic&&mic.cancel?mic.cancel():playing?stop():play();$('toStart').onclick=()=>{stop();now=0;tl.scrollLeft=0;placeHead();paint()};
-$('split').onclick=splitHere;$('del').onclick=removeSel;$('dup').onclick=dupSel;$('make').onclick=makeEdit;$('export').onclick=askExport;
+$('split').onclick=splitHere;$('del').onclick=removeSel;$('dup').onclick=dupSel;$('make').onclick=makeNow;$('export').onclick=askExport;
 $('tabAuto').onclick=()=>showTab('auto');$('tabClip').onclick=()=>showTab('clip');$('tabCaps').onclick=()=>showTab('caps');
 $('zoom').oninput=()=>soon('zoom',()=>{const at=now*pps-tl.scrollLeft;pps=zoomToPps(+$('zoom').value);renderTimeline();tl.scrollLeft=now*pps-clamp(at,0,tlW)});
 $('expGo').onclick=runExport;
@@ -2604,12 +2701,14 @@ document.addEventListener('keydown',e=>{
   else if(e.ctrlKey&&k==='y'){e.preventDefault();step(future,past)}
   else if(cmd&&!e.altKey&&!e.shiftKey&&(k==='c'||k==='x')){if(getSelection().isCollapsed&&copySel()){e.preventDefault();if(k==='x')removeSel()}}
   else if(cmd&&!e.altKey&&!e.shiftKey&&k==='v'){if(copied){e.preventDefault();if(!e.repeat)pasteHere()}}
-  else if(cmd||e.repeat&&/^([sdqwfmrtp?]|backspace|delete)$/.test(k))return; // holding a key down must not eat clip after clip
+  else if(cmd&&!e.altKey&&!e.shiftKey&&k==='a'){e.preventDefault();pickAll()}
+  else if(cmd||e.repeat&&/^([jklsdqwfmrtp?]|backspace|delete)$/.test(k))return; // holding a key down must not eat clip after clip
   else if(e.altKey&&(k==='arrowleft'||k==='arrowright')&&e.target.type!=='range'){e.preventDefault();moveSel(k==='arrowleft'?-1:1)}
   else if(e.altKey&&(k==='arrowup'||k==='arrowdown')&&layer(sel)&&e.target.type!=='range'){e.preventDefault();const g=layer(sel);nudge(0,(k==='arrowup')===(g.lane!=='a')?1:-1)}
   else if(e.altKey)return;
   else if(k==='escape'&&mic&&mic.cancel)mic.cancel();
-  else if(k===' '&&!/^(BUTTON|SUMMARY|A)$/.test(e.target.tagName)&&e.target.type!=='checkbox'){e.preventDefault();mic&&mic.cancel?mic.cancel():playing?stop():play()}
+  else if(k===' '&&!/^(BUTTON|SUMMARY|A)$/.test(e.target.tagName)&&e.target.type!=='checkbox'){e.preventDefault();mic&&mic.cancel?mic.cancel():playing||race?stop():play()}
+  else if(k==='j')shuttle(race<0?Math.max(-8,race*2):-1);else if(k==='k'){mic&&mic.cancel?0:stop()}else if(k==='l')shuttle(race>0?Math.min(8,race*2):playing?2:1);
   else if(/^[1-9]$/.test(k)&&crewAt(segAt(now))){const q=crewAt(segAt(now)).list[k-1];if(q)toCam(q.mid)}
   else if(k==='s')P.segs.length&&splitHere();else if(k==='d')dupSel();else if(k==='q'||k==='w')P.segs.length&&trimHere(k==='q');else if(k==='f')freezeHere();else if(k==='m')markHere();else if(k==='r')record();else if(k==='t'){if(P.segs.length){e.preventDefault();addText()}}else if(k==='p')fullScreen();else if(k==='?')showKeys();
   else if((k==='arrowup'||k==='arrowdown')&&e.target.type!=='range'){e.preventDefault();hop(k==='arrowup'?-1:1)}
@@ -2617,7 +2716,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='backspace'||k==='delete'){e.preventDefault();removeSel()}
   else if((k==='arrowleft'||k==='arrowright')&&e.target.type!=='range'){e.preventDefault();jump(now+(k==='arrowleft'?-1:1)*(e.shiftKey?1:1/FPS))}
 });
-const KEYS=[['Space','Play or pause'],['← →','One frame back or forward'],['Shift ← →','One second back or forward'],['↑ ↓','Previous or next cut, marker or point'],['Home, End','Start or end'],['S','Split at the playhead'],['Q, W','Cut away everything before or after the playhead'],['D','Duplicate the selected clip'],['F','Freeze the picture at the playhead'],['T','Add text'],['1 to 9','Cut to that camera'],[/Mac/.test(navigator.userAgent)?'⌘ C, ⌘ X, ⌘ V':'Ctrl C, Ctrl X, Ctrl V','Copy, cut and paste'],['M','Add or remove a marker'],['R','Record your voice, or stop'],['P','Preview full screen'],['Delete','Delete the selected clip'],['Alt ← →','Move the selected clip'],['Alt ↑ ↓','Move something on another track up or down'],[/Mac/.test(navigator.userAgent)?'⌘ Z, ⇧ ⌘ Z':'Ctrl Z, Ctrl Y','Undo or redo']];
+const KEYS=[['Space','Play or pause'],['J, K, L','Back, stop, forward. Again for faster'],['Shift and click','Choose several clips'],[(/Mac/.test(navigator.platform)?'⌘':'Ctrl')+' A','Choose all clips'],['Alt and drag','Move the footage inside a clip, or drag its edge to move the cut'],['← →','One frame back or forward'],['Shift ← →','One second back or forward'],['↑ ↓','Previous or next cut, marker or point'],['Home, End','Start or end'],['S','Split at the playhead'],['Q, W','Cut away everything before or after the playhead'],['D','Duplicate the selected clip'],['F','Freeze the picture at the playhead'],['T','Add text'],['1 to 9','Cut to that camera'],[/Mac/.test(navigator.userAgent)?'⌘ C, ⌘ X, ⌘ V':'Ctrl C, Ctrl X, Ctrl V','Copy, cut and paste'],['M','Add or remove a marker'],['R','Record your voice, or stop'],['P','Preview full screen'],['Delete','Delete the selected clip'],['Alt ← →','Move the selected clip'],['Alt ↑ ↓','Move something on another track up or down'],[/Mac/.test(navigator.userAgent)?'⌘ Z, ⇧ ⌘ Z':'Ctrl Z, Ctrl Y','Undo or redo']];
 function showKeys(){if(!$('keyList').firstChild)$('keyList').append(...KEYS.flatMap(([k,t])=>[el('dt',{textContent:k}),el('dd',{textContent:t})]));$('keys').showModal();chime('open')}
 for(const b of document.querySelectorAll('[data-sheet]'))b.onclick=()=>openSheet(b.dataset.sheet);for(const b of document.querySelectorAll('[data-close]'))b.onclick=closeSheet;
 $('barText').onclick=addText;$('barCaps').onclick=openCaps;$('barSplit').onclick=splitHere;$('barDup').onclick=dupSel;$('barDel').onclick=removeSel;$('barBack').onclick=()=>{select(null);chime('shut')};
@@ -2627,7 +2726,8 @@ $('setup').addEventListener('beforetoggle',e=>{if(e.newState==='open'){drawSetup
 for(const b of $('themes').children)b.onclick=()=>{try{b.dataset.v?localStorage.setItem('chop.theme',b.dataset.v):localStorage.removeItem('chop.theme')}catch(e){}if(b.dataset.v)document.documentElement.dataset.theme=b.dataset.v;paintTheme();drawSetup()};
 for(const b of $('shapes').children)b.onclick=()=>{Object.assign(V,SHAPES[b.dataset.v](),{noBin:false,noSide:false});resized();drawSetup()};
 $('asCards').onclick=()=>{V.cards=!V.cards;setView(true)};
-$('setReset').onclick=()=>{Object.assign(V,USUAL,{off:[]});resized();drawSetup()};
+for(const b of $('modes').children)b.onclick=()=>setEasy(b.dataset.v==='easy');
+$('setReset').onclick=()=>{Object.assign(V,USUAL,{off:[],easy:V.easy});resized();drawSetup()};
 for(const[id,right]of[['edgeL',false],['edgeR',true],['edgeD',null]]){const e=$(id),key=()=>right==null?'dock':(right!==V.swap)?'side':'bin',now_=()=>right==null?$('dock').offsetHeight:wideOf(key()),to=v=>{const k=key();V[k]=k==='dock'?dockFit(v):Math.round(clamp(v,k==='bin'?180:220,560));V[k]=k==='dock'?V[k]:wideOf(k)};
   e.addEventListener('pointerdown',d=>{if(d.button)return;d.preventDefault();e.classList.add('on');const v0=now_(),x=d.clientX,y=d.clientY;let moved=false;track(d,m=>{const by=right==null?y-m.clientY:right?x-m.clientX:m.clientX-x;if(!moved&&Math.abs(by)<3)return;moved=true;soon('edge',()=>{to(v0+by);setView();tiles.dock=0;renderTimeline()})},()=>{e.classList.remove('on');if(moved)soon('edge-end',resized)})});
   e.addEventListener('dblclick',()=>{V[key()]=0;resized()});

@@ -10,15 +10,19 @@ Everything runs on your own computer or phone. There is no account, and nothing 
 
 ## What it does
 
-- Makes five kinds of edits: beat montage, hype, cinematic, highlights of long clips, and talking videos with the silences cut out.
+- Goes from clips to a finished edit in one press, and writes the song too if you have none.
+- Has a Simple view for quick videos and a Full view with every tool. You can switch at any time.
+- Makes six kinds of edits: beat montage, hype, cinematic, highlights of long clips, talking videos with the silences cut out, and full clips in a row.
 - Uses videos and photos, and keeps the subject in the picture when a wide clip goes into a vertical video.
 - Writes songs and sound effects itself, so you can make a video without looking for music.
 - Has a full timeline: trim, split, speed, reverse, transitions, freeze frames, color, and extra tracks for video, pictures, voice and sounds.
 - Imports looks (`.cube`) and transitions (`.glsl` in the open format of gl-transitions, or a black and white picture). Files made only for Premiere, After Effects or CapCut don't work.
 - Adds text and captions. On macOS 26 captions can write themselves from English speech, on the Mac itself.
 - Gives captions eight looks, shows one word, a few words or a line at a time, and lets you correct, split, join and replace words in a list.
+- Cuts the video by its words: pick words in the captions and take them out of the picture and sound too, or remove every um and pause at once.
+- Evens out light and color with one button, or matches a clip to the one before it.
 - Steadies shaky clips, removes green screens, and lines up several cameras by their sound.
-- Exports MP4 from 720p to 4K.
+- Exports MP4 from 720p to 4K, with ready-made choices for social media, small files and keeping.
 - Shows which parts of a vertical video phone apps cover with buttons.
 - Names every track on the timeline and lets you hide or mute it, with a sound meter beside it.
 - Has a dark and a light mode, and a layout you can change: resize, hide or swap the panels and pick which buttons you see.
