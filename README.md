@@ -16,9 +16,11 @@ Everything runs on your own computer or phone. There is no account, and nothing 
 - Has a full timeline: trim, split, speed, reverse, transitions, freeze frames, color, and extra tracks for video, pictures, voice and sounds.
 - Imports looks (`.cube`) and transitions (`.glsl` in the open format of gl-transitions, or a black and white picture). Files made only for Premiere, After Effects or CapCut don't work.
 - Adds text and captions. On macOS 26 captions can write themselves from English speech, on the Mac itself.
+- Gives captions eight looks, shows one word, a few words or a line at a time, and lets you correct, split, join and replace words in a list.
 - Steadies shaky clips, removes green screens, and lines up several cameras by their sound.
 - Exports MP4 from 720p to 4K.
 - Shows which parts of a vertical video phone apps cover with buttons.
+- Names every track on the timeline and lets you hide or mute it, with a sound meter beside it.
 - Has a dark and a light mode, and a layout you can change: resize, hide or swap the panels and pick which buttons you see.
 - Works with touch on phones and tablets.
 - Saves a project as one file, to open on another device.
