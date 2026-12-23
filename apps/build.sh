@@ -8,6 +8,7 @@ GO="${GO:-$(command -v go)}"
 W="$(mktemp -d "${TMPDIR:-/tmp}/chop-build.XXXXXX")"
 trap 'chmod -R u+w "$W"; rm -rf "$W"' EXIT
 mkdir -p "$W/src/web" "$W/win" "$W/Scrublane.iconset" "$W/Scrublane.app/Contents/MacOS" "$W/Scrublane.app/Contents/Resources"
+VERSION="$(cat version.txt)"; [ -n "$VERSION" ]
 cp go.mod ./*.go "$W/src/"; cp ../index.html ../home.html ../projects.html ../about.html "$W/src/web/"
 
 # icons: the Mac one has a margin around the tile, the Windows one fills the square
@@ -41,13 +42,14 @@ cat > "$W/Scrublane.app/Contents/Info.plist" <<'P'
 <key>CFBundleExecutable</key><string>Scrublane</string>
 <key>CFBundleIconFile</key><string>Scrublane</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.0</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>VERSION</string>
+<key>CFBundleVersion</key><string>VERSION</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSApplicationCategoryType</key><string>public.app-category.video</string>
 <key>LSUIElement</key><true/>
 </dict></plist>
 P
+sed -i '' "s/VERSION/$VERSION/" "$W/Scrublane.app/Contents/Info.plist"
 # Without SIGN_ID the app only opens without a warning on the Mac that built it. To give it to other people:
 #   SIGN_ID="Developer ID Application: ..." NOTARY_PROFILE="name saved with xcrun notarytool store-credentials" bash build.sh
 SIGN_ID="${SIGN_ID:--}"; how=(--force --options runtime --sign "$SIGN_ID"); [ "$SIGN_ID" = - ] || how+=(--timestamp)

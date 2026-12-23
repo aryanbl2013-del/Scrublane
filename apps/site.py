@@ -28,7 +28,7 @@ DOWNLOADS = '<p id="ios" hidden>There is no iPhone or iPad app yet. Open this pa
 
 INSTALL = f'''<section id="install">
   <h2>Opening it the first time</h2>
-  <p class="lead">Scrublane is free and has no paid signature yet, so your device asks if you trust it. You only do this once.</p>
+  <p class="lead">Scrublane is free and has no paid signature yet, so your device asks if you trust it. Later versions can ask again.</p>
   <div class="ways">
     <div data-for="mac"><h3>Mac</h3><ol><li>Open the DMG and drag Scrublane to Applications.</li><li>Open Scrublane. When the Mac stops it, press Done.</li><li>Go to System Settings, then Privacy &amp; Security, and press Open Anyway.</li></ol><p>Needs Google Chrome or Microsoft Edge.</p></div>
     <div data-for="windows"><h3>Windows</h3><ol><li>Open Scrublane.exe. There is nothing to install.</li><li>If a blue window appears, press More info.</li><li>Press Run anyway.</li></ol><p>Uses Microsoft Edge, which Windows already has.</p></div>
@@ -72,7 +72,8 @@ home = change(home,
     ('<a class="open" href="projects.html">Open Scrublane</a></div>\n</section>\n', DOWNLOADS + '</div>\n</section>\n' + INSTALL),
     ('Scrublane runs right here.', 'Scrublane runs on your own computer or phone.'),
     ('\n</style>', STYLE), ('</script>\n</body>', DEVICE))
-about = change(read('about.html'), ('<a href="projects.html">Your projects</a>', '<a href="index.html">Home</a>'))
+about = change(read('about.html'), ('<a href="projects.html">Your projects</a>', '<a href="index.html">Home</a>'),
+    ('<h2>Names of others</h2>', f'<h2>Contact</h2>\n<p>Questions, a problem, or something here that belongs to you? <a href="https://github.com/{REPO}/issues">Write it on GitHub</a>. Everyone can read what you write there, so leave out private details.</p>\n\n<h2>Names of others</h2>'), ('\n</style>', '\nmain a{color:var(--cream);text-underline-offset:3px}\n</style>'))
 for name, page in (('index', home), ('about', about)):
     if 'projects.html' in page: sys.exit(f'{name} still opens the editor')
     write(name + '.html', page)

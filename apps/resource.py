@@ -1,6 +1,8 @@
 """Puts Scrublane's icon, manifest, name and version in a Windows resource object (.syso), which the Go linker adds to Scrublane.exe.
 Use: resource.py out.syso 16.png 24.png ... (named by size)"""
 import os, struct, sys
+VERSION = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "version.txt")).read().strip()
+A, B, C = map(int, VERSION.split("."))
 SIZES = [int(os.path.splitext(os.path.basename(p))[0]) for p in sys.argv[2:]]
 pics = [open(p, "rb").read() for p in sys.argv[2:]]
 group = struct.pack("<HHH", 0, 1, len(SIZES)) + b"".join(struct.pack("<BBBBHHIH", n % 256, n % 256, 0, 0, 1, 32, len(p), i + 1) for i, (n, p) in enumerate(zip(SIZES, pics)))
@@ -11,9 +13,9 @@ def part(key, value=b"", kids=b"", text=0, size=None):  # one piece of the versi
     b = pad(struct.pack("<HHH", 0, len(value) if size is None else size, text) + (key + "\0").encode("utf-16le")) + value
     b = (pad(b) if kids else b) + kids
     return pad(struct.pack("<H", len(b)) + b[2:])
-words = {"CompanyName": "Scrublane", "FileDescription": "Scrublane", "FileVersion": "1.0", "InternalName": "Scrublane", "OriginalFilename": "Scrublane.exe", "ProductName": "Scrublane", "ProductVersion": "1.0"}
+words = {"CompanyName": "Scrublane", "FileDescription": "Scrublane", "FileVersion": VERSION, "InternalName": "Scrublane", "OriginalFilename": "Scrublane.exe", "ProductName": "Scrublane", "ProductVersion": VERSION}
 texts = b"".join(part(k, (v + "\0").encode("utf-16le"), text=1, size=len(v) + 1) for k, v in words.items())
-fixed = struct.pack("<13I", 0xFEEF04BD, 0x10000, 0x10000, 0, 0x10000, 0, 0x3F, 0, 0x40004, 1, 0, 0, 0)
+fixed = struct.pack("<13I", 0xFEEF04BD, 0x10000, A << 16 | B, C << 16, A << 16 | B, C << 16, 0x3F, 0, 0x40004, 1, 0, 0, 0)
 version = part("VS_VERSION_INFO", fixed, part("StringFileInfo", kids=part("040904B0", kids=texts, text=1), text=1) + part("VarFileInfo", kids=part("Translation", struct.pack("<HH", 0x409, 1200)), text=1))
 tree = {3: {i + 1: p for i, p in enumerate(pics)}, 14: {1: group}, 16: {1: version}, 24: {1: manifest}}
 # Three directory levels (type, id, language), then the data entries, then the data.

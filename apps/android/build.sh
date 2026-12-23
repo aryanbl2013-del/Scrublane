@@ -17,7 +17,8 @@ import re,sys
 f,go=sys.argv[1:];s=open(f).read();rules=''.join(re.findall(r'"([^"]*)"',re.search(r'const policy = ((?:"[^"]*"[\s+]*)+)',open(go).read())[1]));assert "default-src 'self'" in rules and 'frame-ancestors' in rules;assert s.count('@POLICY@')==1;open(f,'w').write(s.replace('@POLICY@',rules))
 P
 "$T/aapt2" compile --dir res -o "$W/res.zip"
-"$T/aapt2" link -o "$W/base.apk" -I "$JAR" --manifest AndroidManifest.xml -A "$W/assets" "$W/res.zip"
+IFS=. read -r major minor patch < ../version.txt # Android only installs an update whose number is higher
+"$T/aapt2" link --version-name "$major.$minor.$patch" --version-code $((major*10000+minor*100+patch)) -o "$W/base.apk" -I "$JAR" --manifest AndroidManifest.xml -A "$W/assets" "$W/res.zip"
 find "$W/src" -name '*.java' > "$W/list"
 javac -Xlint:all,-options,-serial,-deprecation -source 17 -target 17 -encoding utf-8 -classpath "$JAR" -d "$W/classes" @"$W/list"
 "$T/d8" --release --min-api 29 --lib "$JAR" --output "$W/dex" $(find "$W/classes" -name '*.class')

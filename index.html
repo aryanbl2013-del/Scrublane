@@ -425,7 +425,10 @@ const project=()=>({segs:[],ratio:'9:16',bars:false,songStart:0,songVol:1,songId
 const PIECE={in:0,speed:1,zoom:1,x:0,y:0,fit:false,fx:'none',look:'none',light:0,contrast:0,color:0,warm:0,fade:false,trans:'none',transLen:.4,hold:false,vol:1,clean:false,text:'',tstyle:'bold',tpos:'low',tsize:1,turn:0,mirror:false,rot:0,blur:0,vig:0,move:'none',keys:[],rev:false,steady:0,ear:'',earBy:0};
 // what sits on the tracks around the clips (`times`: when each word of a caption is said, in seconds from its start): lane 'v' is pictures and videos on top, lane 'a' is voice and sounds below, lane 't' is words. Row 0 is nearest to the clips
 const LAYER={lane:'v',row:0,at:0,in:0,dur:3,speed:1,hold:false,fx:'none',fit:'box',x:0,y:0,size:.5,round:'none',alpha:1,fade:0,vol:0,clean:false,zoom:1,turn:0,mirror:false,rot:0,blend:'none',cut:'',cutBy:.4,move:'none',keys:[],text:'',tstyle:'bold',font:'sans',tint:'#ffffff',anim:'none',cap:false,times:[],rev:false,steady:0,ear:'',earBy:0,auto:false},ROWS={v:3,a:4,t:3},BOX={v:'tops',a:'snds',t:'txts'};
-const complete=p=>({...project(),...p,segs:p.segs.map(g=>({...PIECE,...g})),layers:(p.layers||[]).map(g=>({...LAYER,...g}))}); // projects saved by an older Scrublane miss the newer settings
+// Projects saved by an older Scrublane miss the newer settings. A project file can also come from a stranger, so numbers and lists that make no sense become the normal value, and pieces without a real length stay out.
+const LONGEST=1e5,real=n=>typeof n==='number'&&isFinite(n),usual=(D,g)=>{const o={...D,...g};for(const k in D){const d=D[k];if(typeof d==='number'?!real(o[k]):Array.isArray(d)&&!Array.isArray(o[k]))o[k]=d}return o};
+const complete=p=>{const q=usual(project(),p),fit=(D,L)=>L.filter(Boolean).map(g=>{const o=usual(D,g);if(o.speed<=0)o.speed=1;o.keys=o.keys.filter(k=>k&&real(k.t));return o}).filter(g=>g.dur>0&&g.dur<LONGEST);
+  q.segs=fit(PIECE,q.segs);q.layers=fit(LAYER,q.layers).filter(g=>BOX[g.lane]&&g.at>=0&&g.at<LONGEST);q.marks=q.marks.filter(real);q.cams=q.cams.filter(c=>c&&Array.isArray(c.list));if(!SIZES[q.ratio])q.ratio='9:16';return q};
 let P=project(); // hidden = clips taken out of the left panel
 // the song's beats, or the points halfway between them when that switch is on
 const beats=()=>!P.offbeat?song.beats:song.half||(song.half=song.beats.slice(0,-1).map((b,i)=>(b+song.beats[i+1])/2));
@@ -814,7 +817,7 @@ function blip(name){ // the sound, ready to put on a track; one copy per project
 /* ───────── Auto edit ───────── */
 const STYLES={
   beat:{name:'Beat montage',desc:'Cuts land on the beat, faster when the song gets loud.'},
-  hype:{name:'Hype',desc:'Quick cuts, speed ramps, shakes and flashes.'},
+  hype:{name:'Hype',desc:'Quick cuts, speed ramps, shakes and flashes. Not safe for people with photosensitive epilepsy.'},
   cinematic:{name:'Cinematic',desc:'Long slow shots, film color, fades and black bars.'},
   highlights:{name:'Highlights',desc:'The best moments of long clips, with their own sound.'},
   talking:{name:'Talking',desc:'Cuts the silences out of someone speaking.'}};
@@ -2180,12 +2183,12 @@ async function openProject(){
       const thumbs=[];try{const b=await createImageBitmap(r.sprite);for(let x=0;x<b.width;x+=r.tw){const c=el('canvas',{width:r.tw,height:b.height});c.getContext('2d').drawImage(b,-x,0);thumbs.push(c)}b.close()}catch(x){console.warn(r.name,x)}
       const{key,sprite,kind,tw,pid:_,...m}=r;media.set(r.id,{...m,url:URL.createObjectURL(r.file),state:'ready',thumbs,audio:null,progress:1})}
     for(const id in e.shake||{}){const m=media.get(id);if(m)m.shake=e.shake[id]}
-    P=drops(complete({...e.P,name:row.name}),id=>media.has(id));song=songs.get(P.songId)||null;versions=e.versions.map(v=>({style:v.style,P:JSON.stringify(complete(JSON.parse(v.P)))}));curVer=e.curVer;seedN=e.seedN;style=e.style;$('len').value=e.len;
+    P=drops(complete({...e.P,name:row.name}),id=>media.has(id));song=songs.get(P.songId)||null;versions=e.versions.map(v=>({style:v.style,P:JSON.stringify(complete(JSON.parse(v.P)))}));curVer=versions[e.curVer]?e.curVer:-1;seedN=e.seedN;style=e.style;$('len').value=e.len;
     lastDoc=JSON.stringify(doc());waking=true;
     (async()=>{const bad=[];say('Loading sound…');
       for(const m of[...media.values(),...songs.values()])try{if(songs.has(m.id)){m.buf=await decode(m.file);if(m.finder!==FINDER){Object.assign(m,await findBeats(m.buf),{finder:FINDER,reheard:true,half:null});if(m===song){renderSong();renderTimeline()}}}else if(m.env&&!m.audio)m.audio=await(m.kind?decode:decodeClip)(m.file)}catch(x){console.warn(m.name,x);bad.push(m.name)}
       waking=false;say('Saved');if(bad.length)toast(`Scrublane couldn't load the sound of ${bad.join(', ')}.`,8000);renderButtons()})();
-  }catch(x){console.error(x);pid=uid()+uid();onDisk=false;savedName=null;lastDoc='';stored.clear();media.clear();songs.clear();history.replaceState(null,'',location.pathname);toast("Scrublane couldn't open that project. It's still on your projects page.",9000)}
+  }catch(x){console.error(x);pid=uid()+uid();onDisk=false;savedName=null;lastDoc='';stored.clear();media.clear();songs.clear();P=project();song=null;versions=[];curVer=-1;waking=false;history.replaceState(null,'',location.pathname);toast("Scrublane couldn't open that project. It's still on your projects page.",9000)}
   finally{opening=false;opened=true;renderBin();fitZoom();refresh();dirty=false}
 }
 
