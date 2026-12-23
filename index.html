@@ -282,6 +282,8 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   <input type="file" id="clipFile" accept="video/*,image/*,.mov,.mp4,.m4v,.webm" multiple hidden>
   <input type="file" id="songFile" accept="audio/*" hidden>
   <input type="file" id="soundFile" accept="audio/*" multiple hidden>
+  <input type="file" id="lookFile" accept=".cube" multiple hidden>
+  <input type="file" id="transFile" accept=".glsl,.png,.jpg,.jpeg,.webp" multiple hidden>
 </aside>
 
 <main id="stage">
@@ -422,7 +424,7 @@ const media=new Map();            // id → {name,url,file,dur,w,h,thumbs,sample
 const songs=new Map();            // id → {id,file,name,buf,dur,beats,phase,bpm,energy,peaks}
 let song=null;                    // the one P.songId points at
 const project=()=>({segs:[],ratio:'9:16',bars:false,songStart:0,songVol:1,songId:null,hidden:[],name:'Untitled project',marks:[],duck:false,fadeIn:0,fadeOut:.7,offbeat:false,layers:[],cams:[]});
-const PIECE={in:0,speed:1,zoom:1,x:0,y:0,fit:false,fx:'none',look:'none',light:0,contrast:0,color:0,warm:0,fade:false,trans:'none',transLen:.4,hold:false,vol:1,clean:false,text:'',tstyle:'bold',tpos:'low',tsize:1,turn:0,mirror:false,rot:0,blur:0,vig:0,move:'none',keys:[],rev:false,steady:0,ear:'',earBy:0};
+const PIECE={in:0,speed:1,zoom:1,x:0,y:0,fit:false,fx:'none',look:'none',lookBy:1,light:0,contrast:0,color:0,warm:0,fade:false,trans:'none',transLen:.4,hold:false,vol:1,clean:false,text:'',tstyle:'bold',tpos:'low',tsize:1,turn:0,mirror:false,rot:0,blur:0,vig:0,move:'none',keys:[],rev:false,steady:0,ear:'',earBy:0};
 // what sits on the tracks around the clips (`times`: when each word of a caption is said, in seconds from its start): lane 'v' is pictures and videos on top, lane 'a' is voice and sounds below, lane 't' is words. Row 0 is nearest to the clips
 const LAYER={lane:'v',row:0,at:0,in:0,dur:3,speed:1,hold:false,fx:'none',fit:'box',x:0,y:0,size:.5,round:'none',alpha:1,fade:0,vol:0,clean:false,zoom:1,turn:0,mirror:false,rot:0,blend:'none',cut:'',cutBy:.4,move:'none',keys:[],text:'',tstyle:'bold',font:'sans',tint:'#ffffff',anim:'none',cap:false,times:[],rev:false,steady:0,ear:'',earBy:0,auto:false},ROWS={v:3,a:4,t:3},BOX={v:'tops',a:'snds',t:'txts'};
 // Projects saved by an older Scrublane miss the newer settings. A project file can also come from a stranger, so numbers and lists that make no sense become the normal value, and pieces without a real length stay out.
@@ -434,7 +436,7 @@ let P=project(); // hidden = clips taken out of the left panel
 const beats=()=>!P.offbeat?song.beats:song.half||(song.half=song.beats.slice(0,-1).map((b,i)=>(b+song.beats[i+1])/2));
 // `media` holds videos, pictures (kind 'pic') and sounds (kind 'sound'); only videos can be clips
 const assets=()=>[...media.values()].filter(m=>!P.hidden.includes(m.id)),clips=()=>assets().filter(m=>!m.kind),shots=()=>assets().filter(m=>m.kind!=='sound'); // clips are videos, shots are videos and pictures
-const drops=(p,ok)=>{p.segs=p.segs.filter(g=>ok(g.mid)).map(g=>g.ear&&!ok(g.ear)?{...g,ear:'',earBy:0}:g);p.layers=(p.layers||[]).filter(g=>g.lane==='t'||ok(g.mid));p.cams=(p.cams||[]).map(c=>({...c,list:c.list.filter(q=>ok(q.mid))})).filter(c=>c.list.length>1);return p}; // leaves out what uses missing files
+const drops=(p,ok)=>{p.segs=p.segs.filter(g=>ok(g.mid)).map(g=>g.ear&&!ok(g.ear)?{...g,ear:'',earBy:0}:g);for(const g of p.segs)for(const k of['look','trans'])if(typeof g[k]!=='string'||g[k].startsWith('x:')&&!extra(g[k]))g[k]='none';p.layers=(p.layers||[]).filter(g=>g.lane==='t'||ok(g.mid));p.cams=(p.cams||[]).map(c=>({...c,list:c.list.filter(q=>ok(q.mid))})).filter(c=>c.list.length>1);return p}; // leaves out what uses missing files
 let past=[],future=[],sel=null,now=0,pps=60,style='beat';
 let versions=[],curVer=-1,seedN=1,dirty=false;
 let actx=null;const audio=()=>actx||(actx=new AudioContext({sampleRate:48000}));
@@ -543,10 +545,11 @@ async function addFiles(files,how){ // `how` is 'song' or 'sound' when a button 
   const isVideo=f=>f.type.startsWith('video/')||/\.(mp4|mov|m4v|webm)$/i.test(f.name);
   // everything that went wrong ends up in one message, so no name is lost
   const isSubs=f=>/\.(srt|vtt)$/i.test(f.name);{const s=files.find(isSubs);if(s){files=files.filter(f=>!isSubs(f));openSubs(s)}}
+  const isExtra=f=>/\.(cube|glsl)$/i.test(f.name),looks=files.filter(isExtra);if(looks.length){files=files.filter(f=>!isExtra(f));await addExtras(looks,P.segs.find(g=>g.id===sel));if(!files.length)return}
   const isProject=f=>/\.scrublane$/i.test(f.name);if(files.some(isProject)){files=files.filter(f=>!isProject(f));toast('That is a whole project. Open it on your projects page, with Open project file.',7000);if(!files.length)return}
   const notes={},list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a.at(-1),tell=(kind,name,say)=>{(notes[kind]=notes[kind]||{names:[],say}).names.push(name);
     const all=Object.values(notes);toast(all.map(n=>n.say(list(n.names),n.names.length>1)).join(' '),4500+2500*all.length)};
-  for(const f of files)if(!isAudio(f)&&!isVideo(f)&&!isPic(f))tell('other',f.name,n=>`Skipped ${n}. Scrublane opens videos, pictures and sounds.`);
+  for(const f of files)if(!isAudio(f)&&!isVideo(f)&&!isPic(f)){const own=/\.(prfpset|mogrt|ffx|aep|prproj|drx|dctl|3dl|look|setting|moti|motn|motr)$/i.test(f.name);tell(own?'own':'other',f.name,(n,s)=>own?`Skipped ${n}. ${s?'Those files only work':'That file only works'} in the program ${s?'they were':'it was'} made for. Scrublane can import looks as .cube and transitions as .glsl.`:`Skipped ${n}. Scrublane opens videos, pictures and sounds.`)}
   const same=f=>assets().some(m=>m.name===f.name&&m.file.size===f.size&&m.file.lastModified===f.lastModified),added=[];
   for(const f of files){if(isAudio(f)||!isVideo(f)&&!isPic(f))continue;if(same(f)){tell('same',f.name,(n,s)=>`${n} ${s?'are':'is'} already in this project.`);continue}
     chime('drop');const m={id:uid(),name:f.name,file:f,url:URL.createObjectURL(f),state:'wait',dur:0,thumbs:[],samples:[],progress:0,...(isVideo(f)?{}:{kind:'pic'})};media.set(m.id,m);added.push(m)}
@@ -923,7 +926,7 @@ function makeEdit(){
   const ready=shots().filter(m=>m.state==='ready');if(!ready.length)return;
   let out;try{out=style==='talking'?talkingEdit(versions.filter(v=>v.style==='talking').length+1):style==='highlights'?highlightEdit(+$('len').value,seedN++):musicEdit(style,+$('len').value,seedN++)}catch(e){console.warn(e);toast(e.message);return}
   stop();keepVersion();remember();
-  P={...P,segs:out.segs,songStart:out.songStart,songVol:out.songVol,bars:out.bars,...(out.duck?{duck:true}:{}),layers:P.layers.filter(g=>!g.auto)};if($('boom').checked&&style!=='talking')dress(out);
+  P={...P,segs:out.segs,songStart:out.songStart,songVol:out.songVol,bars:out.bars,...(out.duck?{duck:true}:{}),layers:P.layers.filter(g=>!g.auto)};if($('boom').checked&&style!=='talking')dress(out);tidy(); // the sounds of the last edit may leave an empty row
   versions.push({style,P:snapshot()});curVer=versions.length-1;now=0;sel=null;showTab('auto');closeSheet();fitZoom();refresh();chime('made');
   if(out.saved!=null)toast(`Cut ${out.saved.toFixed(1)} seconds of silence.`);
   else if(out.repeats>out.segs.length*.15)toast("There isn't enough footage for this length, so some moments repeat. Add clips or go shorter.",6500);
@@ -1041,6 +1044,7 @@ function drawFrame(c,W,H,g,l,v){
     if(g.look==='night'){fill('saturation',.25,'#808080');fill('multiply',.45,'#5f7dff');self('soft-light',.4)}
     if(g.look==='tape'){c.globalCompositeOperation='screen';c.globalAlpha=.2;c.drawImage(c.canvas,W*.008,0,W,H);fill('saturation',.2,'#808080');fill('lighten',.85,'#23222c');c.globalCompositeOperation='source-over';c.globalAlpha=.16;c.fillStyle='#000';const n=H/240;for(let y=0;y<H;y+=2*n)c.fillRect(0,y,W,n)}
     c.globalCompositeOperation='source-over';
+    const x=extra(g.look);if(x){const r=graded(c.canvas,W,H,x,g.lookBy);if(r){c.globalAlpha=1;c.drawImage(r,0,0,W,H)}}
     if(g.fx==='glitch'&&l<.42){const a=1-l/.42,q=rng(1+Math.floor(l*20)*97),n=7;c.globalAlpha=1;for(let i=0;i<n;i++)if(q()<.75){const y=Math.floor(q()*H*.95),h=Math.max(2,Math.floor(H*(.02+q()*.09))),x=Math.round((q()-.5)*W*.22*a);c.drawImage(c.canvas,0,y,W,Math.min(h,H-y),x,y,W,Math.min(h,H-y))}
       c.globalCompositeOperation='screen';c.globalAlpha=.45*a;c.drawImage(c.canvas,W*.018*a,0,W,H);c.globalCompositeOperation='source-over';c.globalAlpha=1}
     if(g.vig){c.globalAlpha=g.vig/100;const s=c.createRadialGradient(0,0,.45,0,0,1.25);s.addColorStop(0,'#0000');s.addColorStop(1,'#000');c.save();c.translate(W/2,H/2);c.scale(W/2,H/2);c.fillStyle=s;c.fillRect(-1,-1,2,2);c.restore()}
@@ -1084,6 +1088,104 @@ function cutOut(v,vw,vh,k,g){
     glass={cv,gl,key:gl.getUniformLocation(p,'key'),by:gl.getUniformLocation(p,'by')}}
   const{cv,gl}=glass,w=Math.max(2,Math.round(vw*k)),h=Math.max(2,Math.round(vh*k));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   gl.viewport(0,0,w,h);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);gl.uniform3f(glass.key,...[1,3,5].map(i=>parseInt(g.cut.slice(i,i+2),16)/255));gl.uniform1f(glass.by,g.cutBy*.4);gl.drawArrays(gl.TRIANGLES,0,3);return cv}
+/* ───────── Imported looks and transitions ─────────
+   Files people bring along: a color table (.cube), an open transition (.glsl), or a picture of which the dark parts change first.
+   A piece points at one with 'x:' and its id. They are only numbers, a picture, or a program for the graphics chip, which can't reach the page, the files or the internet. */
+const extras=new Map(),EXTRA=['cube','glsl','wipe'],extra=k=>typeof k==='string'&&k.startsWith('x:')?extras.get(k.slice(2)):null; // id → {id,name,kind,file,…}; `bad`: this device can't show it, but it stays in the project
+const withExtras=(base,val,...kinds)=>({...base,...Object.fromEntries([...extras.values()].filter(x=>kinds.includes(x.kind)&&(!x.gone||val==='x:'+x.id)).map(x=>['x:'+x.id,x.name]))});
+const usedExtras=text=>[...new Set([...text.matchAll(/x:(\w+)/g)].map(m=>m[1]))].map(id=>extras.get(id)).filter(Boolean);
+const nope=t=>Object.assign(new Error(t),{plain:true});
+function readCube(text){
+  let n=0,one=0,lo=[0,0,0],hi=[1,1,1];const v=[];
+  for(const raw of text.split(/\r\n?|\n/)){const s=raw.trim();if(!s||s[0]==='#')continue;const w=s.split(/\s+/);
+    if(/^[a-z_]/i.test(s)){const a=w.slice(1).map(Number);if(w[0]==='LUT_3D_SIZE')n=a[0];else if(w[0]==='LUT_1D_SIZE')one=a[0];else if(w[0]==='DOMAIN_MIN')lo=a.slice(0,3);else if(w[0]==='DOMAIN_MAX')hi=a.slice(0,3);else if(/^LUT_[13]D_INPUT_RANGE$/.test(w[0])){lo=Array(3).fill(a[0]);hi=Array(3).fill(a[1])}continue}
+    if(w.length<3)throw nope('is damaged');v.push(+w[0],+w[1],+w[2]);if(v.length>9e5)throw nope('is too big. Export it with 65 steps or fewer')}
+  if(n&&one)throw nope('has two color tables in it. Export it as one 3D table');if(!n&&!one)throw nope("isn't a color table");
+  if(n>65)throw nope('is too big. Export it with 65 steps or fewer');
+  const len=n?n**3:one;if(!Number.isInteger(len)||len<2||n===1||v.length!==len*3||!v.every(isFinite)||lo.length<3||hi.length<3||!lo.every((a,i)=>isFinite(a)&&isFinite(hi[i])&&hi[i]>a))throw nope('is damaged');
+  if(n)return{n,lo,hi,v:Float32Array.from(v)};
+  const m=65,o=new Float32Array(m**3*3),at=(x,k)=>{const q=x*(one-1),i=Math.min(one-2,Math.floor(q));return v[i*3+k]+(v[i*3+3+k]-v[i*3+k])*(q-i)}; // a curve for each color becomes an ordinary table
+  for(let b=0,p=0;b<m;b++)for(let g=0;g<m;g++)for(let r=0;r<m;r++){o[p++]=at(r/(m-1),0);o[p++]=at(g/(m-1),1);o[p++]=at(b/(m-1),2)}return{n:m,lo,hi,v:o}}
+async function readPattern(file){ // stretched from its darkest to its lightest part, so every pattern starts and ends on time
+  let b;try{b=await createImageBitmap(file)}catch(e){throw nope("won't open. Try a JPG or PNG")}const k=Math.min(1,1024/Math.max(b.width,b.height)),c=el('canvas',{width:Math.max(1,Math.round(b.width*k)),height:Math.max(1,Math.round(b.height*k))}),x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);b.close();
+  const I=x.getImageData(0,0,c.width,c.height),d=I.data;let lo=255,hi=0;for(let i=0;i<d.length;i+=4){const y=d[i]*.2126+d[i+1]*.7152+d[i+2]*.0722;d[i]=y;if(y<lo)lo=y;if(y>hi)hi=y}
+  if(hi-lo<16)throw nope('has no dark and light parts, so it can\'t be a transition');for(let i=0;i<d.length;i+=4)d[i]=d[i+1]=d[i+2]=(d[i]-lo)/(hi-lo)*255;return I}
+function sheet_(gl,p){ // one triangle that covers the whole picture
+  gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const q=gl.getAttribLocation(p,'p');gl.enableVertexAttribArray(q);gl.vertexAttribPointer(q,2,gl.FLOAT,false,0,0)}
+function build_(gl,vert,frag){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(p,x);gl.deleteShader(x)}
+  gl.linkProgram(p);if(gl.getProgramParameter(p,gl.LINK_STATUS))return p;gl.deleteProgram(p);return null}
+function flat_(gl,unit){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[a,b]of[['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE'],['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR']])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+a],gl[b])}
+let grader=null;
+function graded(src,W,H,x,by){ // the picture in the colors of the table, or null when that can't be done here
+  if(!x.lut||x.bad)return null;
+  if(!grader||grader.gl.isContextLost()){const cv=el('canvas'),gl=cv.getContext('webgl2',{antialias:false,alpha:false});if(!gl)return null;
+    const p=build_(gl,'#version 300 es\nin vec2 p;out vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}',`#version 300 es
+      precision highp float;precision highp sampler3D;in vec2 u;out vec4 o;uniform sampler2D s;uniform sampler3D t;uniform float n,by;uniform vec3 lo,hi;
+      void main(){vec3 c=texture(s,u).rgb,q=clamp((c-lo)/(hi-lo),0.,1.);o=vec4(mix(c,clamp(texture(t,(q*(n-1.)+.5)/n).rgb,0.,1.),by),1.);}`);if(!p)return null;
+    sheet_(gl,p);flat_(gl,0);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);const at={};for(const k of['s','t','n','by','lo','hi'])at[k]=gl.getUniformLocation(p,k);gl.uniform1i(at.s,0);gl.uniform1i(at.t,1);grader={cv,gl,at,has:new Map()}}
+  const{cv,gl,at,has}=grader;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  gl.activeTexture(gl.TEXTURE1);let t=has.get(x.id);if(!t){if(has.size>7){const[k,old]=has.entries().next().value;gl.deleteTexture(old);has.delete(k)}
+    t=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage3D(gl.TEXTURE_3D,0,gl.RGB16F,x.lut.n,x.lut.n,x.lut.n,0,gl.RGB,gl.FLOAT,x.lut.v);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    for(const a of['WRAP_S','WRAP_T','WRAP_R'])gl.texParameteri(gl.TEXTURE_3D,gl['TEXTURE_'+a],gl.CLAMP_TO_EDGE);for(const a of['MIN_FILTER','MAG_FILTER'])gl.texParameteri(gl.TEXTURE_3D,gl['TEXTURE_'+a],gl.LINEAR);has.set(x.id,t)}
+  gl.bindTexture(gl.TEXTURE_3D,t);gl.activeTexture(gl.TEXTURE0);gl.viewport(0,0,W,H);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+  gl.uniform1f(at.n,x.lut.n);gl.uniform1f(at.by,by);gl.uniform3fv(at.lo,x.lut.lo);gl.uniform3fv(at.hi,x.lut.hi);gl.drawArrays(gl.TRIANGLES,0,3);return gl.isContextLost()?null:cv}
+/* .glsl transitions follow the open format of gl-transitions: a function `transition` that gives the color at a place, with `progress` from 0 to 1.
+   Their settings are uniforms with the normal value in a comment behind them. */
+let mixer=null;
+const PATTERN='uniform sampler2D map_;uniform vec2 crop_;vec4 transition(vec2 p){float v=texture2D(map_,(p-.5)*crop_+.5).r;return mix(getFromColor(p),getToColor(p),smoothstep(v,v+.06,progress*1.06));}';
+function defaults(code){const o={};for(const m of code.matchAll(/uniform\s+(?:(?:low|medium|high)p\s+)?\w+\s+(\w+)\s*(?:\/\*([^*]*)\*\/)?\s*;[ \t]*(?:\/\/([^\n]*))?/g)){const t=(m[2]||m[3]||'').replace(/^\s*=?\s*/,'').replace(/\b[ib]?vec[234]\b/g,''),n=/^\s*true/.test(t)?[1]:(t.match(/-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi)||[]).map(Number);o[m[1]]=n}return o}
+function mixed(a,b,W,H,x,k){ // the picture between two pieces, or null when that can't be done here
+  if(x.bad||x.kind==='cube')return null;
+  if(!mixer||mixer.gl.isContextLost()){const cv=el('canvas'),gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl)return null;gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);for(const i of[0,1,2])flat_(gl,i);mixer={cv,gl,has:new Map(),map:null}}
+  const{cv,gl,has}=mixer;let q=has.get(x.id);
+  if(q===undefined){q=null;const code=x.kind==='wipe'?PATTERN:x.code,p=build_(gl,'attribute vec2 p;varying vec2 u_;void main(){u_=p*.5+.5;gl_Position=vec4(p,0.,1.);}',`precision highp float;varying vec2 u_;uniform sampler2D from_,to_;uniform float progress,ratio;vec4 getFromColor(vec2 p){return texture2D(from_,p);}vec4 getToColor(vec2 p){return texture2D(to_,p);}
+${code}
+void main(){gl_FragColor=vec4(transition(u_).rgb,1.);}`);
+    if(p){sheet_(gl,p);const usual=x.usual||{},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(const[i,name]of['from_','to_','map_'].entries())gl.uniform1i(gl.getUniformLocation(p,name),i);
+      for(let i=0;i<n;i++){const u=gl.getActiveUniform(p,i),v=usual[u.name];if(!v||!v.length||u.size>1)continue;const at=gl.getUniformLocation(p,u.name),w={[gl.FLOAT]:1,[gl.INT]:1,[gl.BOOL]:1,[gl.FLOAT_VEC2]:2,[gl.FLOAT_VEC3]:3,[gl.FLOAT_VEC4]:4,[gl.INT_VEC2]:2,[gl.INT_VEC3]:3,[gl.INT_VEC4]:4}[u.type];if(!w)continue;
+        const l=Array.from({length:w},(_,j)=>v.length===1?v[0]:v[j]||0),whole=[gl.INT,gl.BOOL,gl.INT_VEC2,gl.INT_VEC3,gl.INT_VEC4].includes(u.type);gl[`uniform${w}${whole?'i':'f'}v`](at,l)}
+      q={p,k:gl.getUniformLocation(p,'progress'),r:gl.getUniformLocation(p,'ratio'),crop:gl.getUniformLocation(p,'crop_')}}
+    has.set(x.id,q)}
+  if(!q)return null;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);gl.useProgram(q.p);
+  if(x.pic){if(mixer.map!==x.id){gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,x.pic);mixer.map=x.id}const s=W/H/(x.pic.width/x.pic.height);gl.uniform2f(q.crop,Math.min(1,s),Math.min(1,1/s))} // fills the frame and keeps its shape
+  [a,b].forEach((v,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)});
+  gl.uniform1f(q.k,k);gl.uniform1f(q.r,W/H);gl.drawArrays(gl.TRIANGLES,0,3);return gl.isContextLost()?null:cv}
+/* A transition that never ends would freeze the graphics chip for the whole computer. So its size is counted with everything it calls written out,
+   and every loop gets a counter that stops it: the bigger the program, the fewer rounds. */
+function tame(raw){
+  const code=raw.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,' ');if(/\\|##/.test(code)||/#\s*define[^\n]*\b(?:for|while|do)\b/.test(code)||/\bloops_\b/.test(code)||/#\s*(?:extension|pragma|version)/.test(code))return null;
+  const parts=[];let rest=code.replace(/#\s*define\s+(\w+)([^\n]*)/g,(_,n,b)=>{parts.push([n,b]);return''}); // what is written behind each name
+  for(const m of rest.matchAll(/\b(\w+)\s*\([^(){};]*\)\s*\{/g)){let i=m.index+m[0].length,deep=1;while(i<rest.length&&deep)deep+=rest[i]==='{'?1:rest[i]==='}'?-1:0,i++;if(!/^(?:if|for|while|switch)$/.test(m[1]))parts.push([m[1],rest.slice(m.index+m[0].length,i)])}
+  const names=new Set(parts.map(p=>p[0])),known=new Map(),cost=n=>{if(known.has(n))return known.get(n);known.set(n,0);let c=0;for(const[k,b]of parts)if(k===n){c+=b.length;for(const w of b.match(/\w+/g)||[])if(names.has(w)){c+=cost(w);if(c>1e7)break}}known.set(n,c);return c},size=cost('transition');
+  if(size>6e4)return null;const most=Math.round(clamp(6e6/Math.max(1,size),50,2000));
+  let o='',p=0;for(const m of code.matchAll(/\bfor\s*\(/g)){let i=m.index+m[0].length,deep=1;while(i<code.length&&deep)deep+=code[i]==='('?1:code[i]===')'?-1:0,i++;o+=code.slice(p,i)+` if(++loops_>${most})break;else `;p=i}
+  return'int loops_=0;'+o+code.slice(p)}
+async function openExtra(x){ // reads the file and tries it out once, small at first, so a slow or broken one never reaches the timeline
+  if(x.lut||x.pic||x.code)return x;const no="can't be used on this "+HERE;
+  if(x.kind==='cube'){if(x.file.size>2.5e7)throw nope('is too big. Export it with 65 steps or fewer');x.lut=readCube(await x.file.text());const c=el('canvas',{width:8,height:8});if(!graded(c,8,8,x,1)){x.lut=null;throw nope(no)}return x}
+  if(x.kind==='wipe')x.pic=await readPattern(x.file);
+  else{if(x.file.size>6e4)throw nope('is too big for a transition');let t=(await x.file.text()).replace(/^\s*uniform\s+(?:sampler2D\s+(?:from|to)(?:\s*,\s*(?:from|to))*|float\s+(?:progress|ratio))\s*;/gm,'');if(!/\bvec4\s+transition\s*\(/.test(t))throw nope("isn't a transition Scrublane knows");
+    if(/uniform\s+(?:\w+\s+)?sampler/.test(t))throw nope('needs an extra picture, so it can\'t be used');x.usual=defaults(t);if(/texture2D\s*\(\s*(?:from|to)\b/.test(t))t='#define from from_\n#define to to_\n'+t;x.code=tame(t);if(!x.code)throw nope('does too much or works in a way Scrublane doesn\'t allow')}
+  const fail=t=>{if(mixer)mixer.has.delete(x.id);x.pic=x.code=null;throw nope(t)};
+  // from one dot to a small picture, at a few moments; the first go doesn't count, because the chip still has to get ready
+  for(const[w,h,most]of[[1,1,60],[16,16,60],[96,96,80],[640,360,160]]){const c=el('canvas',{width:w,height:h});c.getContext('2d').fillRect(0,0,w,h);const go=k=>{const t=performance.now();if(!mixed(c,c,w,h,x,k))fail(!mixer||x.kind==='wipe'?no:"has a mistake in it, so it can't be used");const gl=mixer.gl;gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return gl.getError()||gl.isContextLost()?1e9:performance.now()-t};
+    if(w<2)go(.5);for(const k of[.02,.3,.5,.7,.98])if(go(k)>most&&go(k)>most)fail('is too heavy for this '+HERE);await new Promise(r=>setTimeout(r))}
+  return x}
+// the ones you brought along stay on a shelf of their own, for the next project
+const SHELF='shelf';
+async function loadShelf(){try{for(const r of await wrap((await db()).transaction('media').objectStore('media').index('pid').getAll(SHELF)))if(EXTRA.includes(r.kind)&&!extras.has(r.id))extras.set(r.id,{id:r.id,name:r.name,kind:r.kind,file:r.file,dur:0});if(P.segs.length)renderClip()}catch(e){console.warn('shelf',e)}}
+async function shelve(x,on){try{const tx=(await db()).transaction('media','readwrite'),s=tx.objectStore('media');on?s.put({key:SHELF+'/'+x.id,pid:SHELF,id:x.id,name:x.name,kind:x.kind,file:x.file}):s.delete(SHELF+'/'+x.id);await new Promise((r,n)=>{tx.oncomplete=r;tx.onabort=()=>n(tx.error)})}catch(e){console.warn('shelf',e)}}
+const spot=x=>x.kind==='cube'?'look':'trans';
+async function addExtras(files,g){ // `g`: the piece that gets it
+  const bad=[],good=[];for(const f of files){const kind=/\.cube$/i.test(f.name)?'cube':/\.glsl$/i.test(f.name)?'glsl':'wipe',name=f.name.replace(/\.\w+$/,'').slice(0,40)||'Imported';
+    let x=[...extras.values()].find(x=>x.kind===kind&&x.name===name&&x.file.size===f.size);
+    try{if(!x)x={id:uid(),name,kind,file:f,dur:0};await openExtra(x);x.gone=false;extras.set(x.id,x);await shelve(x,true);good.push(x)}catch(e){if(!e.plain)console.warn(f.name,e);bad.push(`${f.name} ${e.plain?e.message:"won't open"}.`)}}
+  const x=good.at(-1),fits=g&&P.segs.includes(g)?good.filter(x=>spot(x)==='look'||P.segs[0]!==g):[];if(fits.length){commit(()=>{for(const x of fits)g[spot(x)]='x:'+x.id});chime('drop')}else if(x){renderClip();chime('drop')}else chime('no');
+  toast([...bad,...(x?[fits.length?`Added ${good.map(x=>x.name).join(', ')}. You can use it in every project.`:`Added ${good.map(x=>x.name).join(', ')}. Choose a clip to use it: looks are under Color, transitions under Starts with, from the second clip on.`]:[])].join(' '),5000+3000*bad.length)}
+async function pickExtra(g,k,v){const x=extra(v);if(x&&!x.bad)try{await openExtra(x)}catch(e){toast(`${x.name} ${e.plain?e.message:"won't open"}.`,6000);renderClip();return}if(P.segs.includes(g))commit(()=>{g[k]=v})}
+function dropExtra(x){commit(()=>{for(const g of P.segs)for(const k of['look','trans'])if(g[k]==='x:'+x.id)g[k]='none';x.gone=true});shelve(x,false);refresh();chime('gone');toast(`${x.name} is off your list. Projects that use it keep it.`)}
+function extraField(g,k){const x=extra(g[k]),look=k==='look';return el('div',{},el('div',{className:'two'},el('button',{textContent:look?'Import a look':'Import a transition',title:look?'A .cube file, as most video editors use':'A .glsl file, or a black and white picture of which the dark parts change first',onclick:()=>$(look?'lookFile':'transFile').click()}),...(x?[el('button',{textContent:'Take off the list',onclick:()=>dropExtra(x)})]:[])),...(x?[]:[el('p',{className:'hint',style:'margin-top:4px',textContent:look?'Opens .cube files.':'Opens .glsl files, and black and white pictures: the dark parts change first.'})]))}
+
 function cornerColor(m){ // the color to take out is most likely the one in the corners
   const t=m.thumbs[m.thumbs.length>>1];if(!t)return'#00b140';const d=t.getContext('2d').getImageData(0,0,t.width,t.height).data,at=(x,y)=>[0,1,2].map(i=>d[(y*t.width+x)*4+i]),w=t.width-3,q=[at(2,2),at(w,2),at(2,t.height>>1),at(w,t.height>>1)];
   q.sort((a,b)=>(Math.max(...b)-Math.min(...b))-(Math.max(...a)-Math.min(...a)));return'#'+q[1].map(v=>v.toString(16).padStart(2,'0')).join('')}
@@ -1112,6 +1214,7 @@ function drawMoment(c,W,H,h,v,m,mv){
     drawFrame(over_,W,H,h.g,h.local,v);if(t==='zoom'){const a=clamp((m.k-.25)/.5,0,1);for(let i=0;i<4;i++)grow(1.5-.5*e+i*.05*(1-e),a/(i+1))}else{c.save();c.beginPath();c.rect(W*(1-e),0,W,H);c.clip();run(W*(1-e));c.restore()}
     c.globalAlpha=1;return}
   drawFrame(c,W,H,m.g,m.l,mv);drawFrame(over_,W,H,h.g,h.local,v);
+  {const x=extra(t),r=x&&mixed(c.canvas,over_.canvas,W,H,x,m.k);if(r){c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(r,0,0,W,H);return}} // one that can't be shown here becomes a crossfade
   if(t==='wipe'){const x=Math.round(W*e);if(x)c.drawImage(over_.canvas,0,0,x,H,0,0,x,H)}
   else if(t==='slide')c.drawImage(over_.canvas,Math.round(W*(1-e)),0);
   else{c.globalAlpha=m.k;c.drawImage(over_.canvas,0,0);c.globalAlpha=1}
@@ -1461,7 +1564,7 @@ function renderTimeline(){
     if(lane.children[i]!==d)lane.insertBefore(d,lane.children[i]||null);
     put(t,'left',left,v=>d.style.left=v+'px');put(t,'width',Math.max(2,w-1),v=>d.style.width=v+'px');put(t,'on',g.id===sel,v=>mark(d,v));
     put(t,'label',`Clip ${i+1}, ${m.name}, ${g.dur.toFixed(1)} seconds`,v=>d.setAttribute('aria-label',v));
-    const bits=[];if(w>40){if(g.trans!=='none'&&i)bits.push(TRANS[g.trans]);if(g.hold)bits.push(m.kind?'Photo':'Still');else if(g.speed!==1)bits.push(+g.speed.toFixed(2)+'×');if(g.rev&&!g.hold)bits.push('Backwards');{const c=crewOf(g.mid);if(c)bits.unshift('Camera '+(c.list.findIndex(q=>q.mid===g.mid)+1))}if(g.fx!=='none')bits.push(FX[g.fx]);if(g.text.trim())bits.push('Text');while(bits.length&&tagW(bits.join(' · '))>w-18)bits.pop()}put(t,'bits',bits.join(' · '),v=>t.tag.textContent=v);
+    const bits=[];if(w>40){if(g.trans!=='none'&&i)bits.push(TRANS[g.trans]||(extra(g.trans)||{name:'Transition'}).name);if(g.hold)bits.push(m.kind?'Photo':'Still');else if(g.speed!==1)bits.push(+g.speed.toFixed(2)+'×');if(g.rev&&!g.hold)bits.push('Backwards');{const c=crewOf(g.mid);if(c)bits.unshift('Camera '+(c.list.findIndex(q=>q.mid===g.mid)+1))}if(g.fx!=='none')bits.push(FX[g.fx]);if(g.text.trim())bits.push('Text');while(bits.length&&tagW(bits.join(' · '))>w-18)bits.pop()}put(t,'bits',bits.join(' · '),v=>t.tag.textContent=v);
     if(left<to&&left+w>from)drawStrip(t,g,m,w)});
   renderLayers(live,from,to,T);
   for(const[id,t]of tiles)if(!live.has(id)){t.d.remove();tiles.delete(id)}
@@ -1825,7 +1928,7 @@ function srtFile(){const p=(n,k=2)=>String(n).padStart(k,'0'),t=s=>{const m=Math
 const FX={none:'None',punch:'Punch in',shake:'Shake',flash:'Flash',ramp:'Speed ramp, fast to slow',rampup:'Speed ramp, slow to fast',drift:'Slow push',beat:'Pulse on the beat',glitch:'Glitch'};
 const TRANS={none:'Straight cut',mix:'Crossfade',dip:'Dip to black',wipe:'Wipe',slide:'Slide',zoom:'Zoom through',whip:'Whip across',white:'Flash of white'};
 const TEXTS={bold:'Bold outline',clean:'Clean',box:'White box',name:'Name tag'},SPOTS={low:'Bottom',mid:'Middle',top:'Top'};
-const LOOKKEYS=['look','light','contrast','color','warm','vig'];
+const LOOKKEYS=['look','lookBy','light','contrast','color','warm','vig'];
 const MOVES={none:'None',in:'Zoom in',out:'Zoom out',left:'Pan left',right:'Pan right',own:'Your own points'},ENTER={none:'None',in:'Grow slowly',out:'Shrink slowly',left:'Slide in from the left',right:'Slide in from the right',up:'Slide in from below',own:'Your own points'};
 const WORDS={bold:'Outline',clean:'Soft shadow',box:'Color box',dark:'Dark box'},ANIMS={none:'None',fade:'Fade',pop:'Pop',rise:'Rise',type:'Typewriter',words:'Word by word',hot:'Highlight each word'};
 const TURNS={0:'Upright',90:'Quarter turn right',180:'Upside down',270:'Quarter turn left'},BLENDS={none:'Normal',screen:'Lighten, hides black',multiply:'Darken, hides white',overlay:'Overlay'};
@@ -1897,13 +2000,13 @@ function renderClip(){
   p.replaceChildren(el('div',{className:'nm',textContent:m.name,style:'font-weight:500;overflow:hidden;text-overflow:ellipsis'}),el('div',{className:'hint',id:'segInfo'}),
     ...camFields(g),picker('Swap clip',Object.fromEntries(shots().filter(c=>c.state==='ready').map(c=>[c.id,c.name])),g.mid,null,v=>swapSeg(g,media.get(v))),
     picker('Effect',g.hold?Object.fromEntries(Object.entries(FX).filter(([k])=>!CURVE[k])):FX,g.fx,set('fx')),
-    ...(P.segs[0]===g?[]:[picker('Starts with',TRANS,g.trans,set('trans')),...(g.trans==='none'?[]:[slider('Transition length',g.transLen,.1,1.5,.05,v=>v.toFixed(2)+' s',set('transLen'))])]),
+    ...(P.segs[0]===g?[]:[picker('Starts with',withExtras(TRANS,g.trans,'glsl','wipe'),g.trans,null,v=>pickExtra(g,'trans',v)),extraField(g,'trans'),...(g.trans==='none'?[]:[slider('Transition length',g.transLen,.1,1.5,.05,v=>v.toFixed(2)+' s',set('transLen'))])]),
     ...(g.hold?[]:[slider('Speed',g.speed,.25,3,.05,v=>+v.toFixed(2)+'×',v=>{g.speed=v;const need=was.dur*v;if(need>m.dur){g.dur=m.dur/v;g.in=0}else{g.dur=was.dur;g.in=g.rev?clamp(was.in+was.dur*was.speed-need,0,m.dur-need):Math.min(was.in,m.dur-need)}clipInfo(g)},()=>was={in:g.in,dur:g.dur,speed:g.speed}),
       tick_('Play backwards',g.rev,set('rev'))]),...(m.kind?[]:[steadyField(g)]),
     tick_('Fade in and out',g.fade,set('fade')),
     fold('Text',el('div',{className:'field'},tl_,txt),picker('Style',TEXTS,g.tstyle,set('tstyle')),picker('Position',SPOTS,g.tpos,set('tpos')),slider('Size',g.tsize,.5,1.6,.05,v=>Math.round(v*100)+'%',set('tsize'))),
     fold('Framing',picker('Shape',{fill:'Fill the frame',fit:'Show the whole picture'},g.fit?'fit':'fill',v=>g.fit=v==='fit'),poseSlider(g,'Zoom','zoom',1,3.75,.01,v=>Math.round(v*100)+'%'),poseSlider(g,'Left or right','x',-100,100,1,side),poseSlider(g,'Up or down','y',-100,100,1,side),poseSlider(g,'Tilt','rot',-45,45,.5,deg),picker('Turn',TURNS,g.turn,v=>g.turn=+v),tick_('Mirror',g.mirror,set('mirror')),...(g.hold||g.fit||g.turn||!m.samples.some(s=>s.fx!=null)?[]:[button('Follow the action',()=>followIt(g),'Keeps what moves inside the frame')]),el('p',{className:'hint',textContent:'You can also drag the picture in the preview.'})),moveFold(g),
-    fold('Color',picker('Look',LOOKS,g.look,set('look')),adj('Brightness','light'),adj('Contrast','contrast'),adj('Color strength','color'),adj('Warmth','warm'),slider('Dark corners',g.vig,0,100,1,v=>v||'Off',set('vig')),slider('Blur',g.blur,0,100,1,v=>v||'Off',set('blur')),...(P.segs.length>1?[button('Use on all clips',()=>{commit(()=>{for(const q of P.segs)for(const k of LOOKKEYS)q[k]=g[k]});toast('Every clip has this color now. Undo takes it back.')},'Gives every clip these colors. Blur stays on this clip only')]:[])),
+    fold('Color',picker('Look',withExtras(LOOKS,g.look,'cube'),g.look,null,v=>pickExtra(g,'look',v)),extraField(g,'look'),...(extra(g.look)?[slider('Look strength',g.lookBy,0,1,.05,v=>Math.round(v*100)+'%',set('lookBy'))]:[]),adj('Brightness','light'),adj('Contrast','contrast'),adj('Color strength','color'),adj('Warmth','warm'),slider('Dark corners',g.vig,0,100,1,v=>v||'Off',set('vig')),slider('Blur',g.blur,0,100,1,v=>v||'Off',set('blur')),...(P.segs.length>1?[button('Use on all clips',()=>{commit(()=>{for(const q of P.segs)for(const k of LOOKKEYS)q[k]=g[k]});toast('Every clip has this color now. Undo takes it back.')},'Gives every clip these colors. Blur stays on this clip only')]:[])),
     ...(g.hold?[]:[fold('Sound',...(em.audio?[slider('Volume',g.vol,0,2,.05,v=>v?Math.round(v*100)+'%':'Off',set('vol')),...(CURVE[g.fx]?[]:[button('Put sound on its own track',()=>splitSound(g),'Then the sound can start before the picture, or run on after it')]),tick_('Clean up speech',g.clean,set('clean')),el('p',{className:'hint',textContent:'Cuts low rumble and turns the background down between words.'})]:[el('p',{className:'hint field',textContent:quiet})]))]));clipInfo(g);
   if(typing>=0){txt.focus({preventScroll:true});txt.setSelectionRange(typing,typing)} // the panel was redrawn under someone typing
 }
@@ -1932,7 +2035,7 @@ function renderLayer(g,p){
       poseSlider(g,'Left or right','x',-100,100,1,side),poseSlider(g,'Up or down','y',-100,100,1,side),...(full?[]:[el('p',{className:'hint',textContent:'You can also drag it in the preview, or pull a corner.'})]),
       poseSlider(g,'See-through','alpha',0,1,.05,v=>v>0?pct(v):'Off',v=>1-v),...(m.kind==='pic'?[]:[speed,tick_('Play backwards',g.rev,set('rev')),steadyField(g)]),
       fold('Turn and mirror',poseSlider(g,'Tilt','rot',-180,180,1,deg),picker('Turn',TURNS,g.turn,v=>g.turn=+v),tick_('Mirror',g.mirror,set('mirror'))),moveFold(g),
-      fold('Green screen',tick_('Remove a color',g.cut,v=>g.cut=v?cornerColor(m):''),...(g.cut?[tint('Color to remove',g.cut,set('cut')),slider('How much',g.cutBy,.05,1,.01,pct,set('cutBy'))]:[]),picker('Blend',BLENDS,g.blend,set('blend')))]:[]),
+      fold('Green screen and overlays',tick_('Remove a color',g.cut,v=>g.cut=v?cornerColor(m):''),...(g.cut?[tint('Color to remove',g.cut,set('cut')),slider('How much',g.cutBy,.05,1,.01,pct,set('cutBy'))]:[]),picker('Blend',BLENDS,g.blend,set('blend')))]:[]),
     ...(g.lane==='a'||m.audio?[slider('Volume',g.vol,0,2,.05,v=>v?pct(v):'Off',set('vol'))]:[]),...(g.lane==='a'?[tick_('Play backwards',g.rev,set('rev'))]:[]),
     slider('Fade in and out',g.fade,0,3,.1,secs,set('fade')),
     ...(g.lane==='a'||m.audio?[tick_('Clean up speech',g.clean,set('clean')),el('p',{className:'hint',textContent:'Cuts low rumble and turns the background down between words.'})]:[]));layerInfo(g)}
@@ -2122,7 +2225,7 @@ function doc(){ // clips taken out of the panel are not saved, so nothing saved 
   const ids=new Set(assets().filter(isReady).map(m=>m.id)),lean=p=>drops({...p,hidden:[]},id=>ids.has(id));
   return{P:lean(P),versions:versions.map((v,i)=>({style:v.style,P:JSON.stringify(lean(i===curVer?P:JSON.parse(v.P)))})),curVer,seedN,style,len:$('len').value,order:[...ids]}}
 async function pack(m){
-  const r={key:pid+'/'+m.id,pid,id:m.id,name:m.name,file:m.file,dur:m.dur};
+  const r={key:pid+'/'+m.id,pid,id:m.id,name:m.name,file:m.file,dur:m.dur};if(extras.has(m.id))return{...r,kind:m.kind};
   if(songs.has(m.id))return{...r,kind:'song',finder:m.finder,beats:m.beats,phase:m.phase,bpm:m.bpm,curve:m.curve,peaks:m.peaks};
   if(m.kind)return{...r,kind:m.kind,w:m.w,h:m.h,env:m.env};
   const w=m.thumbs[0].width,h=m.thumbs[0].height,c=el('canvas',{width:w*m.thumbs.length,height:h}),x=c.getContext('2d');m.thumbs.forEach((t,i)=>x.drawImage(t,i*w,0));
@@ -2137,7 +2240,7 @@ async function cover(){ // the picture on the project's card: the middle of the 
   return coverPic}
 async function save(){clearTimeout(saveT);if(!opened||gone)return;if(saving){await saving;return dirty?save():undefined}return saving=write().finally(()=>saving=null)}
 async function write(){
-  const body=doc(),text=JSON.stringify(body),keep=[...assets().filter(isReady),...(song?[song]:[])],ids=new Set(keep.map(m=>m.id)),add=keep.filter(m=>!stored.has(m.id)||m.reheard),drop=[...stored].filter(id=>!ids.has(id));
+  const body=doc(),text=JSON.stringify(body),keep=[...assets().filter(isReady),...(song?[song]:[]),...usedExtras(text)],ids=new Set(keep.map(m=>m.id)),add=keep.filter(m=>!stored.has(m.id)||m.reheard),drop=[...stored].filter(id=>!ids.has(id));
   const scanning=assets().some(m=>!isReady(m));
   if(!onDisk&&!keep.length&&P.name==='Untitled project'){dirty=scanning;return}
   if(text===lastDoc&&add.every(m=>m.reheard)&&!drop.length){ // new beats alone wait for the next real change, so opening a project never counts as editing it
@@ -2170,7 +2273,7 @@ async function adopt(list){if(!list.length)return;try{const s=(await db()).trans
   list.forEach((m,i)=>{if(!got[i]||!media.has(m.id))return;const old=m.url;m.file=got[i].file;m.url=URL.createObjectURL(m.file);if(!playing&&!painting&&!$('exp').open){pool.forget(m.id);upper.forget(m.id);views.forget(m.id);setTimeout(()=>URL.revokeObjectURL(old),20000)}})}catch(e){console.warn('adopt',e)}}
 async function openProject(){
   const id=new URLSearchParams(location.search).get('project');
-  if(!id){pid=uid()+uid();opened=true;if(dirty||media.size)touch();return}
+  if(!id){pid=uid()+uid();opened=true;loadShelf();if(dirty||media.size)touch();return}
   opening=true;renderButtons();
   try{
     const tx=(await db()).transaction(['projects','edits','media']),[row,e,recs]=await Promise.all([wrap(tx.objectStore('projects').get(id)),wrap(tx.objectStore('edits').get(id)),wrap(tx.objectStore('media').index('pid').getAll(id))]);
@@ -2178,6 +2281,7 @@ async function openProject(){
     pid=id;onDisk=true;savedName=row.name;rev=row.rev;
     recs.sort((a,b)=>e.order.indexOf(a.id)-e.order.indexOf(b.id));
     for(const r of recs){stored.add(r.id);
+      if(EXTRA.includes(r.kind)){const x={id:r.id,name:String(r.name),kind:r.kind,file:r.file,dur:0};extras.set(x.id,x);try{await openExtra(x)}catch(e){console.warn(x.name,e);x.bad=true;toast(`${x.name} ${e.plain?e.message:"won't open"}. ${x.kind==='cube'?'Clips show without it':'You see a crossfade instead'}.`,7000)}continue}
       if(r.kind==='song'){songs.set(r.id,{...r,buf:null,energy:energyOf(r.curve)});continue}
       if(r.kind==='pic'||r.kind==='sound'){const{key,pid:_,...q}=r,m={...q,url:URL.createObjectURL(r.file),state:'ready',thumbs:[],samples:[],audio:null,progress:1};if(r.kind==='pic')try{await openPic(m)}catch(x){console.warn(r.name,x);stored.delete(r.id);toast(`Scrublane couldn't open the picture ${r.name}.`,7000);continue}media.set(r.id,m);continue}
       const thumbs=[];try{const b=await createImageBitmap(r.sprite);for(let x=0;x<b.width;x+=r.tw){const c=el('canvas',{width:r.tw,height:b.height});c.getContext('2d').drawImage(b,-x,0);thumbs.push(c)}b.close()}catch(x){console.warn(r.name,x)}
@@ -2189,13 +2293,14 @@ async function openProject(){
       for(const m of[...media.values(),...songs.values()])try{if(songs.has(m.id)){m.buf=await decode(m.file);if(m.finder!==FINDER){Object.assign(m,await findBeats(m.buf),{finder:FINDER,reheard:true,half:null});if(m===song){renderSong();renderTimeline()}}}else if(m.env&&!m.audio)m.audio=await(m.kind?decode:decodeClip)(m.file)}catch(x){console.warn(m.name,x);bad.push(m.name)}
       waking=false;say('Saved');if(bad.length)toast(`Scrublane couldn't load the sound of ${bad.join(', ')}.`,8000);renderButtons()})();
   }catch(x){console.error(x);pid=uid()+uid();onDisk=false;savedName=null;lastDoc='';stored.clear();media.clear();songs.clear();P=project();song=null;versions=[];curVer=-1;waking=false;history.replaceState(null,'',location.pathname);toast("Scrublane couldn't open that project. It's still on your projects page.",9000)}
-  finally{opening=false;opened=true;renderBin();fitZoom();refresh();dirty=false}
+  finally{opening=false;opened=true;renderBin();fitZoom();refresh();dirty=false;loadShelf()}
 }
 
 /* ───────── Wiring ───────── */
 $('addClips').onclick=()=>$('clipFile').click();$('addSong').onclick=()=>$('songFile').click();
 $('emptyBtn').onclick=()=>{const n=$('emptyBtn').dataset.next;n==='auto'?openSheet('auto'):$(n==='song'?'songFile':'clipFile').click()};
 for(const[f,how]of[['clipFile'],['songFile','song'],['soundFile','sound']])$(f).onchange=e=>{addFiles(e.target.files,how);e.target.value=''};
+for(const id of['lookFile','transFile'])$(id).onchange=e=>{const g=P.segs.find(g=>g.id===sel);addExtras([...e.target.files],g);e.target.value=''};
 $('emptySong').onclick=makeSong;$('addSound').onclick=()=>$('soundFile').click();$('rec').onclick=$('micStop').onclick=record;
 $('delSong').onclick=removeSong;
 let naming=null; // the name before you started typing; what you type is saved as you go

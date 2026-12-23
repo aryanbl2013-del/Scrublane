@@ -191,18 +191,19 @@ let noteT;function note(t,ms=5000){const n=$('note');n.textContent=t;if(n.matche
 
 /* ───────── Project files ─────────
    A whole project in one file, to keep or to open on another computer: MARK, the length of the list (8 hex digits), the list as JSON,
-   and then every clip, song and picture as it is, one after another. In the list, {$file} and {$nums} stand for one of those parts. */
-const MARK='SCRUBLANE1\n',NUMS={Float32Array,Float64Array,Uint8Array,Int8Array,Uint16Array,Int16Array,Uint32Array,Int32Array},HEAD=MARK.length+8;
+   and then every clip, song and picture as it is, one after another. In the list, {$file} and {$nums} stand for one of those parts.
+   MARK2 is the same with imported looks or transitions in it, which Scrublane 1.0.1 and older can't open. */
+const MARK='SCRUBLANE1\n',MARK2='SCRUBLANE2\n',NUMS={Float32Array,Float64Array,Uint8Array,Int8Array,Uint16Array,Int16Array,Uint32Array,Int32Array},HEAD=MARK.length+8;
 async function toFile(p){
   const tx=(await db()).transaction(['projects','edits','media']),[row,edit,recs]=await Promise.all([wrap(tx.objectStore('projects').get(p.id)),wrap(tx.objectStore('edits').get(p.id)),wrap(tx.objectStore('media').index('pid').getAll(p.id))]);if(!row||!edit)throw new Error('project is gone');
   const parts=[],put=(b,o)=>{parts.push(b);return{...o,i:parts.length-1}},walk=v=>v instanceof Blob?put(v,{$file:v.type,name:v.name,changed:v.lastModified}):ArrayBuffer.isView(v)?put(new Blob([v]),{$nums:v.constructor.name}):Array.isArray(v)?v.map(walk):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,walk(x)])):v;
   const body=walk({row,edit,recs}),list=new Blob([JSON.stringify({made:Date.now(),sizes:parts.map(b=>b.size),...body})]);
-  const whole=new Blob([MARK,list.size.toString(16).padStart(8,'0'),list,...parts],{type:'application/octet-stream'}),name=row.name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'-').replace(/^[.\s-]+|[.\s-]+$/g,'')||'project';
+  const whole=new Blob([recs.some(r=>['cube','glsl','wipe'].includes(r.kind))?MARK2:MARK,list.size.toString(16).padStart(8,'0'),list,...parts],{type:'application/octet-stream'}),name=row.name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'-').replace(/^[.\s-]+|[.\s-]+$/g,'')||'project';
   const A=window.ScrublanePhone;if(A){const id=A.start(name+'.scrublane',whole.type,'save');if(!id)throw new Error('no room');for(let i=0;i<whole.size;i+=1572864){const t=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.slice(f.result.indexOf(',')+1));f.onerror=no;f.readAsDataURL(whole.slice(i,i+1572864))});if(!A.add(id,t)){A.done(id,'drop');throw new Error('no room')}}if(!A.done(id,'save'))throw new Error('no room');return}
   const u=URL.createObjectURL(whole);el('a',{href:u,download:name+'.scrublane'}).click();setTimeout(()=>URL.revokeObjectURL(u),6e5)} // a big file takes a while to write
 async function fromFile(f){ // gives the name it now has here
   const no=t=>Object.assign(new Error(t),{plain:true}),top=await f.slice(0,HEAD).text();
-  if(!top.startsWith(MARK))throw no(top.startsWith('SCRUBLANE')?`${f.name} was made by a newer Scrublane. Update Scrublane on this ${HERE} first.`:`${f.name} isn't a Scrublane project file.`);
+  if(!top.startsWith(MARK)&&!top.startsWith(MARK2))throw no(top.startsWith('SCRUBLANE')?`${f.name} was made by a newer Scrublane. Update Scrublane on this ${HERE} first.`:`${f.name} isn't a Scrublane project file.`);
   const cut=no(`${f.name} is damaged or was only partly copied. Copy it again from where it was made.`),n=parseInt(top.slice(MARK.length),16);let d;try{d=JSON.parse(await f.slice(HEAD,HEAD+n).text())}catch(e){throw cut}
   const{row,edit,recs,sizes}=d,ok=v=>v&&typeof v==='object';if(!ok(row)||!ok(edit)||!ok(edit.P)||!Array.isArray(edit.P.segs)||!Array.isArray(edit.versions)||!Array.isArray(recs)||!Array.isArray(sizes))throw cut;
   let end=HEAD+n;const at=sizes.map(s=>{const a=end;end+=s;return a});if(end!==f.size)throw cut;

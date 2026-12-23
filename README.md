@@ -14,6 +14,7 @@ Everything runs on your own computer or phone. There is no account, and nothing 
 - Uses videos and photos, and keeps the subject in the picture when a wide clip goes into a vertical video.
 - Writes songs and sound effects itself, so you can make a video without looking for music.
 - Has a full timeline: trim, split, speed, reverse, transitions, freeze frames, color, and extra tracks for video, pictures, voice and sounds.
+- Imports looks (`.cube`) and transitions (`.glsl` in the open format of gl-transitions, or a black and white picture). Files made only for Premiere, After Effects or CapCut don't work.
 - Adds text and captions. On macOS 26 captions can write themselves from English speech, on the Mac itself.
 - Steadies shaky clips, removes green screens, and lines up several cameras by their sound.
 - Exports MP4 from 720p to 4K.
