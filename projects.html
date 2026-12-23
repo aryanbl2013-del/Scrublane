@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your projects in Scrublane</title>
+<link rel="icon" href="data:,">
+<script>try{localStorage.setItem('chop.opened','1')}catch(e){} // from now on home.html comes straight here</script>
+<style>
+:root{
+  --ink:#0c1529; --navy:#14213D; --navy2:#1f2e50; --cream:#F4EDE0; --coral:#FF6B5B; --coral2:#ff8577; --dim:#b3bccd;
+  --card:#1b2948; --lift:#22325a; --line:#f4ede01a;
+  --font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  --pad:clamp(20px,5vw,84px);
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--navy)}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--navy);color:var(--cream);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-weight:400;letter-spacing:-.03em;line-height:1}
+button,input{font:inherit;color:inherit}
+button,.new{border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-weight:500;line-height:20px;cursor:pointer;background:var(--card);transition:background .16s,transform .16s,color .16s}
+button:hover{background:var(--lift)}
+button:active,.new:active{transform:scale(.97)}
+.new{display:inline-block;border:0;background:var(--coral);color:var(--navy);text-decoration:none;padding:12px 20px}
+.new:hover{background:var(--coral2)}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+
+#top{position:relative;height:272px;flex:none}
+#light{position:absolute;inset:0 0 -64px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,#0000);mask-image:linear-gradient(#000 45%,#0000)}
+canvas.glass{display:block;width:100%;height:100%}
+@media(max-width:760px){canvas.glass{opacity:.84}} /* the title sits on the light there */
+/* the same light without WebGL */
+.plain{background:repeating-linear-gradient(90deg,#f4ede014 0 1px,#0c152900 5px 11px,#0c15293d 15px),radial-gradient(34% 44% at 76% 56%,#ff6b5bd9,#ff6b5b00),radial-gradient(40% 36% at 30% 34%,#9ebde666,#9ebde600),radial-gradient(24% 40% at 98% 48%,#9ebde677,#9ebde600),linear-gradient(#0c1529,#14213D)}
+.plain canvas{display:none!important}
+nav{position:relative;display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 var(--pad);border-bottom:1px solid var(--line);background:#0c1529d9}
+.mark{font-size:20px;font-weight:500;letter-spacing:-.02em}
+nav .side{display:flex;align-items:center;gap:8px}nav label{display:flex;align-items:center;gap:8px;line-height:20px;padding:8px 12px;border-radius:8px;cursor:pointer;transition:background .16s}nav label:hover{background:var(--lift)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-items:center;width:16px;height:16px;margin:0;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--dim);cursor:pointer;transition:background .16s,box-shadow .16s}
+input[type=checkbox]::before{content:"";width:10px;height:10px;background:var(--navy);clip-path:polygon(14% 47%,0 62%,38% 98%,100% 22%,85% 9%,37% 68%);transform:scale(0) rotate(-20deg);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+input[type=checkbox]:checked{background:var(--cream);box-shadow:inset 0 0 0 8px var(--cream)}input[type=checkbox]:checked::before{transform:none}
+nav a{color:inherit;text-decoration:none;line-height:20px;padding:8px 12px;margin-right:-12px;border-radius:8px;transition:background .16s}
+nav a:hover{background:var(--lift)}
+#head{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:40px var(--pad) 0}
+h1{font-size:clamp(40px,4.5vw,64px);margin-left:-.05em}
+
+main{position:relative;flex:1;padding:32px var(--pad) 64px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px;padding:0;list-style:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:background .16s,border-color .16s,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.card:hover{background:var(--lift);transform:translateY(-3px);box-shadow:0 12px 28px #0c152980}
+.card:has(.go:active){transform:translateY(-1px)}
+.card .go{display:block;color:inherit;text-decoration:none;outline-offset:-4px;border-radius:16px}
+.card .win{display:block;overflow:hidden;margin:8px 8px 0;border-radius:8px}
+.card .pic{transition:transform .4s cubic-bezier(.2,.8,.2,1);display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--navy2)}
+.card:hover .pic{transform:scale(1.03)}
+.card .txt{display:block;padding:12px 16px 0}
+.card .name{display:block;font-size:20px;line-height:28px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .meta{display:block;color:var(--dim);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.card input{display:block;width:calc(100% - 16px);margin:8px 8px 0;padding:4px 8px;border:0;border-radius:8px;background:var(--cream);color:var(--navy);font-size:20px;line-height:28px;letter-spacing:-.01em}
+.acts{display:flex;flex-wrap:wrap;gap:0;margin:12px 16px 0;padding:8px 0;border-top:1px solid var(--line)}
+.acts button{background:none;border:0;color:var(--dim);font-size:14px;padding:4px 6px}
+.acts button:first-child{margin-left:-6px}
+.acts button:hover{background:#2e4170;color:var(--cream)}
+#space{color:var(--dim);font-size:14px;margin-top:24px}
+#none{max-width:30em}
+#none h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:12px}
+#none p{color:var(--dim)}
+.two{display:flex;flex-wrap:wrap;gap:8px}
+.two button{padding:12px 20px;background:#0c1529d9}.two button:hover{background:var(--lift)}
+button:disabled{color:#97a1b7;cursor:default}
+footer{position:relative;padding:0 var(--pad) 32px;font-size:14px}footer a{color:var(--dim);text-underline-offset:3px}footer a:hover{color:var(--cream)}
+@keyframes appear{from{opacity:0}}
+body.over::after{animation:appear .14s ease-out;content:"Drop to open";position:fixed;inset:16px;z-index:8;display:grid;place-items:center;font-size:40px;letter-spacing:-.02em;background:#14213df2;border:1px solid var(--cream);border-radius:12px;pointer-events:none}
+.empty #top{height:max(320px,44vh)}
+.empty #head{padding-top:clamp(40px,8vh,80px)}
+#note{position:fixed;inset:auto auto 32px 50%;margin:0;border:0;overflow:visible;background:var(--cream);color:var(--navy);padding:12px 16px;border-radius:12px;width:max-content;max-width:calc(100vw - 40px);box-shadow:0 8px 30px #0c152966}
+#note{opacity:0;transform:translate(-50%,10px);transition:opacity .16s,transform .22s cubic-bezier(.2,.8,.2,1),display .22s allow-discrete,overlay .22s allow-discrete}
+#note:popover-open{opacity:1;transform:translate(-50%,0)}@starting-style{#note:popover-open{opacity:0;transform:translate(-50%,10px)}}
+dialog{position:fixed;inset:0;height:fit-content;opacity:0;transform:translateY(10px) scale(.98);pointer-events:none;transition:opacity .16s,transform .22s cubic-bezier(.2,.8,.2,1),display .22s allow-discrete,overlay .22s allow-discrete}
+dialog::backdrop{background:#0c152900;transition:background .22s,display .22s allow-discrete,overlay .22s allow-discrete}
+dialog[open]{opacity:1;transform:none;pointer-events:auto}dialog[open]::backdrop{background:#0c1529cc}
+@starting-style{dialog[open]{opacity:0;transform:translateY(10px) scale(.98)}dialog[open]::backdrop{background:#0c152900}}
+dialog{margin:auto;border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32px));background:var(--cream);color:var(--navy)}
+dialog h2{font-size:28px;line-height:1.15;margin-bottom:8px;overflow-wrap:anywhere}
+dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+dialog button{border-color:#14213d33;background:none}
+dialog button:hover{background:#14213d14}
+dialog :focus-visible{outline-color:var(--navy)}
+#yes{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+#yes:hover{background:#2c3e66}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}.card:hover,.card:hover .pic{transform:none}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}::view-transition-group(root){animation-duration:.2s}
+</style>
+</head>
+<body class="empty">
+<header id="top">
+  <div id="light" aria-hidden="true"></div>
+  <nav><span class="mark">Scrublane</span><div class="side"><label><input type="checkbox" id="chimes"> Click sounds</label><a href="home.html?intro">Watch intro</a></div></nav>
+  <div id="head"><h1>Your projects</h1><div class="two"><a class="new" href="index.html">New project</a><button id="openFile" title="A project saved as a file, here or on another computer">Open project file</button></div><input type="file" id="file" accept=".scrublane" multiple hidden></div>
+</header>
+<main>
+  <ul id="grid"></ul>
+  <p id="space" hidden></p>
+  <div id="none" hidden><h2 id="noneTitle">No projects yet</h2><p id="noneText">Start one, and Scrublane saves it here while you work.</p></div>
+</main>
+<footer><a href="about.html">Terms, privacy and licenses</a></footer>
+<div id="note" role="status" popover="manual"></div>
+<dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText">You can't undo this.</p><div class="row"><button id="no">Keep it</button><button id="yes">Delete project</button></div></dialog>
+
+<script>
+const HERE=matchMedia('(pointer:coarse)').matches?/iPad|Tablet/.test(navigator.userAgent)?'tablet':'phone':'computer';window.phoneBack=()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}return false};window.phoneSaid=t=>note(t,7000);
+'use strict';
+const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+
+/* ───────── Click sounds ─────────
+   Short sounds made from plain waves, with an audio output of their own, the same ones as in index.html.
+   Each line of a sound: a wave (or 'air', filtered noise), from this pitch to that one, when it starts, how long it lasts, how loud.
+   One action makes one sound: the last in this list that was asked for. */
+const CHIMES={
+  tap:[['triangle',640,400,0,.045,.09],['air',2600,2600,0,.012,.05]],
+  on:[['triangle',560,560,0,.05,.07],['sine',840,840,.045,.09,.06]],
+  off:[['triangle',700,700,0,.05,.07],['sine',466,466,.045,.09,.06]],
+  open:[['sine',392,560,0,.13,.05],['air',1200,2400,0,.1,.012]],
+  shut:[['sine',540,370,0,.11,.05],['air',2200,1100,0,.08,.012]],
+  drop:[['sine',230,125,0,.1,.17],['air',900,700,0,.02,.05]],
+  gone:[['sine',400,165,0,.16,.09],['air',1500,600,0,.07,.02]],
+  no:[['triangle',208,196,0,.07,.12],['triangle',208,185,.1,.1,.12]],
+  done:[0,1,2,3].map(i=>['sine',[523,659,784,1047][i],[523,659,784,1047][i],i*.09,.6,.06])};
+let quiet_=false,bell=null,wish=null,rung=0,restT=0;try{quiet_=localStorage.getItem('chop.chimes')==='off'}catch(e){}
+function voice(c,out,[wave,f0,f1,at,len,loud],t){
+  const g=c.createGain(),end=t+at+len;let n;g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(loud,t+at+Math.min(.004,len/3));g.gain.exponentialRampToValueAtTime(1e-4,end);g.connect(out);
+  if(wave==='air'){n=c.createBufferSource();n.buffer=voice.air||(voice.air=(()=>{const b=new AudioBuffer({length:4800,sampleRate:48000}),d=b.getChannelData(0);for(let i=0;i<4800;i++)d[i]=Math.random()*2-1;return b})());n.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(f0,t+at);f.frequency.linearRampToValueAtTime(f1,end);n.connect(f).connect(g)}
+  else{n=c.createOscillator();n.type=wave;n.frequency.setValueAtTime(f0,t+at);n.frequency.exponentialRampToValueAtTime(f1,end);n.connect(g)}
+  n.start(t+at);n.stop(end+.005)}
+function warm(){ // on the way down, so the sound is on time when the button comes up; the output rests again after a while
+  if(quiet_)return;if(!bell)try{bell=new AudioContext({latencyHint:'interactive'})}catch(e){return}if(bell.state!=='running')bell.resume().catch(()=>{});clearTimeout(restT);restT=setTimeout(()=>bell.suspend().catch(()=>{}),6000)}
+function chime(name){if(quiet_)return;const all=Object.keys(CHIMES);if(!wish)setTimeout(ring,8);if(!wish||all.indexOf(name)>all.indexOf(wish))wish=name}
+function ring(){const name=wish,t=performance.now();wish=null;if(!name||quiet_||!navigator.userActivation.hasBeenActive||t-rung<35&&name!=='done')return;rung=t;warm();if(bell)for(const v of CHIMES[name])voice(bell,bell.destination,v,bell.currentTime+.003)}
+addEventListener('pointerdown',warm,true);addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT')warm()},true);
+document.addEventListener('click',e=>{if(e.target.closest('button'))chime('tap')});document.addEventListener('pointerdown',e=>{if(!e.button&&e.target.closest('a'))chime('tap')}); // a link leaves the page, so it sounds on the way down
+$('chimes').checked=!quiet_;$('chimes').onchange=()=>{quiet_=!$('chimes').checked;try{localStorage.setItem('chop.chimes',quiet_?'off':'on')}catch(e){}if(!quiet_)warm();chime('on')};
+
+/* ───────── Saved projects ─────────
+   Database "chop" (the old name, kept so saved projects still open), shared with index.html. "projects" holds the cards {id, name, edited (ms), dur (seconds), size (bytes), thumb (image Blob)};
+   "edits" and "media" hold the timelines and the files, and are only touched here when a project is deleted. */
+const wrap=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+let base=null;
+const db=()=>base||(base=new Promise((ok,no)=>{const r=indexedDB.open('chop',2);
+  r.onupgradeneeded=()=>{const d=r.result,has=n=>d.objectStoreNames.contains(n);if(!has('projects'))d.createObjectStore('projects',{keyPath:'id'});if(!has('edits'))d.createObjectStore('edits',{keyPath:'id'});if(!has('media'))d.createObjectStore('media',{keyPath:'key'}).createIndex('pid','pid')};
+  r.onblocked=()=>{$('none').hidden=false;$('noneTitle').textContent='Close your other Scrublane tabs';$('noneText').textContent='An older version of Scrublane is still open in one of them. Your projects show up here as soon as it is closed.'};
+  r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();base=null};ok(r.result)};r.onerror=()=>{base=null;no(r.error)}}));
+const store=async m=>(await db()).transaction('projects',m).objectStore('projects');
+
+const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const bytes=b=>b>=1e9?(b/1e9).toFixed(1)+' GB':Math.max(1,Math.round(b/1e6))+' MB';
+function when(ms){const d=new Date(ms),n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),ago=Math.round((day(n)-day(d))/864e5);
+  return ago<=0?'today at '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):ago===1?'yesterday':d.toLocaleDateString([],{day:'numeric',month:'short',...(d.getFullYear()!==n.getFullYear()?{year:'numeric'}:{})})}
+
+let urls=[];
+async function show(){
+  let all;try{all=await wrap((await store('readonly')).getAll());$('noneTitle').textContent='No projects yet';$('noneText').textContent='Start one, and Scrublane saves it here while you work.'}catch(e){all=[];$('noneTitle').textContent="Scrublane can't open your projects";$('noneText').textContent='Chrome blocked its storage for this page. Check that you are not in a private window, then reload.'}
+  all.sort((a,b)=>b.edited-a.edited);urls.forEach(URL.revokeObjectURL);urls=[];
+  document.body.classList.toggle('empty',!all.length);$('none').hidden=!!all.length;$('space').hidden=!all.length;
+  $('space').textContent=`${all.length===1?'1 project uses':all.length+' projects use'} ${bytes(all.reduce((s,p)=>s+(p.size||0),0))} on this ${HERE}.`;
+  const box=$('grid'),was=new Map([...box.children].map(c=>[c.dataset.id,c.getBoundingClientRect()])),first=!shown_;shown_=true;box.replaceChildren(...all.map(card));if(calm.matches)return;let n=0;
+  for(const c of box.children){const o=was.get(c.dataset.id),q=c.getBoundingClientRect();if(q.top>innerHeight)continue;
+    if(o){if(Math.abs(o.x-q.x)+Math.abs(o.y-q.y)>1)c.animate([{transform:`translate(${o.x-q.x}px,${o.y-q.y}px)`},{transform:'none'}],{duration:220,easing:EASE})}
+    else c.animate([{opacity:0,transform:first?'translateY(14px)':'scale(.94)'},{opacity:1,transform:'none'}],{duration:first?320:200,delay:first?Math.min(320,40*n++):0,fill:'backwards',easing:EASE})}}
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),EASE='cubic-bezier(.2,.8,.2,1)';let shown_=false;
+function card(p){
+  let pic=el('span',{className:'pic'});if(p.thumb){const u=URL.createObjectURL(p.thumb);urls.push(u);pic=el('img',{className:'pic',src:u,alt:''})}
+  const name=el('span',{className:'name',textContent:p.name}),go=el('a',{className:'go',href:'index.html?project='+encodeURIComponent(p.id)},el('span',{className:'win'},pic),el('span',{className:'txt'},name,el('span',{className:'meta',textContent:`${time(p.dur)}, edited ${when(p.edited)}`})));
+  const ren=el('button',{textContent:'Rename'}),cop=el('button',{textContent:'Copy'}),out=el('button',{textContent:'Save file',title:'One file with the whole project in it, to keep or to open on another computer'}),del=el('button',{textContent:'Delete'});cop.onclick=async()=>{cop.disabled=true;try{await copy(p);await show();chime('drop');note(`Copied ${p.name}.`)}catch(e){console.warn(e);cop.disabled=false;chime('no');note(e&&e.name==='QuotaExceededError'?`There's no room for a copy of ${p.name}.`:`Scrublane couldn't copy ${p.name}. Try again.`)}};
+  out.onclick=async()=>{out.disabled=true;try{await toFile(p);chime('done');note(`Saved ${p.name} as a file. On the other device, press Open project file and choose it.`,9000)}catch(e){console.warn(e);chime('no');note(`Scrublane couldn't save ${p.name} as a file. Try again.`)}out.disabled=false};
+  const li=el('li',{className:'card'},go,el('div',{className:'acts'},ren,cop,out,del));
+  li.dataset.id=p.id;const labels=()=>{for(const[b,t]of[[ren,'Rename '+p.name],[cop,'Make a copy of '+p.name],[out,'Save '+p.name+' as a file'],[del,'Delete '+p.name]])b.setAttribute('aria-label',t)};labels();
+  ren.onclick=()=>{if(li.querySelector('input'))return;const box=el('input',{value:p.name,maxLength:60});box.setAttribute('aria-label','Project name');let done=false;
+    const end=async(keep,back)=>{if(done)return;done=true;const v=box.value.trim();if(keep&&v&&v!==p.name){try{const s=await store('readwrite'),now=await wrap(s.get(p.id));if(now)await wrap(s.put({...now,name:v}))}catch(e){console.warn(e);note(`Scrublane couldn't rename ${p.name}. Try again.`);box.remove();return}}if(!back){if(keep&&v)p.name=name.textContent=v;labels();box.remove();return}
+      await show();const b=[...document.querySelectorAll('.acts button')].find(b=>b.dataset.id===p.id);if(b)b.focus()};
+    box.onkeydown=e=>{if(e.key==='Enter')end(true,true);if(e.key==='Escape')end(false,true)};box.onblur=()=>end(true,false);go.after(box);box.focus();box.select()};
+  ren.dataset.id=p.id;del.onclick=()=>remove(p);return li}
+// the card, the timeline and every file go together, or not at all
+async function erase(id){const tx=(await db()).transaction(['projects','edits','media'],'readwrite'),done=new Promise((ok,no)=>{tx.oncomplete=ok;tx.onabort=()=>no(tx.error)}),ms=tx.objectStore('media');
+  tx.objectStore('projects').delete(id);tx.objectStore('edits').delete(id);for(const k of await wrap(ms.index('pid').getAllKeys(id)))ms.delete(k);await done}
+// a second project with its own timeline and its own files, so changing one never touches the other
+async function copy(p){const tx=(await db()).transaction(['projects','edits','media'],'readwrite'),done=new Promise((ok,no)=>{tx.oncomplete=ok;tx.onabort=()=>no(tx.error||new Error('copy stopped'))});done.catch(()=>{});
+  const id=Math.random().toString(36).slice(2,10)+Date.now().toString(36),name=p.name.slice(0,55)+' copy',ps=tx.objectStore('projects'),es=tx.objectStore('edits'),ms=tx.objectStore('media');
+  const[row,edit,files]=await Promise.all([wrap(ps.get(p.id)),wrap(es.get(p.id)),wrap(ms.index('pid').getAll(p.id))]);if(!row||!edit){tx.abort();throw new Error('project is gone')}
+  ps.put({...row,id,name,rev:null,edited:Date.now()});es.put({...edit,id,P:{...edit.P,name}});for(const f of files)ms.put({...f,pid:id,key:id+'/'+f.id});await done}
+let noteT;function note(t,ms=5000){const n=$('note');n.textContent=t;if(n.matches(':popover-open'))n.hidePopover();n.showPopover();clearTimeout(noteT);noteT=setTimeout(()=>n.hidePopover(),ms)}
+
+/* ───────── Project files ─────────
+   A whole project in one file, to keep or to open on another computer: MARK, the length of the list (8 hex digits), the list as JSON,
+   and then every clip, song and picture as it is, one after another. In the list, {$file} and {$nums} stand for one of those parts. */
+const MARK='SCRUBLANE1\n',NUMS={Float32Array,Float64Array,Uint8Array,Int8Array,Uint16Array,Int16Array,Uint32Array,Int32Array},HEAD=MARK.length+8;
+async function toFile(p){
+  const tx=(await db()).transaction(['projects','edits','media']),[row,edit,recs]=await Promise.all([wrap(tx.objectStore('projects').get(p.id)),wrap(tx.objectStore('edits').get(p.id)),wrap(tx.objectStore('media').index('pid').getAll(p.id))]);if(!row||!edit)throw new Error('project is gone');
+  const parts=[],put=(b,o)=>{parts.push(b);return{...o,i:parts.length-1}},walk=v=>v instanceof Blob?put(v,{$file:v.type,name:v.name,changed:v.lastModified}):ArrayBuffer.isView(v)?put(new Blob([v]),{$nums:v.constructor.name}):Array.isArray(v)?v.map(walk):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,walk(x)])):v;
+  const body=walk({row,edit,recs}),list=new Blob([JSON.stringify({made:Date.now(),sizes:parts.map(b=>b.size),...body})]);
+  const whole=new Blob([MARK,list.size.toString(16).padStart(8,'0'),list,...parts],{type:'application/octet-stream'}),name=row.name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'-').replace(/^[.\s-]+|[.\s-]+$/g,'')||'project';
+  const A=window.ScrublanePhone;if(A){const id=A.start(name+'.scrublane',whole.type,'save');if(!id)throw new Error('no room');for(let i=0;i<whole.size;i+=1572864){const t=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.slice(f.result.indexOf(',')+1));f.onerror=no;f.readAsDataURL(whole.slice(i,i+1572864))});if(!A.add(id,t)){A.done(id,'drop');throw new Error('no room')}}if(!A.done(id,'save'))throw new Error('no room');return}
+  const u=URL.createObjectURL(whole);el('a',{href:u,download:name+'.scrublane'}).click();setTimeout(()=>URL.revokeObjectURL(u),6e5)} // a big file takes a while to write
+async function fromFile(f){ // gives the name it now has here
+  const no=t=>Object.assign(new Error(t),{plain:true}),top=await f.slice(0,HEAD).text();
+  if(!top.startsWith(MARK))throw no(top.startsWith('SCRUBLANE')?`${f.name} was made by a newer Scrublane. Update Scrublane on this ${HERE} first.`:`${f.name} isn't a Scrublane project file.`);
+  const cut=no(`${f.name} is damaged or was only partly copied. Copy it again from where it was made.`),n=parseInt(top.slice(MARK.length),16);let d;try{d=JSON.parse(await f.slice(HEAD,HEAD+n).text())}catch(e){throw cut}
+  const{row,edit,recs,sizes}=d,ok=v=>v&&typeof v==='object';if(!ok(row)||!ok(edit)||!ok(edit.P)||!Array.isArray(edit.P.segs)||!Array.isArray(edit.versions)||!Array.isArray(recs)||!Array.isArray(sizes))throw cut;
+  let end=HEAD+n;const at=sizes.map(s=>{const a=end;end+=s;return a});if(end!==f.size)throw cut;
+  const walk=async v=>{if(!v||typeof v!=='object')return v;if(Array.isArray(v))return typeof v[0]==='number'?v:Promise.all(v.map(walk));
+    if('$file'in v||'$nums'in v){const b=f.slice(at[v.i],at[v.i]+sizes[v.i],v.$file||'');if('$nums'in v)return new NUMS[v.$nums](await b.arrayBuffer());return v.name?new File([b],String(v.name),{type:v.$file,lastModified:v.changed}):b}
+    const o={};for(const k of Object.keys(v))o[k]=await walk(v[k]);return o};
+  const files=[];try{for(const r of recs)files.push(await walk(r));row.thumb=await walk(row.thumb)}catch(e){console.warn(e);throw cut}
+  if(files.some(r=>!/^\w+$/.test(r.id)||!(r.file instanceof Blob)))throw cut;
+  const id=Math.random().toString(36).slice(2,10)+Date.now().toString(36),names=new Set((await wrap((await store('readonly')).getAll())).map(p=>p.name));let name=String(row.name||'Project').slice(0,60);if(names.has(name)){const b=name.slice(0,50)+' copy';name=b;for(let k=2;names.has(name);k++)name=b+' '+k}
+  const tx=(await db()).transaction(['projects','edits','media'],'readwrite'),done=new Promise((ok,no)=>{tx.oncomplete=ok;tx.onabort=()=>no(tx.error||new Error('open stopped'))});done.catch(()=>{});
+  try{tx.objectStore('projects').put({id,name,rev:null,edited:Date.now(),dur:+row.dur||0,size:files.reduce((s,r)=>s+r.file.size,0),thumb:row.thumb instanceof Blob?row.thumb:null});tx.objectStore('edits').put({...edit,id,P:{...edit.P,name}});for(const r of files)tx.objectStore('media').put({...r,pid:id,key:id+'/'+r.id})}catch(e){try{tx.abort()}catch(_){}throw e}
+  await done;return name}
+async function openFiles(files){
+  if(!files.length||$('openFile').disabled)return;$('openFile').disabled=true;$('openFile').textContent='Opening…';const good=[],bad=[];
+  for(const f of files)try{good.push(await fromFile(f))}catch(e){console.warn(e);bad.push(e&&e.plain?e.message:e&&e.name==='QuotaExceededError'?`There's no room for ${f.name} on this ${HERE}.`:`Scrublane couldn't open ${f.name}. Try again.`)}
+  $('openFile').disabled=false;$('openFile').textContent='Open project file';await show();chime(bad.length?'no':'done');note([...bad,...(good.length?[`Opened ${good.join(' and ')}.`]:[])].join(' '),5000+4000*bad.length)}
+$('openFile').onclick=()=>$('file').click();$('file').onchange=e=>{openFiles([...e.target.files]);e.target.value=''};
+let over=0;const carries=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files'),lay=on=>document.body.classList.toggle('over',on);
+addEventListener('dragenter',e=>{if(carries(e)){over++;lay(true)}});addEventListener('dragleave',e=>{if(carries(e)&&--over<=0){over=0;lay(false)}});addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();over=0;lay(false);openFiles([...e.dataTransfer.files])});
+function remove(p){const d=$('ask');$('askText').textContent="You can't undo this.";$('askTitle').textContent=`Delete ${p.name}?`;$('no').onclick=()=>d.close();
+  $('yes').onclick=async()=>{try{await erase(p.id)}catch(e){console.warn(e);$('askText').textContent="Scrublane couldn't delete this project, so nothing was removed. Try again.";return}d.close();chime('gone');const c=document.querySelector(`.card[data-id="${CSS.escape(p.id)}"]`);if(c&&!calm.matches)await c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.92)'}],{duration:170,easing:'ease-out',fill:'forwards'}).finished.catch(()=>{});await show();document.querySelector('.new').focus()};d.showModal();chime('open');$('no').focus()}
+$('ask').addEventListener('close',()=>chime('shut'));
+
+/* ───────── Light behind ribbed glass ─────────
+   A soft coral and pale blue glow, seen through fine vertical ribs. Every rib is a small lens that shows a wide,
+   mirrored slice of the light behind it. Sharp sideways but only a few rows tall, so it costs almost nothing.
+   `at` is where the coral light sits (0–1, from the bottom left); `beat(k,t)` runs once per drawn frame. */
+const GLASS=`precision highp float;uniform vec2 R,at;uniform float t,asp,rib,gain;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return .65*n(p)+.35*n(p*2.1+7.3);}
+float blob(vec2 p,vec2 c,vec2 s){p=(p-c)/s;return exp(-dot(p,p));}
+void main(){
+  vec2 u=gl_FragCoord.xy/R;float id=floor(u.x/rib),f=fract(u.x/rib),x=(id+.5)*rib-(f-.5)*.1;
+  vec2 q=vec2((x-at.x)*asp,u.y-at.y);
+  q+=.34*(vec2(fb(q*1.3+vec2(t*.05,t*.03)),fb(q*1.3+vec2(9.-t*.04,5.+t*.035)))-.5);
+  float k=.93+.07*sin(t*.6),warm=blob(q,vec2(0),vec2(.46,.3))*k+.55*blob(q,vec2(.5+.06*sin(t*.21),.2),vec2(.42,.13));
+  float cool=.8*blob(q,vec2(-.62+.05*sin(t*.17),.2),vec2(.6,.2))+.9*blob(q,vec2(.75,-.02),vec2(.34,.26))+.5*blob(q,vec2(-.1,.42),vec2(.5,.14));
+  vec3 c=mix(vec3(.078,.129,.239),vec3(.047,.082,.161),smoothstep(.35,1.,u.y));
+  c=mix(c,vec3(.62,.74,.9),clamp(cool,0.,1.)*.5*gain);float w=clamp(warm,0.,1.)*.96*gain;c=c*(1.-smoothstep(0.,.42,w))+vec3(1.,.42,.357)*w;c=mix(c,vec3(1.,.72,.62),pow(clamp(warm,0.,1.),4.)*.45*gain);
+  float l=dot(c,vec3(.3,.6,.1));c*=1.-.2*smoothstep(.62,1.,f);c+=(.012+.13*l)*smoothstep(.22,0.,f);
+  gl_FragColor=vec4(c+(h(gl_FragCoord.xy+fract(t))-.5)/160.,1);}`;
+function glass(host,{gain=1,at,seen=()=>true,beat=()=>{}}){
+  const c=document.createElement('canvas'),g=c.getContext('webgl',{alpha:false,antialias:false,depth:false});c.className='glass';host.replaceChildren(c);
+  if(!g){host.classList.add('plain');return()=>{}}
+  let L,ease=1,slow=0;const size=()=>{ // `ease` halves the sharpness if this machine keeps falling behind
+    const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2)*ease;c.width=Math.max(2,Math.round(w*d));c.height=Math.max(2,Math.round(h/7));g.viewport(0,0,c.width,c.height);
+    g.uniform2f(L.R,c.width,c.height);g.uniform1f(L.asp,Math.max(.8,w/h));g.uniform1f(L.rib,(w<700?11:15)*d/c.width);g.uniform1f(L.gain,gain)};
+  const init=()=>{const p=g.createProgram();for(const[k,s]of[[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[g.FRAGMENT_SHADER,GLASS]]){const x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);g.attachShader(p,x)}
+    g.bindAttribLocation(p,0,'a');g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS)&&!g.isContextLost())console.error(g.getProgramInfoLog(p));g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+    L={};for(const n of['R','at','t','asp','rib','gain'])L[n]=g.getUniformLocation(p,n);size()};
+  const draw=t=>{g.uniform1f(L.t,t+40);g.uniform2f(L.at,at.x,at.y);g.drawArrays(g.TRIANGLES,0,3);beat(.75+.25*Math.sin(t*.6),t)};
+  const quiet=matchMedia('(prefers-reduced-motion:reduce)');let raf=0,last=-99;
+  // 30 frames a second is plenty for light this soft; it stops when it is off screen or the tab is hidden
+  const loop=now=>{raf=0;if(g.isContextLost())return;if(quiet.matches)draw(0);else if(now-last>30){slow=now-last>55&&last>0&&now-last<900?slow+1:Math.max(0,slow-.2);if(slow>10&&ease===1){ease=.5;slow=0;size()}last=now;draw(now/1000)}if(!quiet.matches&&seen())raf=requestAnimationFrame(loop)};
+  const wake=()=>{if(!raf&&seen())raf=requestAnimationFrame(loop)};
+  init();wake();quiet.addEventListener('change',wake);addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{size();wake()});
+  c.addEventListener('webglcontextlost',e=>e.preventDefault());c.addEventListener('webglcontextrestored',()=>{init();wake()});return wake}
+glass($('light'),{at:{x:.74,y:.52},gain:.95,seen:()=>scrollY<$('top').clientHeight});
+addEventListener('pageshow',()=>show().then(()=>document.body.dataset.ready=1));
+// coming back from another tab: show what changed there, but never under someone typing a name
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('openFile').disabled&&!document.querySelector('.card input')&&!$('ask').open)show()});
+</script>
+</body>
+</html>

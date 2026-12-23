@@ -1,0 +1,71 @@
+# Scrublane
+
+A video editor that makes the first cut for you. Drop in clips and a song, and it finds the beat, picks good moments and cuts them together. Then you change whatever you like by hand.
+
+![Scrublane's editor](docs/editor.png)
+
+**[See the website and download it](https://aryanbl2013-del.github.io/Scrublane/)**
+
+Everything runs on your own computer or phone. There is no account, and nothing is uploaded.
+
+## What it does
+
+- Makes five kinds of edits: beat montage, hype, cinematic, highlights of long clips, and talking videos with the silences cut out.
+- Uses videos and photos, and keeps the subject in the picture when a wide clip goes into a vertical video.
+- Writes songs and sound effects itself, so you can make a video without looking for music.
+- Has a full timeline: trim, split, speed, reverse, transitions, freeze frames, color, and extra tracks for video, pictures, voice and sounds.
+- Adds text and captions. On macOS 26 captions can write themselves from English speech, on the Mac itself.
+- Steadies shaky clips, removes green screens, and lines up several cameras by their sound.
+- Exports MP4 from 720p to 4K.
+- Shows which parts of a vertical video phone apps cover with buttons.
+- Works with touch on phones and tablets.
+- Saves a project as one file, to open on another device.
+
+## Try it
+
+**The easy way:** download the app for Mac, Windows or Android from the [releases page](../../releases/latest). The Mac and Windows apps need Google Chrome or Microsoft Edge.
+
+**From the source:** download this repository and open `home.html` in Chrome or Edge.
+
+**Building the apps yourself:** see below. The Mac and Windows apps are not signed yet, so both systems warn you before opening them on another computer.
+
+**On Android 10 or newer:** open `Scrublane.apk` on the phone. Android asks once whether you allow apps from outside the Play Store. The app has no internet permission.
+
+## How it is made
+
+Each page is one HTML file with its own CSS and JavaScript. There are no libraries and no build step. Video is decoded and encoded with the browser's WebCodecs, and beat finding, stabilizing, camera matching and the MP4 writer are written from scratch.
+
+| File | What it is |
+|---|---|
+| `index.html` | The editor |
+| `projects.html` | The page with your projects |
+| `home.html` | The intro |
+| `about.html` | Terms, privacy and licenses |
+| `apps/` | A small Go program that shows the pages in a window of their own, and a Swift helper for captions |
+| `apps/android/` | A small Java app that shows the same pages on Android, saves videos to the gallery and shares them |
+| `docs/` | The website, made from `home.html` and `about.html` by `apps/site.py` |
+
+To build the Mac and Windows apps on a Mac with Go 1.27 and Xcode:
+
+```bash
+GO="$(command -v go)" bash apps/build.sh
+```
+
+To build the Android app with the Android SDK and a JDK (17 or newer):
+
+```bash
+ANDROID_HOME="/path/to/android/sdk" bash apps/android/build.sh
+```
+
+The first build makes a signing key in a folder outside this one. Keep that folder safe and out of git, because phones only accept updates signed with the same key.
+
+Scrublane used to be called Chop. Some hidden names still use it, so that older projects keep opening.
+
+## Good to know
+
+- Some effects flash and shake, which can be a problem for people with photosensitive epilepsy.
+- Tested on a Mac with an Apple chip. Windows, Intel Macs and real Android phones are not tested yet.
+
+## License
+
+Made by Aryan Barooah-Lodding. Scrublane is free to use, change and share under the [MIT license](LICENSE).

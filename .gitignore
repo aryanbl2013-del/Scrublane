@@ -1,0 +1,23 @@
+# Only what belongs to the project goes on git: the pages, the source of the apps, and this page's pictures.
+# Notes, backups, ads, test clips and the built apps stay on this computer.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/index.html
+!/home.html
+!/projects.html
+!/about.html
+!/docs/
+!/apps/
+/apps/Scrublane.app/
+/apps/Scrublane.dmg
+/apps/Scrublane.exe
+/apps/Scrublane.apk
+/apps/local.sh
+# never a signing key
+*.p12
+*.jks
+*.keystore
+password.txt
+.DS_Store
