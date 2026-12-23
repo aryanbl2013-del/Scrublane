@@ -42,6 +42,20 @@ func TestPages(t *testing.T) {
 	}
 }
 
+func TestEngine(t *testing.T) {
+	want, err := os.ReadFile("web/hear.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := ask(&app{}, "GET", "/hear.js", nil)
+	if w.Code != 200 || w.Body.String() != string(want) || !strings.HasPrefix(w.Header().Get("Content-Type"), "text/javascript") {
+		t.Error("hear.js", w.Code, w.Header().Get("Content-Type"))
+	}
+	if w.Header().Get("Cross-Origin-Embedder-Policy") != "require-corp" || !strings.Contains(w.Header().Get("Content-Security-Policy"), "'wasm-unsafe-eval'") {
+		t.Error("the engine can't start under these rules")
+	}
+}
+
 func TestStrangers(t *testing.T) {
 	if w := ask(&app{}, "GET", "/index.html", func(r *http.Request) { r.Host = "evil.example" }); w.Code != 403 {
 		t.Error("other host", w.Code)

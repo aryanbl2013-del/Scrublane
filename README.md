@@ -16,8 +16,9 @@ Everything runs on your own computer or phone. There is no account, and nothing 
 - Uses videos and photos, and keeps the subject in the picture when a wide clip goes into a vertical video.
 - Writes songs and sound effects itself, so you can make a video without looking for music.
 - Has a full timeline: trim, split, speed, reverse, transitions, freeze frames, color, and extra tracks for video, pictures, voice and sounds.
+- Keeps the timeline tidy: clips stop at each other and at the end of the video, and you can drag a clip up onto its own track and back down.
 - Imports looks (`.cube`) and transitions (`.glsl` in the open format of gl-transitions, or a black and white picture). Files made only for Premiere, After Effects or CapCut don't work.
-- Adds text and captions. On macOS 26 captions can write themselves from English speech, on the Mac itself.
+- Adds text and captions. Captions can write themselves on your own device: in English on macOS 26 right away, and everywhere else with a speech model you add once (60 MB, optional). Words that may be wrong are marked, so you can correct them quickly.
 - Gives captions eight looks, shows one word, a few words or a line at a time, and lets you correct, split, join and replace words in a list.
 - Cuts the video by its words: pick words in the captions and take them out of the picture and sound too, or remove every um and pause at once.
 - Evens out light and color with one button, or matches a clip to the one before it.
@@ -41,7 +42,7 @@ Everything runs on your own computer or phone. There is no account, and nothing 
 
 ## How it is made
 
-Each page is one HTML file with its own CSS and JavaScript. There are no libraries and no build step. Video is decoded and encoded with the browser's WebCodecs, and beat finding, stabilizing, camera matching and the MP4 writer are written from scratch.
+Each page is one HTML file with its own CSS and JavaScript. There are no libraries, except the optional speech recognition, and no build step. Video is decoded and encoded with the browser's WebCodecs, and beat finding, stabilizing, camera matching and the MP4 writer are written from scratch.
 
 | File | What it is |
 |---|---|
@@ -49,6 +50,7 @@ Each page is one HTML file with its own CSS and JavaScript. There are no librari
 | `projects.html` | The page with your projects |
 | `home.html` | The intro |
 | `about.html` | Terms, privacy and licenses |
+| `hear.js` | The optional speech recognition: [whisper.cpp](https://github.com/ggml-org/whisper.cpp), made by `apps/hear/build.sh` and only loaded when it is used |
 | `apps/` | A small Go program that shows the pages in a window of their own, and a Swift helper for captions |
 | `apps/android/` | A small Java app that shows the same pages on Android, saves videos to the gallery and shares them |
 | `docs/` | The website, made from `home.html` and `about.html` by `apps/site.py` |

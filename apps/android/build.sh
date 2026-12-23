@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Scrublane.apk (Android 10 and newer) from the four pages two folders up. Needs only the Android SDK and a JDK; nothing is downloaded.
+# Builds Scrublane.apk (Android 10 and newer) from the four pages and hear.js two folders up. Needs only the Android SDK and a JDK; nothing is downloaded.
 # The key in $KEYS proves that an update comes from the same maker. Without it, phones refuse updates, so keep a copy somewhere safe and never put it in git.
 set -euo pipefail
 cd "$(dirname "$0")"; HERE="$PWD"
@@ -9,7 +9,7 @@ KEYS="${SCRUBLANE_KEYS:-$HOME/Scrublane signing key}"; PAGES="${PAGES:-../..}"; 
 T="$(ls -d "$SDK"/build-tools/* | tail -1)"; JAR="$(ls -d "$SDK"/platforms/android-*/android.jar | tail -1)"
 W="$(mktemp -d "${TMPDIR:-/tmp}/scrublane-apk.XXXXXX")"; trap 'rm -rf "$W"' EXIT
 mkdir -p "$W/assets" "$W/src" "$W/classes" "$W/dex"
-for p in index home projects about; do cp "$PAGES/$p.html" "$W/assets/"; done
+for p in index home projects about; do cp "$PAGES/$p.html" "$W/assets/"; done; cp "$PAGES/hear.js" "$W/assets/"
 cp -R src/. "$W/src/"
 # the page rules come from the computer version, so there is one place to change them
 python3 -I - "$W/src/app/scrublane/editor/MainActivity.java" ../main.go <<'P'
@@ -17,7 +17,7 @@ import re,sys
 f,go=sys.argv[1:];s=open(f).read();rules=''.join(re.findall(r'"([^"]*)"',re.search(r'const policy = ((?:"[^"]*"[\s+]*)+)',open(go).read())[1]));assert "default-src 'self'" in rules and 'frame-ancestors' in rules;assert s.count('@POLICY@')==1;open(f,'w').write(s.replace('@POLICY@',rules))
 P
 "$T/aapt2" compile --dir res -o "$W/res.zip"
-IFS=. read -r major minor patch < ../version.txt # Android only installs an update whose number is higher
+IFS=. read -r major minor patch <<< "$(cat ../version.txt)" # Android only installs an update whose number is higher
 "$T/aapt2" link --version-name "$major.$minor.$patch" --version-code $((major*10000+minor*100+patch)) -o "$W/base.apk" -I "$JAR" --manifest AndroidManifest.xml -A "$W/assets" "$W/res.zip"
 find "$W/src" -name '*.java' > "$W/list"
 javac -Xlint:all,-options,-serial,-deprecation -source 17 -target 17 -encoding utf-8 -classpath "$JAR" -d "$W/classes" @"$W/list"

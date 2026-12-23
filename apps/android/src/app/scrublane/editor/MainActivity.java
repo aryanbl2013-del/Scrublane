@@ -41,7 +41,9 @@ public class MainActivity extends Activity {
   private static final String TAG = "Scrublane", HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/"; // an address Google keeps free for pages inside apps
   private static final String POLICY = "@POLICY@"; // the same rules as on the computer, filled in by build.sh
   private static final Map<String, String> RULES = new HashMap<>();
-  static { RULES.put("Content-Security-Policy", POLICY); RULES.put("X-Content-Type-Options", "nosniff"); RULES.put("Referrer-Policy", "no-referrer"); RULES.put("Cache-Control", "no-cache"); }
+  static { RULES.put("Content-Security-Policy", POLICY); RULES.put("X-Content-Type-Options", "nosniff"); RULES.put("Referrer-Policy", "no-referrer"); RULES.put("Cache-Control", "no-cache");
+    RULES.put("Cross-Origin-Opener-Policy", "same-origin"); RULES.put("Cross-Origin-Embedder-Policy", "require-corp"); }
+  private static final String MODEL = "https://huggingface.co/ggerganov/whisper.cpp/"; // where the optional speech model is, for the phone's own browser
   private static final int PICK = 1, MIC = 2;
   private static final int CREAM = Color.rgb(0xF4, 0xED, 0xE0), NAVY = Color.rgb(0x14, 0x21, 0x3D);
   private FrameLayout root;
@@ -98,12 +100,17 @@ public class MainActivity extends Activity {
       Uri u = q.getUrl();
       if (!"https".equals(u.getScheme()) && !"http".equals(u.getScheme())) return null; // pieces that are written inside the page itself, such as the voice recorder's
       String page = u.getPath() == null ? "" : u.getPath().substring(Math.min(1, u.getPath().length()));
-      if (HOST.equals(u.getHost()) && page.matches("(index|home|projects|about)\\.html")) try {
-        return new WebResourceResponse("text/html", "utf-8", 200, "OK", RULES, getAssets().open(page));
+      if (HOST.equals(u.getHost()) && page.matches("(index|home|projects|about)\\.html|hear\\.js")) try {
+        return new WebResourceResponse(page.endsWith(".js") ? "text/javascript" : "text/html", "utf-8", 200, "OK", RULES, getAssets().open(page));
       } catch (IOException e) { Log.w(TAG, page, e); }
       return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", RULES, new ByteArrayInputStream(new byte[0]));
     }
-    @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest q) { return !HOST.equals(q.getUrl().getHost()); } // the app never leaves its own pages
+    @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest q) { // the app never leaves its own pages; the one link to elsewhere opens in the browser
+      if (HOST.equals(q.getUrl().getHost())) return false;
+      if (q.hasGesture() && q.getUrl().toString().startsWith(MODEL)) try { startActivity(new Intent(Intent.ACTION_VIEW, q.getUrl()).addCategory(Intent.CATEGORY_BROWSABLE)); }
+      catch (RuntimeException e) { Log.w(TAG, "no browser", e); }
+      return true;
+    }
     @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { // out of memory: start the page again; the project was saved along the way
       String was = v.getUrl();
       if (picking != null) { picking.onReceiveValue(null); picking = null; }

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Scrublane.app and Scrublane.dmg (Mac, Apple and Intel chips) and Scrublane.exe (Windows, 64-bit) from the four pages in the folder above.
+# Builds Scrublane.app and Scrublane.dmg (Mac, Apple and Intel chips) and Scrublane.exe (Windows, 64-bit) from the four pages and hear.js in the folder above.
 # Needs Go in $GO, and Xcode for the part that writes captions. Uses only what comes with them, so nothing is downloaded.
 set -euo pipefail
 cd "$(dirname "$0")"; HERE="$PWD"
@@ -9,7 +9,7 @@ W="$(mktemp -d "${TMPDIR:-/tmp}/chop-build.XXXXXX")"
 trap 'chmod -R u+w "$W"; rm -rf "$W"' EXIT
 mkdir -p "$W/src/web" "$W/win" "$W/Scrublane.iconset" "$W/Scrublane.app/Contents/MacOS" "$W/Scrublane.app/Contents/Resources"
 VERSION="$(cat version.txt)"; [ -n "$VERSION" ]
-cp go.mod ./*.go "$W/src/"; cp ../index.html ../home.html ../projects.html ../about.html "$W/src/web/"
+cp go.mod ./*.go "$W/src/"; cp ../index.html ../home.html ../projects.html ../about.html ../hear.js "$W/src/web/"
 
 # icons: the Mac one has a margin around the tile, the Windows one fills the square
 for n in 16 32 128 256 512; do

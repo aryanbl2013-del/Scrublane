@@ -36,6 +36,7 @@ pre{margin-top:16px;padding:16px;border-radius:8px;background:var(--deep);color:
 <p>On a computer, the app shows its window with the Google Chrome or Microsoft Edge that is already there. Those browsers may contact Google or Microsoft by themselves, for updates for example, under their own privacy policies.</p>
 <p>The Scrublane website only shows information and downloads, and sets no cookies. It is hosted by GitHub, which records visitors' IP addresses for security, under its own privacy statement.</p>
 <p>The microphone is only used while you record your voice. When captions write themselves on a Mac, macOS listens to the sound on the Mac itself. Scrublane puts that sound in a temporary file and deletes it afterwards.</p>
+<p>On other devices, and for other languages, captions can write themselves with a speech model that you download and add yourself. The download link goes to Hugging Face, a website with its own privacy policy. After that, everything happens on your own device. Captions that write themselves contain mistakes, so read them before you post.</p>
 <p>Scrublane keeps its own copy of the clips in each project, and deleting a project deletes those copies too. Looks and transitions you import also stay in Scrublane for your next projects, until you take them off the list. Your original files are never touched. The app keeps everything in one folder: <code>Library/Application Support/Chop</code> in your home folder on a Mac, and <code>%LocalAppData%\Chop</code> on Windows. Deleting that folder deletes all projects in the app. On Android, removing the app deletes all its projects, but not the videos you saved to your gallery.</p>
 
 <h2>What you make is yours</h2>
@@ -80,6 +81,17 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
+<p style="margin-top:24px">The part that recognizes speech is whisper.cpp, turned into a form for browsers with Emscripten, which adds parts of musl. The speech model you can add is Whisper by OpenAI. None of their makers have anything to do with Scrublane. All of them use this license:</p>
+<pre>whisper.cpp: Copyright (c) 2023-2026 The ggml authors
+Whisper: Copyright (c) 2022 OpenAI
+Emscripten: Copyright (c) 2010-2014 Emscripten authors
+musl: Copyright (c) 2005-2020 Rich Felker, et al.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
 </main>
 </body>
 </html>

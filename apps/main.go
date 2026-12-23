@@ -10,11 +10,12 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 )
 
-//go:embed web/*.html
+//go:embed web/*.html web/hear.js
 var web embed.FS
 
 // The browser files projects under this address, so it must never change.
@@ -24,7 +25,7 @@ const host = "127.0.0.1:47615"
 const hold = `<script>navigator.locks.request('chop-window',()=>new Promise(()=>{window.chopLine=new EventSource('/here')}))</script>`
 
 // The browser itself refuses to load anything from, or send anything to, any other address.
-const policy = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' data: blob:; style-src 'self' 'unsafe-inline'; " +
+const policy = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' data: blob:; style-src 'self' 'unsafe-inline'; " +
 	"object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 type app struct {
@@ -41,6 +42,8 @@ func (a *app) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("X-Frame-Options", "DENY")
 	h.Set("Content-Security-Policy", policy)
+	h.Set("Cross-Origin-Opener-Policy", "same-origin") // these two let the speech engine use several cores
+	h.Set("Cross-Origin-Embedder-Policy", "require-corp")
 	if r.Host != host || (r.Method != http.MethodGet && r.Method != http.MethodHead && !(r.Method == http.MethodPost && r.URL.Path == "/words")) {
 		http.Error(w, "Not allowed", http.StatusForbidden)
 		return
@@ -68,6 +71,11 @@ func (a *app) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		b, err := web.ReadFile("web" + r.URL.Path)
 		if err != nil {
 			http.NotFound(w, r)
+			return
+		}
+		if strings.HasSuffix(r.URL.Path, ".js") {
+			h.Set("Content-Type", "text/javascript; charset=utf-8")
+			w.Write(b)
 			return
 		}
 		h.Set("Content-Type", "text/html; charset=utf-8")

@@ -168,7 +168,8 @@ body.easy :is(#at-freeze,#at-mark){display:none}body.desk .media{cursor:grab}#ca
 @keyframes rise{from{opacity:0;transform:translateY(5px)}}
 #autoPane,#clipPane,#capPane{animation:rise .16s ease-out}
 #capNone .hint{margin-bottom:12px}#capFind,#capWith{width:100%;padding:8px 12px;border:0;border-radius:8px;background:var(--raised);color:var(--text);user-select:text;-webkit-user-select:text}#capFind::placeholder,#capWith::placeholder{color:var(--dim);opacity:1}#capFind{margin-top:12px}#capSwap{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}#capSwap[hidden]{display:none}#capSwap input{min-width:0}
-#capList{margin:12px -8px}.cap{display:grid;grid-template-columns:52px 1fr;align-items:start;border-radius:6px;content-visibility:auto;contain-intrinsic-size:auto 36px}.cap.on{background:var(--raised)}
+#capList{margin:12px -8px}#capCheck{margin-top:12px}.cap .doubt{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;padding:0 8px 4px;color:var(--dim);font-size:12px;line-height:28px}.cap .doubt[hidden]{display:none}.cap .doubt button{padding:0;line-height:28px;font-size:12px}.cap .doubt .word{color:var(--text);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+#capModel{margin-top:12px;padding:12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}#modelName{font-weight:500}#capModel .two{margin:12px 0 8px}#caps .acts .far{margin-left:-12px}@media(max-width:767px){.cap .doubt button{min-height:40px}}#capModel a:not(.btn){color:var(--text)}a.btn{flex:1;display:grid;place-items:center;padding:8px;border-radius:6px;background:var(--raised);color:var(--text);text-align:center;text-decoration:none;font-weight:500}a.btn:hover{background:var(--hover,var(--raised))}#modelHave button{padding:4px 8px}#capLangs{margin-top:12px}.cap{display:grid;grid-template-columns:52px 1fr;align-items:start;border-radius:6px;content-visibility:auto;contain-intrinsic-size:auto 36px}.cap.on{background:var(--raised)}
 .cap button{background:none;color:var(--dim);font-weight:400;font-variant-numeric:tabular-nums;padding:8px 0 8px 8px;text-align:left;min-height:0}.cap.on button,.cap button:hover:not(:disabled){background:none;color:var(--text)}
 .cap textarea{field-sizing:content;min-height:0;resize:none;overflow:hidden;background:none;padding:8px;width:100%}.cap textarea:focus-visible{outline-offset:-2px}
 #capWords .wideBtn+.wideBtn{margin-top:8px}#capLooks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}#capLooks button{padding:4px 4px 6px;font-weight:400;background:none;box-shadow:inset 0 0 0 1px var(--line)}#capLooks button:hover:not(:disabled){background:var(--raised)}#capLooks button[aria-pressed=true]{background:var(--raised);box-shadow:inset 0 0 0 1.5px var(--solid)}#capLooks canvas{display:block;width:100%;aspect-ratio:2;border-radius:4px;background:#3b4f7d;margin-bottom:6px}
@@ -293,7 +294,7 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   #stage{grid-area:2/1}#dock{grid-area:3/1;position:relative}#view{padding:10px}#empty{inset:10px}
   #dock::after{content:"";position:absolute;left:50%;top:48px;bottom:0;width:3px;margin-left:-1.5px;background:var(--coral);pointer-events:none;z-index:5;box-shadow:0 0 0 1px #14213d80}body.blank #dock::after{display:none}
   #tools{display:flex;justify-content:center;height:48px;padding:0 12px;position:relative}#tools>.cut,#tools>.size,#toStart,.step,#heads,#meter,#under{display:none!important}#transport{gap:0}#play{width:92px}#time{position:absolute;left:16px;min-width:0;font-size:13px}#tools .hd{display:block;position:absolute;right:8px;background:none;padding:8px 10px}
-  #inner{padding-left:var(--pad,0);padding-right:var(--pad,0)}#ruler,#wave{margin-left:calc(-1*var(--pad,0px))}#ph{display:none}#catch{left:var(--pad,0)}
+  #inner{padding-left:var(--pad,0);padding-right:var(--pad,0)}#ruler,#wave{margin-left:calc(-1*var(--pad,0px));margin-right:calc(-1*var(--pad,0px))}#ph{display:none}#catch{left:var(--pad,0)}
   #tl{scrollbar-width:none}#tl::-webkit-scrollbar{display:none}
   #bar{grid-area:4/1;display:block;border-top:1px solid var(--line);padding-bottom:var(--safe)}#bar>div{display:flex;height:55px}#bar button{flex:1 1 auto;padding:0 2px;background:none;border-radius:0;font-size:13px;white-space:nowrap}#bar button:disabled{box-shadow:none}#bar .main:not(:disabled){position:relative;background:none;color:var(--text)}#bar .main:not(:disabled)::after{content:"";position:absolute;left:50%;top:7px;width:24px;margin-left:-12px;height:3px;border-radius:2px;background:var(--coral)}
   aside{grid-area:3/1/5/1;z-index:8;background:var(--bg);display:block;padding:0 16px calc(16px + var(--safe));border-radius:16px 16px 0 0;box-shadow:0 -8px 30px #0c152933;visibility:hidden;transform:translateY(102%);transition:transform var(--glide),visibility 0s .22s;overscroll-behavior:contain}
@@ -302,9 +303,9 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   .tabs,#side .grab+.tabs{display:none}#makeBar{bottom:calc(-16px - var(--safe));margin:0 -16px calc(-16px - var(--safe));padding:12px 16px calc(12px + var(--safe))}
   #bin section{border:0;padding-top:0}body[data-sheet=bin] #bin section:not(:first-of-type),body[data-sheet=sound] #bin section:first-of-type{display:none}
   .media{grid-template-columns:64px minmax(0,1fr)}.media canvas,.media .ph{width:64px;height:44px}
-  #more .field{margin-top:12px}#more input:not([type=checkbox]){width:100%;max-width:none;min-height:44px;padding:8px 12px;background:var(--raised);border:0;border-radius:8px}#more .both button,#more select{width:100%;margin:0;min-height:44px;background-color:var(--raised);border-radius:8px}#more .grab button{width:auto;min-height:0;background:var(--solid)}#more .both button,#more .both .wide{display:block}#more .both .long,#more #at-snap .long{display:inline}#more #at-snap label{justify-content:flex-start}#more .both{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#more label{margin:0;gap:8px;display:flex;align-items:center;min-height:40px}
+  #more .field{margin-top:12px}#more input:not([type=checkbox]){width:100%;max-width:none;min-height:44px;padding:8px 12px;background:var(--raised);border:0;border-radius:8px}#more .both button,#more select{width:100%;margin:0;min-height:44px;background-color:var(--raised);border-radius:8px}#more .grab button{width:auto;min-height:40px;background:var(--solid)}#more .both button,#more .both .wide{display:block}#more .both .long,#more #at-snap .long{display:inline}#more #at-snap label{justify-content:flex-start}#more .both{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#more label{margin:0;gap:8px;display:flex;align-items:center;min-height:40px}
   #big{display:none}#toast{inset:calc(60px + env(safe-area-inset-top,0px)) auto auto 50%}#mic{top:12px}
-  dialog,#caps,#cams,#exp,#keys{width:min(500px,calc(100vw - 24px));padding:20px;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--safe,0px))}dialog h2{font-size:22px;line-height:28px}body{font-size:14px}.edge,.bar{display:none!important}.deskOnly{display:none}#setup{inset:auto 12px calc(12px + var(--safe)) 12px;width:auto;border-radius:16px}#setup button{min-height:44px}.acts{flex-wrap:wrap}.pair{grid-template-columns:112px 1fr}
+  dialog,#caps,#cams,#exp,#keys{width:min(500px,calc(100vw - 24px));padding:20px;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--safe,0px))}dialog h2{font-size:22px;line-height:28px}body{font-size:14px}.edge,.bar{display:none!important}.deskOnly{display:none}#setup{inset:auto 12px calc(12px + var(--safe)) 12px;width:auto;border-radius:16px}#setup button{min-height:44px}.acts{flex-wrap:wrap}.pair{grid-template-columns:88px 1fr}.pair:has(#exp-for){grid-template-columns:1fr;gap:4px}#exp .acts .main{order:-1;flex:1 0 100%;min-height:44px}#exp .acts button:not(.main){flex:1;padding-left:4px;padding-right:4px}
   body.cinema #stage{position:fixed;inset:0;z-index:30;background:#0c1529}body.cinema #view{padding:0}body.cinema #big{display:block;opacity:1;top:calc(12px + env(safe-area-inset-top,0px))}
 }
 @media(max-height:500px) and (pointer:coarse) and (orientation:landscape){
@@ -390,7 +391,7 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   <div id="capPane" hidden><div id="capNone"><p class="hint">Words on the video that follow what is said.</p><button class="wideBtn" id="capFirst">Make captions</button></div>
     <div id="capHas"><div class="seg3" id="capViews" role="group" aria-label="Captions"><button data-v="words">Words</button><button data-v="look">Style</button></div>
       <div id="capWords"><input type="search" id="capFind" placeholder="Find a word" aria-label="Find a word in the captions"><div id="capSwap" hidden><input id="capWith" placeholder="Replace with" aria-label="Replace with" autocomplete="off"><button id="capSwapGo">Replace</button></div>
-        <div id="capList"></div><p class="hint" id="capTip">Enter splits a caption in two. Backspace at the start joins it to the one before.</p><button class="wideBtn" id="capTidy" hidden></button><button class="wideBtn" id="capAgain">Write them again</button><button class="wideBtn" id="capGone">Remove all captions</button></div>
+        <button class="wideBtn" id="capCheck" hidden></button><div id="capList"></div><p class="hint" id="capTip">Enter splits a caption in two. Backspace at the start joins it to the one before.</p><button class="wideBtn" id="capTidy" hidden></button><button class="wideBtn" id="capAgain">Write them again</button><button class="wideBtn" id="capGone">Remove all captions</button></div>
       <div id="capStyle" hidden></div></div></div>
 </aside>
 
@@ -431,9 +432,13 @@ body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-co
   <div class="acts"><button class="quiet far" id="expPic" title="The picture at the playhead, in full size">Save frame</button><button class="quiet" id="expSrt" title="A subtitle file, for sites that take one with a video">Save captions</button><button id="expCancel">Cancel</button><button class="main" id="expGo" hidden>Export</button><button class="solid" id="expShare" hidden>Share</button><button class="main" id="expSave" hidden>Save video</button></div></dialog>
 
 <dialog id="caps" aria-labelledby="capsTitle"><h2 id="capsTitle">Captions</h2><p class="hint" id="capHint" role="status"></p>
+  <div class="field" id="capLangs" hidden><label for="capLang">Spoken language</label><select id="capLang"></select></div>
   <button id="capHear" class="wideBtn" hidden>Write them for me</button>
+  <div id="capModel" hidden><div id="modelName"></div><p class="hint" id="modelSay"></p><div class="two"><a class="btn" id="modelGet" title="From Hugging Face, where the makers of the engine keep it" target="_blank" rel="noopener">1. Get it, 60 MB</a><button id="modelAdd">2. Add the file</button></div>
+    <p class="hint"><a id="modelSmall" target="_blank" rel="noopener">Get the 32 MB one</a> for a slow device. It makes more mistakes.</p></div>
+  <p class="hint" id="modelHave" hidden><span></span> <button class="quiet" id="modelOff">Remove</button></p><input type="file" id="modelFile" accept=".bin" hidden>
   <textarea id="capText" aria-label="What is said"></textarea><div class="field"><label style="justify-content:flex-start;gap:8px"><input type="checkbox" id="capHot"> Highlight each word</label></div>
-  <input type="file" id="capFile" accept=".srt,.vtt" hidden><div class="acts"><button class="quiet far" id="capOpen">Open subtitle file</button><button id="capCancel">Cancel</button><button class="main" id="capGo">Make captions</button></div></dialog>
+  <input type="file" id="capFile" accept=".srt,.vtt" hidden><div class="acts"><button class="quiet far" id="capOpen">Open subtitles</button><button id="capCancel">Cancel</button><button class="main" id="capGo">Make captions</button></div></dialog>
 
 <dialog id="cams" aria-labelledby="camsTitle"><h2 id="camsTitle">Edit cameras together</h2><p class="hint" id="camHint" role="status"></p><div id="camList"></div>
   <div id="camSet" hidden><div class="pair"><label for="camEar">Sound from</label><select id="camEar"></select></div><label class="cam"><input type="checkbox" id="camCut" checked><span>Cut between them for me</span></label></div>
@@ -450,7 +455,7 @@ const fmt=t=>{t=Math.round(Math.max(0,t)*10)/10;return Math.floor(t/60)+':'+(t%6
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 // a popover, so it also shows over an open window and in full screen
 let toastT;function toast(m,ms=4500){const t=$('toast');t.textContent=m;if(t.matches(':popover-open'))t.hidePopover();t.showPopover();clearTimeout(toastT);toastT=setTimeout(()=>t.hidePopover(),ms);if(!acted)chime('no')}
-const hush=()=>{const t=$('toast');if(t.matches(':popover-open'))t.hidePopover()};$('toast').onclick=hush;for(const d of document.querySelectorAll('dialog')){const open=d.showModal.bind(d);d.showModal=()=>{hush();open()}}
+const hush=()=>{const t=$('toast');if(t.matches(':popover-open'))t.hidePopover()};$('toast').onclick=hush;{const wait_=()=>{};$('toast').addEventListener('toggle',e=>{for(const k of['touchstart','touchmove'])e.newState==='open'?document.addEventListener(k,wait_,{passive:false}):document.removeEventListener(k,wait_,{passive:false})})}for(const d of document.querySelectorAll('dialog')){const open=d.showModal.bind(d);d.showModal=()=>{hush();open()}}
 
 /* ───────── Click sounds ─────────
    Short sounds made from plain waves, with an audio output of their own, so they can never end up in the edit or the export.
@@ -546,11 +551,11 @@ let song=null;                    // the one P.songId points at
 const project=()=>({segs:[],ratio:'9:16',bars:false,songStart:0,songVol:1,songId:null,hidden:[],name:'Untitled project',marks:[],duck:false,fadeIn:0,fadeOut:.7,offbeat:false,layers:[],cams:[],off:[],capFit:'line'});
 const PIECE={in:0,speed:1,zoom:1,x:0,y:0,fit:false,fx:'none',look:'none',lookBy:1,light:0,contrast:0,color:0,warm:0,fade:false,trans:'none',transLen:.4,hold:false,vol:1,clean:false,text:'',tstyle:'bold',tpos:'low',tsize:1,turn:0,mirror:false,rot:0,blur:0,vig:0,move:'none',keys:[],rev:false,steady:0,ear:'',earBy:0};
 // what sits on the tracks around the clips (`times`: when each word of a caption is said, in seconds from its start): lane 'v' is pictures and videos on top, lane 'a' is voice and sounds below, lane 't' is words. Row 0 is nearest to the clips
-const LAYER={lane:'v',row:0,at:0,in:0,dur:3,speed:1,hold:false,fx:'none',fit:'box',x:0,y:0,size:.5,round:'none',alpha:1,fade:0,vol:0,clean:false,zoom:1,turn:0,mirror:false,rot:0,blend:'none',cut:'',cutBy:.4,move:'none',keys:[],text:'',tstyle:'bold',font:'sans',tint:'#ffffff',anim:'none',cap:false,times:[],hue:'',upper:false,rev:false,steady:0,ear:'',earBy:0,auto:false},ROWS={v:3,a:4,t:3},BOX={v:'tops',a:'snds',t:'txts'};
+const LAYER={lane:'v',row:0,at:0,in:0,dur:3,speed:1,hold:false,fx:'none',fit:'box',x:0,y:0,size:.5,round:'none',alpha:1,fade:0,vol:0,clean:false,zoom:1,turn:0,mirror:false,rot:0,blend:'none',cut:'',cutBy:.4,move:'none',keys:[],text:'',tstyle:'bold',font:'sans',tint:'#ffffff',anim:'none',cap:false,times:[],hue:'',upper:false,rev:false,steady:0,ear:'',earBy:0,auto:false,doubt:[]},ROWS={v:3,a:4,t:3},BOX={v:'tops',a:'snds',t:'txts'};
 // Projects saved by an older Scrublane miss the newer settings. A project file can also come from a stranger, so numbers and lists that make no sense become the normal value, and pieces without a real length stay out.
 const LONGEST=1e5,real=n=>typeof n==='number'&&isFinite(n),usual=(D,g)=>{const o={...D,...g};for(const k in D){const d=D[k];if(typeof d==='number'?!real(o[k]):typeof d==='string'?typeof o[k]!=='string':Array.isArray(d)&&!Array.isArray(o[k]))o[k]=d}return o};
 const complete=p=>{const q=usual(project(),p),fit=(D,L)=>L.filter(Boolean).map(g=>{const o=usual(D,g);if(o.speed<=0)o.speed=1;o.keys=o.keys.filter(k=>k&&real(k.t));return o}).filter(g=>g.dur>0&&g.dur<LONGEST);
-  q.segs=fit(PIECE,q.segs);q.layers=fit(LAYER,q.layers).filter(g=>BOX[g.lane]&&g.at>=0&&g.at<LONGEST);q.marks=q.marks.filter(real);q.cams=q.cams.filter(c=>c&&Array.isArray(c.list));q.off=q.off.filter(k=>/^([vat]\d|main|song)$/.test(k));if(!SIZES[q.ratio])q.ratio='9:16';if(!CAPFIT[q.capFit])q.capFit='line';return q};
+  q.segs=fit(PIECE,q.segs);q.layers=fit(LAYER,q.layers).filter(g=>BOX[g.lane]&&g.at>=0&&g.at<LONGEST);for(const g of q.layers)if('kept'in g){if(g.kept&&typeof g.kept==='object'&&!Array.isArray(g.kept)){g.kept=usual({fx:'none',trans:'none',transLen:.4,text:'',fade:false,whole:false,words:[]},g.kept);g.kept.words=g.kept.words.filter(w=>typeof w==='string')}else delete g.kept}q.marks=q.marks.filter(real);q.cams=q.cams.filter(c=>c&&Array.isArray(c.list));q.off=q.off.filter(k=>/^([vat]\d|main|song)$/.test(k));if(!SIZES[q.ratio])q.ratio='9:16';if(!CAPFIT[q.capFit])q.capFit='line';return q};
 const CAPFIT={one:'One word',few:'Up to three words',line:'One line',two:'Two lines'}; // how much of what is said shows at once
 let P=project(); // hidden = clips taken out of the left panel, off = tracks that are hidden or silent: 'main', 'song', or a lane and its row like 'a0'
 const shut=k=>P.off.includes(k),shutOf=g=>shut(g.lane?g.lane+g.row:'main');
@@ -581,9 +586,10 @@ const layer=id=>P.layers.find(g=>g.id===id),newLayer=(m,o={})=>({id:uid(),mid:m.
 const layersAt=t=>P.layers.filter(g=>g.lane==='v'&&t>=g.at-1e-6&&t<g.at+g.dur-1e-6&&media.has(g.mid)&&!shutOf(g)).sort((a,b)=>a.row-b.row);
 // each one hangs on the clip it starts over, so it moves along when that clip moves
 let hitched=[],known=new Set();
-function hitch(){known=new Set(P.segs.map(g=>g.id));hitched=P.layers.map(g=>{const h=segAt(g.at);return h&&{id:g.id,seg:h.g.id,off:g.at-h.s,at:g.at,src:srcTime(h.g,h.local),o:{...h.g}}}).filter(Boolean)}
+function hitch(){known=new Set(P.segs.map(g=>g.id));hitched=P.layers.map(g=>{const h=segAt(g.at);return h&&{id:g.id,seg:h.g.id,off:g.at-h.s,at:g.at,row:g.row,src:srcTime(h.g,h.local),o:{...h.g}}}).filter(Boolean);hitch.off=[...P.off];hitch.put=null}
 function follow(done){ // `done`: the change is final, so captions of footage that was cut away can go too
-  if(!hitched.length)return;const S=starts(),where=new Map(P.segs.map((g,i)=>[g.id,i])),gone=new Set();let moved=false;
+  if(!hitched.length)return;for(const r of hitched){const g=layer(r.id);if(g&&r.put&&g.at===r.put.at&&g.row===r.put.row){g.at=r.at;g.row=r.row}}for(const r of hitched){const g=layer(r.id);r.mine=!!g&&g.at===r.at&&g.row===r.row}if(hitch.put===P.off.join())P.off=[...hitch.off]; // back to how it was before the change began, except what is being moved by hand
+  const S=starts(),where=new Map(P.segs.map((g,i)=>[g.id,i])),gone=new Set();let moved=false;
   for(const r of hitched){const g=layer(r.id),i=where.get(r.seg),q=P.segs[i];if(!g||g.at!==r.at)continue;if(!q){if(done&&g.cap)gone.add(g);continue}
     let off=r.off,s=S[i];
     const way=q.rev?-1:1;if(q.mid===r.o.mid&&q.speed===r.o.speed&&q.fx===r.o.fx&&q.rev===r.o.rev&&!CURVE[q.fx]&&!q.hold)off+=way*(srcTime(r.o,0)-srcTime(q,0))/q.speed; // the start was trimmed
@@ -592,21 +598,29 @@ function follow(done){ // `done`: the change is final, so captions of footage th
       const j=P.segs.findIndex(p=>!known.has(p.id)&&p.mid===r.o.mid&&p.rev===r.o.rev&&!p.hold&&r.src>=p.in-1e-3&&r.src<p.in+p.dur*p.speed+1e-3);
       if(j>=0){s=S[j];off=(r.o.rev?-1:1)*(r.src-srcTime(P.segs[j],0))/P.segs[j].speed}else if(done&&g.cap){gone.add(g);continue}}
     if(off<0&&done&&g.cap){if(g.dur+off<.15){gone.add(g);continue}g.dur+=off;g.times=sooner(g.times,-off)}
-    const at=Math.max(0,s+Math.max(0,off));if(Math.abs(at-g.at)>1e-6){g.at=at;moved=true}r.at=g.at}
+    const at=Math.max(0,s+Math.max(0,off));if(Math.abs(at-g.at)>1e-6){g.at=at;moved=true}}
   if(gone.size){P.layers=P.layers.filter(g=>!gone.has(g));moved=true}
-  if(moved&&!done)tidy()}
+  if(done)return;if(moved||strays().length)tidy();for(const r of hitched){const g=layer(r.id);r.put=g&&r.mine&&{at:g.at,row:g.row}}hitch.put=P.off.join()}
 const clash=(g,row)=>P.layers.some(q=>q!==g&&q.lane===g.lane&&q.row===row&&q.at<g.at+g.dur-.001&&g.at<q.at+q.dur-.001);
-function place(g){ // its own row if that is free, else the nearest free one
-  const n=ROWS[g.lane],rows=[...Array(n).keys()].sort((a,b)=>Math.abs(a-g.row)-Math.abs(b-g.row)||b-a),free=rows.find(r=>!clash(g,r));if(free==null)return false;g.row=free;return true}
-function tidy(){ // nothing overlaps in a row where it can be helped, and no empty rows in between
-  for(const lane of['v','a','t']){const L=P.layers.filter(g=>g.lane===lane).sort((a,b)=>a.row-b.row||a.at-b.at);for(let n=0,more=true;more&&n<4;n++){more=false;for(const g of L)if(clash(g,g.row)){const was=g.row;if(place(g)&&g.row!==was)more=true}} // one that moves can make room for another
+const strays=()=>{const T=total();return T?P.layers.filter(g=>g.at>T-.05):[]}; // what starts after the video is over
+// the closest place to `want` on a track where it fits between the others and before the end; `loose` things are longer than what is left and may start anywhere
+function slide(g,want,row,loose){
+  const T=total()||LONGEST,L=P.layers.filter(q=>q!==g&&q.lane===g.lane&&q.row===row&&q.at<T).sort((a,b)=>a.at-b.at);let a=0,best=null;
+  for(const q of[...L,null]){const hi=q?q.at-g.dur:loose?Math.max(a,T-.3):T-g.dur;if(hi>=a-(q?1e-6:.02)&&a<T-.05){const at=clamp(want,a,Math.max(a,hi));if(best==null||Math.abs(at-want)<Math.abs(best-want))best=at}if(q)a=Math.max(a,q.at+q.dur)}
+  return best}
+function place(g,n=ROWS[g.lane]){ // its own row if that is free, else the nearest free one
+  const rows=[...Array(n).keys()].sort((a,b)=>Math.abs(a-g.row)-Math.abs(b-g.row)||b-a),free=rows.find(r=>!clash(g,r));if(free==null)return false;g.row=free;return true}
+const MOST=9;
+function tidy(){ // nothing overlaps in a row, nothing starts after the end, and there are no empty rows in between. What has nowhere to go gets a track of its own
+  const T=total();for(const g of strays())g.at=Math.max(0,T-g.dur);
+  for(const lane of['v','a','t']){const L=P.layers.filter(g=>g.lane===lane).sort((a,b)=>a.cap-b.cap||a.row-b.row||a.at-b.at);for(let n=0,more=true;more&&n<4;n++){more=false;for(const g of L)if(clash(g,g.row)){const was=g.row;if(!place(g)&&!place(g,MOST)){let b=null;for(let r=0;r<MOST;r++){const at=slide(g,g.at,r,false);if(at!=null&&(!b||Math.abs(at-g.at)<Math.abs(b.at-g.at)))b={at,row:r}}if(!b)for(let r=0;r<MOST;r++){let a=0;for(const q of[...P.layers.filter(q=>q!==g&&q.lane===lane&&q.row===r).sort((x,y)=>x.at-y.at),{at:T,dur:0}]){if(q.at-a>Math.max(.3,b?b.dur:0))b={at:a,row:r,dur:Math.min(g.dur,q.at-a)};a=Math.max(a,q.at+q.dur)}}if(b)Object.assign(g,b)}if(g.row!==was)more=true}} // one that moves can make room for another
     const used=[...new Set(L.map(g=>g.row))].sort((a,b)=>a-b);for(const g of L)g.row=used.indexOf(g.row);
     P.off=P.off.flatMap(k=>k[0]!==lane||k.length>2?[k]:used.includes(+k[1])?[lane+used.indexOf(+k[1])]:[])}
   if(!P.songId)P.off=P.off.filter(k=>k!=='song')}
 const rowsOf=lane=>P.layers.reduce((n,g)=>g.lane===lane?Math.max(n,g.row+1):n,0);
 const unhide=g=>{P.off=P.off.filter(k=>k!==g.lane+g.row)}; // what you just added can be seen and heard
 const lateBy=g=>g.at+g.dur-total(),nameOf=g=>g.lane==='t'?g.text.trim().split('\n')[0]||'Text':media.get(g.mid).name;
-function warnLate(g){const by=lateBy(g);if(by>.05)toast(by>=g.dur-.01?`${nameOf(g)} starts after your clips end, so it won't be in the video.`:`The last ${by.toFixed(1)} seconds of ${nameOf(g)} run past your clips, so they won't be in the video.`,6500)}
+function warnLate(g){const by=lateBy(g);if(by>.05)toast(`${nameOf(g)} is ${by.toFixed(1)} seconds longer than what is left of your video, so it stops where your clips end. Add more clips to use the rest.`,6500)}
 function addLayer(m,o={}){
   if(!P.segs.length){toast('Add a clip to the timeline first. Everything else goes around it.');return null}
   const T=total(),at=now<T-.3?now:Math.max(0,T-3),words=!m.id,pic=m.kind==='pic'||words,snd=m.kind==='sound',g=newLayer(m,{lane:words?'t':snd?'a':'v',at,dur:pic?Math.min(3,Math.max(.5,T-at)):snd?m.dur:Math.min(m.dur,Math.max(.5,T-at)),...(snd?{vol:1}:words?{size:1,text:'Your text'}:pic?{size:.6}:{size:.45,x:45,y:-50}),...o});
@@ -1693,10 +1707,10 @@ function drawVoice(t,g,m,w){ // a sound's loudness, along its tile
   const cw=Math.min(4000,Math.max(1,Math.round(w))),k=cw/w,c=t.c;c.width=cw;c.height=28;const x=c.getContext('2d');x.fillStyle='#F4EDE0a6';
   for(let p=0;p<w;p+=2){const[a0,b0]=[earTime(g,p/pps),earTime(g,(p+2)/pps)].sort((a,b)=>a-b),a=Math.max(0,Math.floor(a0/.02)),b=Math.max(a0<0?0:a+1,Math.floor(b0/.02));let q=0;for(let i=a;i<b;i++)q=Math.max(q,m.env[i]||0);const h=Math.max(1,Math.sqrt(q/m.top)*22);x.fillRect(p*k,14-h/2,1.4*k,h)}}
 function renderLayers(live,from,to,T){
-  const nv=rowsOf('v'),na=rowsOf('a'),nt=rowsOf('t'),extra=nt*32+nv*40+(na?na*32+6:0),late=P.layers.some(g=>g.at+g.dur>T+.05);
+  const nv=rowsOf('v'),na=rowsOf('a'),nt=rowsOf('t'),extra=nt*32+nv*40+(na?na*32+6:0),late=P.layers.some(g=>g.at>=T),E=T||Infinity;
   put(tiles,'nt',nt,v=>$('txts').style.height=v*32+'px');put(tiles,'nv',nv,v=>$('tops').style.height=v*40+'px');put(tiles,'na',na,v=>$('snds').style.height=(v?v*32+6:0)+'px');
   put(tiles,'dock',phone()?Math.min(212+extra,Math.max(212,Math.round(innerHeight*.42))):V.dock?dockFit(V.dock):Math.min(232+extra,Math.max(232,Math.round(innerHeight*.52))),v=>document.documentElement.style.setProperty('--dock',v+'px'));
-  for(const g of P.layers){const m=media.get(g.mid),words=g.lane==='t';if(!m&&!words)continue;const w=g.dur*pps,left=g.at*pps,box=$(BOX[g.lane]);live.add(g.id);
+  for(const g of P.layers){const m=media.get(g.mid),words=g.lane==='t';if(!m&&!words)continue;const w=(Math.min(g.at+g.dur,E)-g.at)*pps,left=g.at*pps,box=$(BOX[g.lane]);live.add(g.id);
     let t=tiles.get(g.id);if(!t){tiles.set(g.id,t=makeTile(g));t.d.classList.add('lay')}const d=t.d;if(d.parentNode!==box)box.append(d);
     put(t,'left',left,v=>d.style.left=v+'px');put(t,'width',Math.max(2,w-1),v=>d.style.width=v+'px');put(t,'topAt',inRow(g),v=>d.style.top=v+'px');put(t,'on',g.id===sel,v=>mark(d,v));put(t,'off',shutOf(g),v=>d.classList.toggle('muted',v));put(t,'late',g.at>=T,v=>d.classList.toggle('late',v));
     put(t,'label',`${words?'Text':g.lane==='a'?'Sound':m.kind==='pic'?'Picture on top':'Video on top'}, ${nameOf(g)}, at ${fmt(g.at)}, ${g.dur.toFixed(1)} seconds`,v=>d.setAttribute('aria-label',v));
@@ -1708,7 +1722,7 @@ function renderLayers(live,from,to,T){
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),EASE='cubic-bezier(.2,.8,.2,1)';let glid=0;
 function glide(){
   const t0=performance.now(),rush=t0-glid<90;glid=t0;if(calm.matches||rush||playing||document.hidden){renderTimeline();return}
-  const was=new Map(),same=tiles.pps===pps;for(const[id,t]of tiles)was.set(id,{d:t.d,box:t.d.parentNode,x:t.left+(t.pull||0),left:t.left,y:t.topAt||0,w:t.width});renderTimeline();
+  const was=new Map(),same=tiles.pps===pps;for(const[id,t]of tiles)was.set(id,{d:t.d,box:t.d.parentNode,x:t.left,left:t.left,y:t.topAt||0,w:t.width});renderTimeline();
   const from=tl.scrollLeft-pad()-60,to=from+tlW+120,near_=(x,w)=>x<to&&x+w>from;let n=0;
   for(const[id,t]of tiles){const o=was.get(id),x=t.left,y=t.topAt||0;if(!near_(x,t.width)&&!(o&&near_(o.x,o.w)))continue;
     if(o){if(!same||o.box!==t.d.parentNode)continue;const dx=o.x-x,dy=o.y-y;if(Math.abs(dx)+Math.abs(dy)>.5)t.d.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:220,easing:EASE});continue}
@@ -1744,16 +1758,16 @@ function drawMeter(){const c=$('meter'),d=devicePixelRatio||1,w=43,h=tiles.tall|
     if(METER.hold[i]>-59){x.fillStyle='#F4EDE0';x.fillRect(a,y(METER.hold[i]),5,1)}if(METER.hot>performance.now()){x.fillStyle='#FF6B5B';x.fillRect(a,top-5,5,3)}}}
 function renderTimeline(){
   const T=total(),live=new Set(),from=tl.scrollLeft-pad()-300,to=from+tlW+600;put(tiles,'pad',pad(),v=>document.body.style.setProperty('--pad',v+'px'));let at=0;
-  put(tiles,'wide',phone()?tlW+T*pps:Math.max(tlW,Math.max(T||(song?song.dur:0),...P.layers.map(g=>g.at+g.dur))*pps+160),v=>$('inner').style.width=v+'px');
+  put(tiles,'wide',phone()?tlW+T*pps:Math.max(tlW,(T||Math.max(song?song.dur:0,...P.layers.map(g=>g.at+g.dur)))*pps+160),v=>$('inner').style.width=v+'px');
   P.segs.forEach((g,i)=>{
     const m=media.get(g.mid),w=g.dur*pps,left=at*pps;at+=g.dur;live.add(g.id);let t=tiles.get(g.id);if(!t)tiles.set(g.id,t=makeTile(g));const d=t.d;
-    if(lane.children[i]!==d)lane.insertBefore(d,lane.children[i]||null);
+    if(d.parentNode!==lane||!renderTimeline.still&&lane.children[i]!==d)lane.insertBefore(d,lane.children[i]||null);
     put(t,'left',left,v=>d.style.left=v+'px');put(t,'width',Math.max(2,w-1),v=>d.style.width=v+'px');put(t,'on',g.id===sel||many.has(g.id),v=>mark(d,v));
     put(t,'label',`Clip ${i+1}, ${m.name}, ${g.dur.toFixed(1)} seconds`,v=>d.setAttribute('aria-label',v));
     const bits=[];if(w>40){if(g.trans!=='none'&&i)bits.push(TRANS[g.trans]||(extra(g.trans)||{name:'Transition'}).name);if(g.hold)bits.push(m.kind?'Photo':'Still');else if(g.speed!==1)bits.push(+g.speed.toFixed(2)+'×');if(g.rev&&!g.hold)bits.push('Backwards');{const c=crewOf(g.mid);if(c)bits.unshift('Camera '+(c.list.findIndex(q=>q.mid===g.mid)+1))}if(g.fx!=='none')bits.push(FX[g.fx]);if(g.text.trim())bits.push('Text');while(bits.length&&tagW(bits.join(' · '))>w-18)bits.pop()}put(t,'bits',bits.join(' · '),v=>t.tag.textContent=v);
     if(left<to&&left+w>from)drawStrip(t,g,m,w)});
   renderLayers(live,from,to,T);
-  for(const[id,t]of tiles)if(!live.has(id)){t.d.remove();tiles.delete(id)}
+  for(const[id,t]of tiles)if(renderTimeline.keep===id)t.d.style.visibility=live.has(id)?'':'hidden';else if(!live.has(id)){t.d.remove();tiles.delete(id)}
   tiles.pps=pps;drawTracks();renderHeads();drawMeter();placeHead();
 }
 const clock=[...'  '].map(()=>document.createTextNode(''));{const b=el('b');b.append(clock[0]);$('time').append(b,' / ',clock[1])}
@@ -1765,6 +1779,28 @@ function placeHead(follow){
 }
 function snapEnd(t,head){if(!$('snap').checked)return t;let b=t,bd=9/pps;if(Math.abs(head-t)<bd){bd=Math.abs(head-t);b=head}for(const x of P.marks){const d=Math.abs(x-t);if(d<bd){bd=d;b=x}}if(song)for(const x of beats()){const d=Math.abs(x-P.songStart-t);if(d<bd){bd=d;b=x-P.songStart}}return b}
 
+/* From the video to a track on top, and back. Colors, effects and text of a clip only show in the video itself: they are kept (`kept`) for when it comes back down. */
+const KEPT=['fx','trans','transLen','text','fade'],kin=k=>['none','in','out'].includes(k);
+function asTop(g){
+  const whole=g.fit,K=kin(g.move)?[]:path(g).map(k=>({...k,size:whole?k.zoom:1,alpha:1,...(whole?{zoom:1,x:0,y:0}:{})}));
+  return{...LAYER,...g,id:uid(),lane:'v',row:0,at:0,fx:'none',text:'',fit:whole?'box':'fill',size:whole?g.zoom:1,zoom:whole?1:g.zoom,x:whole?0:g.x,y:whole?0:g.y,fade:g.fade?Math.min(.45,g.dur/3):0,move:kin(g.move)?g.move:'own',keys:K,kept:Object.fromEntries(KEPT.map(k=>[k,g[k]]).concat([['whole',whole]]))}}
+function asClip(g){
+  const m=media.get(g.mid),pic=m&&m.kind==='pic',F=g.fit==='fill',w={...PIECE,...(g.kept||{})},o=Object.fromEntries(Object.keys(PIECE).map(k=>[k,k in g?g[k]:PIECE[k]])),own=F&&g.move==='own'&&g.keys.length>0;
+  Object.assign(o,{id:uid(),mid:g.mid,dur:g.dur,fit:!F&&!!w.whole,zoom:F?Math.max(1,g.zoom):1,x:F?g.x:0,y:F?g.y:0,rot:F?g.rot:0,move:own?'own':F&&kin(g.move)?g.move:'none',keys:own?g.keys.map(k=>({t:k.t,zoom:Math.max(1,k.zoom),x:k.x,y:k.y,rot:k.rot,...(k.lin?{lin:true}:{})})):[],fade:g.fade?w.fade||true:false,fx:g.hold&&CURVE[w.fx]?'none':w.fx,trans:w.trans,transLen:w.transLen,text:w.text});
+  if(pic)Object.assign(o,{hold:true,in:0,steady:0});for(const k of['look','trans'])if(typeof o[k]!=='string'||o[k].startsWith('x:')&&!extra(o[k]))o[k]='none';return o}
+const plainly=g=>g.look==='none'&&!g.light&&!g.contrast&&!g.color&&!g.warm&&!g.blur&&!g.vig&&!g.text.trim()&&g.fx==='none',sayKept=g=>{if(!plainly(g))toast('Colors, effects and text of a clip only show between the other clips. They come back when you move it down again.',7000)};
+// what was said in a clip goes along with it
+function wordsAlong(id,L){const W=[];for(const r of hitched)if(r.seg===id){const c=layer(r.id);if(c&&c.cap){c.at=Math.max(0,L.at+r.off);W.push(c.id)}}L.kept.words=W;hitched=hitched.filter(r=>r.seg!==id)}
+const alone=g=>g.kept?{kept:{...g.kept,words:[]}}:{}; // a copy leaves the captions with the first one
+const wordsOn=g=>((g.kept||{}).words||[]).map(layer).filter(c=>c&&c.cap&&c.at>g.at-.5&&c.at<g.at+g.dur).map(c=>[c,c.at-g.at]);
+function wordsBack(W,G){const s=starts()[P.segs.indexOf(G)];for(const[c,off]of W)c.at=Math.max(0,s+off);const ids=W.map(([c])=>c.id);hitched=hitched.filter(r=>!ids.includes(r.id))}
+function onTop(g){ // the button: up from where it is
+  if(P.segs.length<2){toast('The last clip has to stay. Add another one first.');return}const L=asTop(g),at=starts()[P.segs.indexOf(g)];
+  commit(()=>{P.segs=P.segs.filter(q=>q!==g);const T=total();L.at=L.dur>T?0:clamp(at,0,T-L.dur);if(!place(L))place(L,MOST);P.layers.push(L);wordsAlong(g.id,L);unhide(L);sel=L.id;now=L.at});chime('drop');placeHead(true);showTab('clip');sayKept(g)}
+function between(g){ // the button: down to the nearest cut
+  const G=asClip(g),W=wordsOn(g),S=[...starts(),total()];let k=0;S.forEach((t,i)=>{if(Math.abs(t-g.at)<Math.abs(S[k]-g.at))k=i});
+  commit(()=>{P.layers=P.layers.filter(q=>q!==g);P.segs.splice(k,0,G);wordsBack(W,G);sel=G.id;now=starts()[k]});chime('drop');placeHead(true);showTab('clip')}
+const rollBy=x=>{const q=tl.getBoundingClientRect(),r=(x-q.right+40)/40,l=(q.left+40-x)/40,d=Math.min(1.2,Math.max(r,l));return d<=0||l>r&&tl.scrollLeft<=0?0:(r>l?1:-1)*(1.5+10*d*d)};
 /* moving and trimming what is around the clips: sideways in time, up and down between tracks */
 function near(t,own){ // the closest thing to snap to: playhead, cuts, markers, beats and the ends of the other tracks
   if(!$('snap').checked)return null;let b=null,bd=9/pps;const T=total(),try_=x=>{const d=Math.abs(x-t);if(d<bd){bd=d;b=x}};
@@ -1772,18 +1808,26 @@ function near(t,own){ // the closest thing to snap to: playhead, cuts, markers, 
   if(song)for(const x of beats())try_(x-P.songStart);return b}
 function dragLayer(e,whole){
   const d=e.target.closest('.lay:not(.ghost)');if(!d||e.button)return;e.preventDefault();stop();const g=layer(d.dataset.id);if(!g)return;
-  const m=media.get(g.mid),edge=!whole&&e.target.tagName==='I'?e.target.className:'',o={...g},x0=e.clientX,y0=e.clientY,sl0=tl.scrollLeft,free=!m||m.kind==='pic',h={v:-40,t:-32,a:32}[g.lane];let moved=false,last=null;near.head=now;
+  const m=media.get(g.mid),edge=!whole&&e.target.tagName==='I'?e.target.className:'',rest=P.segs.slice(),o={...g},x0=e.clientX,y0=e.clientY,sl0=tl.scrollLeft,free=!m||m.kind==='pic'||g.hold,h={v:-40,t:-32,a:32}[g.lane],T=total()||LONGEST,loose=o.at+o.dur>T+.01,others=P.layers.filter(q=>q!==g&&q.lane===g.lane),beside=others.filter(q=>q.row===o.row),next=Math.min(T,...beside.filter(q=>q.at>o.at).map(q=>q.at)),prev=Math.max(0,...beside.filter(q=>q.at<o.at).map(q=>q.at+q.dur)),top=Math.min(Math.max(ROWS[g.lane]-1,o.row),Math.max(-1,...others.map(q=>q.row))+1);let moved=false,last=null,G=null,slot=-1;const W=wordsOn(g);const isDown=()=>!!G&&P.segs.includes(G);near.head=now;
   select(g.id);chime('pick');tiles.get(g.id).d.focus({preventScroll:true});for(const a of tiles.get(g.id).d.getAnimations())a.finish();
-  const apply=()=>{const ev=last;last=null;if(!ev||!P.layers.includes(g))return;const dx=ev.clientX-x0+tl.scrollLeft-sl0,dy=ev.clientY-y0;
+  const apply=()=>{const ev=last;last=null;if(!ev||!P.layers.includes(g)&&!isDown())return;const dx=ev.clientX-x0+tl.scrollLeft-sl0,dy=ev.clientY-y0;
     if(!moved){if(Math.hypot(dx,dy)<4)return;moved=true;remember();renderButtons();tiles.get(g.id).d.style.zIndex=3}
     const by=dx/pps,end=o.at+o.dur;
-    if(edge==='r'){const max=free?600:o.dur+spare(o,m)[1]/o.speed,p=near(end+by,g),t=p??end+by;g.dur=clamp(t-o.at,Math.min(.1,max),max);caught(p!=null&&Math.abs(g.at+g.dur-p)<1e-6?p:null);if(!free&&o.rev)g.in=Math.max(0,o.in+(o.dur-g.dur)*o.speed)}
-    else if(edge==='l'){const least=free?0:Math.max(0,o.at-spare(o,m)[0]/o.speed),p=near(o.at+by,g),t=p??o.at+by;g.at=clamp(t,least,end-.1);caught(p!=null&&Math.abs(g.at-p)<1e-6?p:null);g.dur=end-g.at;g.keys=shifted(o.keys,g.at-o.at);g.times=sooner(o.times,g.at-o.at);if(!free&&!o.rev)g.in=Math.max(0,o.in+(g.at-o.at)*o.speed)}
-    else{const a=o.at+by,p=near(a,g),q=near(a+o.dur,g);const head=p!=null&&(q==null||Math.abs(p-a)<=Math.abs(q-a-o.dur));g.at=Math.max(0,head?p:q!=null?q-o.dur:a);caught(head?p:q!=null&&q>=o.dur?q:null);g.row=clamp(o.row+Math.round(dy/h),0,ROWS[g.lane]-1)}
+    if(!edge&&g.lane==='v'&&rest.length&&dy>16&&ev.clientY>lane.getBoundingClientRect().top+(isDown()?0:12)){ // down between the clips
+      const want=o.at+by;let k=0,d=1/0,t=0;for(let j=0;j<=rest.length;j++){if(Math.abs(t-want)<d){d=Math.abs(t-want);k=j}if(j<rest.length)t+=rest[j].dur}
+      if(!isDown()||k!==slot){if(!isDown()){G=G||asClip({...g,...o});P.layers=P.layers.filter(q=>q!==g);sel=G.id;renderTimeline.keep=g.id}slot=k;P.segs=[...rest.slice(0,k),G,...rest.slice(k)];follow();now=starts()[k];glide();caught(k,'place');paint()}
+      return}
+    if(isDown()){P.segs=rest.slice();follow();P.layers.push(g);sel=g.id;slot=-1}
+    if(edge==='r'){const max=Math.min(free?600:o.dur+spare(o,m)[1]/o.speed,next-o.at),e0=Math.min(end,T),p=near(e0+by,g),t=p??e0+by;g.dur=clamp(t-o.at,Math.min(.1,max),max);if(loose&&o.at+g.dur>T-1e-3)g.dur=o.dur;caught(p!=null&&Math.abs(g.at+g.dur-p)<1e-6?p:null);if(!free&&o.rev)g.in=Math.max(0,o.in+(o.dur-g.dur)*o.speed)}
+    else if(edge==='l'){const least=Math.max(prev,free?0:o.at-spare(o,m)[0]/o.speed),p=near(o.at+by,g),t=p??o.at+by;g.at=clamp(t,Math.min(o.at,least),Math.max(o.at,Math.min(end,T)-.1));caught(p!=null&&Math.abs(g.at-p)<1e-6?p:null);g.dur=end-g.at;g.keys=shifted(o.keys,g.at-o.at);g.times=sooner(o.times,g.at-o.at);if(!free&&!o.rev)g.in=Math.max(0,o.in+(g.at-o.at)*o.speed)}
+    else{const a=o.at+by,p=near(a,g),q=near(a+o.dur,g);const head=p!=null&&(q==null||Math.abs(p-a)<=Math.abs(q-a-o.dur));const want=clamp(head?p:q!=null?q-o.dur:a,0,loose?T-.3:Math.max(0,T-o.dur)),row=clamp(o.row+Math.round(dy/h),0,top);
+      let at=slide(g,want,row,loose);if(at!=null&&(row===g.row||Math.abs(at-want)*pps<60))g.row=row;else at=slide(g,want,g.row,loose)??g.at; // a track that is taken here keeps it out
+      g.at=at;caught(Math.abs(at-want)>1e-6?at>want?at:at+o.dur:head?p:q!=null&&q>=o.dur?q:null)}
     now=clamp(edge==='r'?g.at+g.dur-.02:g.at,0,Math.max(0,total()-.02));renderTimeline();layerInfo(g);paint()};
-  const roll=()=>{if(!roll.ev)return;const q=tl.getBoundingClientRect(),x=roll.ev.clientX,to=x>q.right-40?1:x<q.left+40&&tl.scrollLeft>0?-1:0;if(to&&moved){tl.scrollLeft+=to*14;last=roll.ev;soon('drag',apply)}roll.id=requestAnimationFrame(roll)};
+  const roll=()=>{if(!roll.ev)return;const to=rollBy(roll.ev.clientX);if(to&&moved){tl.scrollLeft+=to;last=roll.ev;soon('drag',apply)}roll.id=requestAnimationFrame(roll)};
   const move=ev=>{last=roll.ev=ev;soon('drag',apply);if(!roll.id)roll.id=requestAnimationFrame(roll)};
-  held=true;const up=()=>{cancelAnimationFrame(roll.id);roll.ev=null;queue.delete('drag');apply();caught(null);letGo();
+  held=true;const up=()=>{cancelAnimationFrame(roll.id);roll.ev=null;queue.delete('drag');apply();caught(null);letGo();renderTimeline.keep=null;{const t=tiles.get(g.id);if(t)t.d.style.visibility=''}
+    if(isDown()){wordsBack(W,G);settle();refresh();showTab('clip');chime('drop');return}
     if(!P.layers.includes(g)){refresh();return}
     if(!moved){if(!phone())now=clamp((x0-zeroX())/pps,0,total());placeHead();paint();return}
     const t=tiles.get(g.id);if(t)t.d.style.zIndex='';if(!place(g)){Object.assign(g,o);toast('Every track is taken there, so it went back.')}else{chime('drop');warnLate(g)}
@@ -1808,12 +1852,12 @@ for(const id of['mediaList','soundList'])$(id).addEventListener('pointerdown',dr
 function dragSeg(e,whole){
   const d=e.target.closest('.seg');if(!d||e.button)return;e.preventDefault();stop();
   const g=P.segs.find(s=>s.id===d.dataset.id),edge=whole?'':e.target.className,m=media.get(g.mid),i=P.segs.indexOf(g),s0=starts()[i],x0=e.clientX,sl0=tl.scrollLeft,head=now,o={...g};let moved=false,to=i,edgeT=0;
-  const slip=!edge&&!whole&&e.altKey&&!g.hold,A=edge==='l'?P.segs[i-1]:g,B=edge==='l'?g:P.segs[i+1],roll2=edge&&e.altKey&&A&&B,oa={...A},ob={...B};
+  const slip=!edge&&!whole&&e.altKey&&!g.hold,A=edge==='l'?P.segs[i-1]:g,B=edge==='l'?g:P.segs[i+1],roll2=edge&&e.altKey&&A&&B,oa={...A},ob={...B},rest=P.segs.filter(q=>q!==g),y0=e.clientY;let L=null;const isUp=()=>!!L&&P.layers.includes(L);
   select(g.id);(lane.querySelector(`[data-id="${g.id}"]`)||lane).focus({preventScroll:true});
   chime('pick');const cur=tiles.get(g.id).d;for(const a of cur.getAnimations())a.finish();const lane0=lane.getBoundingClientRect().left+tl.scrollLeft;let last=null;
   const apply=()=>{
-    const ev=last;last=null;if(!ev||!P.segs.includes(g))return; // an undo in the middle of a drag ends it
-    const dx=ev.clientX-x0+tl.scrollLeft-sl0;if(!moved){if(Math.abs(dx)<4)return;moved=true;remember();renderButtons()}
+    const ev=last;last=null;if(!ev||!P.segs.includes(g)&&!isUp())return; // an undo in the middle of a drag ends it
+    const dx=ev.clientX-x0+tl.scrollLeft-sl0;if(!moved){if(Math.abs(dx)<4&&(edge||slip||y0-ev.clientY<12))return;moved=true;remember();renderButtons()}
     if(slip){const by=clamp(-dx/pps*o.speed*(o.rev?-1:1),-o.in,Math.max(0,m.dur-o.in-o.dur*o.speed));g.in=o.in+by;renderTimeline();clipInfo(g);paint()}
     else if(roll2){const lo=Math.max(.1-oa.dur,ob.hold?-60:-spare(ob,media.get(ob.mid))[0]/ob.speed),hi=Math.min(ob.dur-.1,oa.hold?60:spare(oa,media.get(oa.mid))[1]/oa.speed),by=clamp(dx/pps,Math.min(0,lo),Math.max(0,hi));
       A.dur=oa.dur+by;if(oa.rev&&!oa.hold)A.in=Math.max(0,oa.in-by*oa.speed);B.dur=ob.dur-by;if(!ob.rev&&!ob.hold)B.in=Math.max(0,ob.in+by*ob.speed);B.keys=shifted(ob.keys,by);now=starts()[P.segs.indexOf(B)]-(edge==='r'?.02:0);renderTimeline();clipInfo(g);paint()}
@@ -1823,19 +1867,26 @@ function dragSeg(e,whole){
       else{const max=sp?o.dur+spare(o,m)[0]/sp:60,at=head>s0&&head<s0+o.dur&&$('snap').checked&&Math.abs(s0+dx/pps-head)<9/pps?s0+o.dur-(head-s0):snapEnd(s0+o.dur-dx/pps);g.dur=clamp(at-s0,min,max);caught(at!==s0+o.dur-dx/pps&&Math.abs(s0+g.dur-at)<1e-6?at:null);if(!o.rev)g.in=Math.max(0,o.in+(o.dur-g.dur)*sp);g.keys=shifted(o.keys,o.dur-g.dur)}
       now=edge==='r'?Math.max(s0,s0+g.dur-.02):s0;follow();renderTimeline();clipInfo(g);paint();
     }else{
-      const t=(ev.clientX-lane0+tl.scrollLeft)/pps,S=starts();to=P.segs.findIndex((q,k)=>t<S[k]+q.dur/2);if(to<0)to=P.segs.length;caught(to===i||to===i+1?null:to,'place');
-      cur.classList.add('lift');cur.style.transform=`translateX(${dx}px)`;cur.style.zIndex=2;
-      let b=$('drop');if(!b){b=el('div',{id:'drop'});lane.append(b)}b.style.transform=`translateX(${(to<P.segs.length?S[to]:total())*pps-1}px)`;
+      const want=s0+dx/pps,above=lane.getBoundingClientRect().top-ev.clientY;
+      if(rest.length&&y0-ev.clientY>20&&above>(isUp()?0:8)){ // up onto a track of its own
+        const fresh=!isUp();if(fresh){L=L||asTop(g);P.segs=rest.slice();follow();P.layers.push(L);sel=L.id;to=-1;renderTimeline.keep=g.id}
+        const T=total(),loose=L.dur>T,most=Math.min(ROWS.v-1,Math.max(-1,...P.layers.filter(q=>q!==L&&q.lane==='v').map(q=>q.row))+1),aim=clamp(want,0,loose?T-.3:Math.max(0,T-L.dur)),r0=clamp(Math.floor(above/40),0,most);
+        const spots=[...Array(most+1).keys()].sort((a,b)=>Math.abs(a-r0)-Math.abs(b-r0)).map(row=>({row,at:slide(L,aim,row,loose)})).filter(q=>q.at!=null),best=spots.find(q=>Math.abs(q.at-aim)*pps<60)||spots.sort((a,b)=>Math.abs(a.at-aim)-Math.abs(b.at-aim))[0];
+        if(best){Object.assign(L,best);now=L.at;fresh?glide():renderTimeline();caught(best.row,'place');paint();return}}
+      if(isUp()){P.layers=P.layers.filter(q=>q!==L);sel=g.id;to=-1}
+      let k=0,d=1/0,t=0;for(let j=0;j<=rest.length;j++){if(Math.abs(t-want)<d){d=Math.abs(t-want);k=j}if(j<rest.length)t+=rest[j].dur}
+      cur.classList.add('lift');cur.style.zIndex=2;if(k!==to){to=k;P.segs=[...rest.slice(0,k),g,...rest.slice(k)];follow();renderTimeline.still=true;glide();renderTimeline.still=false;caught(k,'place')}
     }};
   // near the left or right end of the timeline the view moves along
-  const roll=()=>{edgeT=0;if(!roll.ev)return;const q=tl.getBoundingClientRect(),x=roll.ev.clientX,by=x>q.right-40?1:x<q.left+40&&tl.scrollLeft>0?-1:0;if(!by||!moved)return;const was=tl.scrollLeft;tl.scrollLeft+=by*14;if(tl.scrollLeft!==was){last=roll.ev;soon('drag',apply)}edgeT=requestAnimationFrame(roll)};
+  const roll=()=>{edgeT=0;if(!roll.ev)return;const by=rollBy(roll.ev.clientX);if(!by||!moved)return;const was=tl.scrollLeft;tl.scrollLeft+=by;if(tl.scrollLeft!==was){last=roll.ev;soon('drag',apply)}edgeT=requestAnimationFrame(roll)};
   const move=ev=>{last=roll.ev=ev;soon('drag',apply);if(!edgeT&&edge!=='l')edgeT=requestAnimationFrame(roll)};
   held=true;const up=()=>{cancelAnimationFrame(edgeT);roll.ev=null;
-    queue.delete('drag');apply();caught(null);letGo();const pull=/translateX\((.+)px/.exec(cur.style.transform);cur.classList.remove('lift');cur.style.transform=cur.style.zIndex='';if($('drop'))$('drop').remove();
+    queue.delete('drag');apply();caught(null);letGo();cur.classList.remove('lift');cur.style.zIndex=cur.style.visibility='';renderTimeline.keep=null;
+    if(isUp()){wordsAlong(g.id,L);unhide(L);settle();refresh();showTab('clip');chime('drop');sayKept(g);return}
     if(!P.segs.includes(g)){refresh();return}
     if(!moved){if(!phone())now=clamp((x0-lane0+tl.scrollLeft)/pps,s0,s0+g.dur-.01);placeHead();paint();return}
-    if(edge!=='l'&&edge!=='r'&&!slip){P.segs.splice(i,1);P.segs.splice(to>i?to-1:to,0,g);if(!phone())now=starts()[P.segs.indexOf(g)]}
-    const t=tiles.get(g.id);if(t&&pull)t.pull=+pull[1];settle();refresh();if(t)t.pull=0;chime('drop')};
+    if(edge!=='l'&&edge!=='r'&&!slip&&!phone())now=starts()[P.segs.indexOf(g)];
+    settle();refresh();chime('drop')};
   track(e,move,up)}
 lane.addEventListener('keydown',e=>{if(e.key==='Enter'){const d=e.target.closest('.seg');if(d){chime('pick');select(d.dataset.id);jump(starts()[P.segs.findIndex(g=>g.id===sel)])}}});
 function scrub(e){
@@ -1895,10 +1946,10 @@ function slack(){ // the ums, and the silences between the words, in the caption
 function onLayer(what){
   const g=layer(sel);if(!g)return false;const m=media.get(g.mid),still=!m||m.kind==='pic',l=now-g.at;
   if(what==='del'){commit(()=>{P.layers=P.layers.filter(q=>q!==g);sel=null;tidy()});chime('gone');return true}
-  if(what==='dup'){const c={...g,id:uid(),at:g.at+g.dur};if(!place(c)){toast('Every track is taken after it.');return true}commit(()=>{P.layers.push(c);sel=c.id});chime('drop');warnLate(c);return true}
+  if(what==='dup'){const c={...g,...alone(g),id:uid(),at:clamp(g.at+g.dur,0,Math.max(0,total()-g.dur))};if(!place(c)){toast('Every track is taken here. Make room first.');return true}commit(()=>{P.layers.push(c);sel=c.id});chime('drop');warnLate(c);return true}
   if(l<.1||g.dur-l<.1){toast(`Move the playhead over ${nameOf(g)}, then ${what==='split'?'split':'trim'}.`);return true}
-  const cut=srcTime(g,l);commit(()=>{Object.assign(g,bake(g));if(what==='split'){const b={...g,id:uid(),at:now,in:still?0:g.rev?g.in:cut,dur:g.dur-l,fade:0,keys:shifted(g.keys,l),times:sooner(g.times,l)};g.dur=l;g.fade=0;if(g.rev)g.in=cut;P.layers.push(b);sel=b.id}else if(what==='start'){g.dur-=l;g.at=now;g.keys=shifted(g.keys,l);g.times=sooner(g.times,l);if(!still&&!g.rev)g.in=cut}else{g.dur=l;if(!still&&g.rev)g.in=cut}});chime('cut');return true}
-function nudge(by,row){const g=layer(sel);if(!g)return false;commit(()=>{if(row){const to=clamp(g.row+row,0,ROWS[g.lane]-1),q=P.layers.find(q=>q!==g&&q.lane===g.lane&&q.row===to&&q.at<g.at+g.dur&&g.at<q.at+q.dur);if(q&&!P.layers.some(p=>p!==g&&p!==q&&p.lane===g.lane&&p.row===g.row&&p.at<q.at+q.dur&&q.at<p.at+p.dur))q.row=g.row;g.row=to;tidy()}else{g.at=Math.max(0,g.at+by/FPS);tidy()}});const t=tiles.get(sel);if(t)t.d.focus({preventScroll:true});return true}
+  const cut=srcTime(g,l);commit(()=>{Object.assign(g,bake(g));if(what==='split'){const b={...g,id:uid(),at:now,in:still?0:g.rev?g.in:cut,dur:g.dur-l,fade:0,keys:shifted(g.keys,l),times:sooner(g.times,l)};if(g.kept){const W=g.kept.words||[],late=id=>(layer(id)||{at:0}).at>=now;b.kept={...g.kept,words:W.filter(late)};g.kept={...g.kept,words:W.filter(id=>!late(id))}}g.dur=l;g.fade=0;if(g.rev)g.in=cut;P.layers.push(b);sel=b.id}else if(what==='start'){g.dur-=l;g.at=now;g.keys=shifted(g.keys,l);g.times=sooner(g.times,l);if(!still&&!g.rev)g.in=cut}else{g.dur=l;if(!still&&g.rev)g.in=cut}});chime('cut');return true}
+function nudge(by,row){const g=layer(sel);if(!g)return false;commit(()=>{if(row){const to=clamp(g.row+row,0,ROWS[g.lane]-1),q=P.layers.find(q=>q!==g&&q.lane===g.lane&&q.row===to&&q.at<g.at+g.dur&&g.at<q.at+q.dur);if(q&&!P.layers.some(p=>p!==g&&p!==q&&p.lane===g.lane&&p.row===g.row&&p.at<q.at+q.dur&&q.at<p.at+p.dur))q.row=g.row;g.row=to;tidy()}else{const at=slide(g,g.at+by/FPS,g.row,lateBy(g)>.01);if(at!=null)g.at=at}});const t=tiles.get(sel);if(t)t.d.focus({preventScroll:true});return true}
 function splitHere(){if(onLayer('split'))return;const h=cutHere('split');if(!h)return;commit(()=>{P.segs.splice(h.i,1,h.a,h.b);sel=h.b.id});chime('cut')}
 function trimHere(start){if(onLayer(start?'start':'end'))return;const h=cutHere('trim');if(!h)return;const keep=start?h.b:h.a,fx=CURVE[h.g.fx]?'none':h.g.fx;commit(()=>{P.segs[h.i]={...keep,id:h.g.id,fade:h.g.fade,trans:h.g.trans,fx};sel=h.g.id;now=start?h.s:h.s+keep.dur-.02});chime('cut');placeHead(true)}
 // holds the picture at the playhead for a while; the clip carries on after it
@@ -1939,7 +1990,7 @@ let copied=null;
 function copySel(){const g=layer(sel)||P.segs.find(g=>g.id===sel);if(!g)return false;copied=JSON.stringify(g);return true}
 function pasteHere(){
   if(!copied)return;const g={...JSON.parse(copied),id:uid()};if(g.lane!=='t'&&!assets().some(m=>m.id===g.mid)){toast('What you copied uses a clip that is no longer in this project.');return}
-  if(g.lane){if(!P.segs.length)return;g.at=now;if(!place(g)){toast(`All ${ROWS[g.lane]} tracks are taken here. Move the playhead, or make room first.`);return}commit(()=>{P.layers.push(g);sel=g.id});chime('drop');warnLate(g);return}
+  if(g.lane){if(!P.segs.length)return;Object.assign(g,alone(g));g.at=g.dur>total()?now:Math.min(now,total()-g.dur);if(!place(g)){toast(`All ${ROWS[g.lane]} tracks are taken here. Move the playhead, or make room first.`);return}commit(()=>{P.layers.push(g);sel=g.id});chime('drop');warnLate(g);return}
   const i=P.segs.findIndex(q=>q.id===sel),h=i<0&&segAt(now);commit(()=>{P.segs.splice(i<0?h?h.i+1:0:i+1,0,g);sel=g.id;now=starts()[P.segs.indexOf(g)]});chime('drop');placeHead(true)}
 const jump=t=>{stop();now=clamp(t,0,total());placeHead(true);paint()};
 
@@ -2071,14 +2122,14 @@ const capsOf=()=>P.layers.filter(g=>g.cap).sort((a,b)=>a.at-b.at);
 const LOOKED=['font','tstyle','tint','hue','upper','anim'],PLACED=['size','x','y','rot','alpha'],lowY=()=>wideFilm()?70:48;
 function putCaptions(K,hot,also){ // in place of the captions that were there, in their style. `also` changes something else in the same step, and leaves you where you were
   const was=capsOf()[0],look=was?Object.fromEntries([...LOOKED,...PLACED].map(k=>[k,was[k]])):{size:.8,y:lowY()};if(hot!=null)look.anim=hot?wordy(look.anim)?look.anim:'hot':wordy(look.anim)?'none':look.anim||'none';
-  commit(()=>{if(also)also();P.layers=P.layers.filter(g=>!g.cap);const mine=K.map(([a,b,text,times=[]])=>newLayer({id:null},{lane:'t',cap:true,at:a,dur:b-a,text,times,...look}));P.layers.push(...mine);
+  commit(()=>{if(also)also();P.layers=P.layers.filter(g=>!g.cap);const mine=K.map(([a,b,text,times=[],doubt=[]])=>newLayer({id:null},{lane:'t',cap:true,at:a,dur:b-a,text,times,doubt,...look}));P.layers.push(...mine);
     for(const g of P.layers)if(g.lane==='t'&&!g.cap&&clash(g,g.row))place(g);tidy();if(also)sel=null;else if(mine.length){sel=mine[0].id;now=mine[0].at+Math.min(.3,mine[0].dur/2)}if(!also)for(const g of mine)unhide(g)});if(mine_())showTab('caps');placeHead(true)}
 const mine_=()=>P.layers.some(g=>g.cap);
 function regroup(fit){const was=P.capFit;if(fit===was)return;const W=capsOf().flatMap(wordsOf);if(!W.length)return;P.capFit=fit;const K=capsFrom(wordGroups(W),0);P.capFit=was;putCaptions(K,null,()=>P.capFit=fit)}
 const tokens=t=>t.split(/\s+/).filter(Boolean),plain=w=>w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')||w;
 // words over a stretch of time, long ones taking longer
 function share(ws,s,e){const all=ws.reduce((a,w)=>a+w.length+1,0);let at=s;return ws.map(w=>{const d=(e-s)*(w.length+1)/all,o={w,s:at,e:at+d};at+=d;return o})}
-function wordsOf(g){const ws=tokens(g.text),T=g.times;if(T.length!==ws.length)return share(ws,g.at,g.at+g.dur);const in_=t=>g.at+clamp(t,0,g.dur);return ws.map((w,i)=>({w,s:in_(T[i]),e:in_(i+1<T.length?T[i+1]:g.dur)}))}
+function wordsOf(g){const ws=tokens(g.text),T=g.times,in_=t=>g.at+clamp(t,0,g.dur),W=T.length!==ws.length?share(ws,g.at,g.at+g.dur):ws.map((w,i)=>({w,s:in_(T[i]),e:in_(i+1<T.length?T[i+1]:g.dur)}));if(g.doubt&&g.doubt.length)for(const w of W)if(g.doubt.includes(plain(w.w)))w.p=0;return W}
 /* new words get the times of the old ones they match (the longest run of words both have, in order); words in between share the time in between */
 function retime(ws,old){
   const A=ws.map(plain),B=old.map(o=>plain(o.w)),out=ws.map(()=>null);let lo=0,a=A.length,b=B.length,hits=0;const pair=(i,j)=>{out[i]={w:ws[i],s:old[j].s,e:old[j].e,j};hits++};
@@ -2093,9 +2144,15 @@ function retime(ws,old){
   return{ws:out,hits}}
 function refit(g,text){const ws=tokens(text);if(!g.times.length||!ws.length)return[];const old=wordsOf(g);return old.length?retime(ws,old).ws.map(w=>w.s-g.at):[]}
 function capsFrom(groups,pad=.25){ // groups of words that belong together on screen
-  const T=pad?total():Math.max(total(),groups.at(-1).at(-1).e),K=[];groups.forEach((ws,i)=>{if(!ws.length)return;const next=groups[i+1],stop=next&&next.length?next[0].s:T,a=ws[0].s,end=ws.at(-1).e,b=Math.min(T,stop-end<.5?stop:Math.max(end+pad,a+.6));if(b-a>.05)K.push([a,b,ws.map(w=>w.w).join(' '),ws.map(w=>w.s-a)])});return K}
+  const T=pad?total():Math.max(total(),groups.at(-1).at(-1).e),K=[];groups.forEach((ws,i)=>{if(!ws.length)return;const next=groups[i+1],stop=next&&next.length?next[0].s:T,a=ws[0].s,end=ws.at(-1).e,b=Math.min(T,stop-end<.5?stop:Math.max(end+pad,a+.6));if(b-a>.05)K.push([a,b,ws.map(w=>w.w).join(' '),ws.map(w=>w.s-a),[...new Set(ws.filter(w=>w.p<SURE).map(w=>plain(w.w)))]])});return K}
 function askCaptions(){stop();const c=capsOf();$('capText').value=c.map(g=>g.text).join('\n');$('capHot').checked=c.length>0&&wordy(c[0].anim);$('capHint').textContent='';$('capHear').hidden=true;capColors();$('caps').showModal();chime('open');$('capText').focus();
-  canHear().then(l=>{$('capHear').hidden=!l;if(l&&!c.length)$('capHot').checked=true;if(!listening)$('capHint').textContent=l?'Scrublane can listen to your clips and write them in English, or you can type what is said.':'Type or paste what is said. Scrublane spreads the words over the parts where it hears talking.'+(/Mac/.test(navigator.userAgent)?' In the Scrublane app on macOS 26, it can also write them for you.':'');capColors()})}
+  capWays().then(l=>{if(l&&!c.length)$('capHot').checked=true})}
+const modelLink=m=>MODEL_AT+m.file;
+async function capWays(){ // what this device can do in the language that is picked
+  const[mac,v,can]=await Promise.all([macHears(),voiceKept(),canHear()]),t=tongue();if(listening)return can;
+  $('capHear').hidden=!can;$('capLangs').hidden=!mac&&!v;$('capModel').hidden=!!can;$('modelHave').hidden=!v;if(v)$('modelHave').firstChild.textContent=`Speech model added, ${MODELS[v.size].mb} MB.`;
+  $('modelSay').textContent=`Add a speech model once. It works without internet, and your video stays on this ${HERE}.`;$('modelName').textContent=mac?`Let Scrublane write them in ${TONGUES[t]}`:'Let Scrublane write them';
+  $('capHint').textContent=can?'Scrublane can listen to your clips and write them, or you can type what is said.'+(t!=='en'?' It understands English best, so expect more mistakes.':''):'Type or paste what is said. Scrublane spreads the words over the parts where it hears talking.';capColors();return can}
 function capColors(){const first=!$('capHear').hidden&&!$('capText').value.trim();$('capHear').className='wideBtn'+(first?' main':'');$('capGo').className=first?'solid':'main'}
 function makeCaptions(){
   const text=$('capText').value.trim(),hot=$('capHot').checked;$('caps').close();if(!text){if(capsOf().length)commit(()=>{P.layers=P.layers.filter(g=>!g.cap);tidy()});return}
@@ -2110,11 +2167,47 @@ function makeCaptions(){
       toast('Captions changed.');return}}
   const{K,heard}=spreadOver(capLines(text));putCaptions(K,hot);toast(heard?`Made ${say(K.length)}. Drag any that come too early or too late.`:"Scrublane didn't hear talking, so the captions are spread over the whole video.",6500)}
 
-/* Listening: the Scrublane app on a Mac answers at /words. The page opened as a file has no app behind it, and Windows has no helper. */
-let ears=null,listening=null;
-const canHear=()=>ears||(ears=location.protocol!=='http:'?Promise.resolve(null):fetch('/words').then(async r=>{if(!r.ok)return null;const l=(await r.json()).langs.filter(l=>/^en-/.test(l));return l.includes(navigator.language)?navigator.language:l.includes('en-US')?'en-US':l[0]||null}).catch(()=>null).then(l=>{if(!l)ears=null;return l}));
+/* Listening. The Scrublane app on a Mac with macOS 26 answers at /words, in English. Everywhere else, and for other languages, there is an optional speech model:
+   a file the person adds once. It runs in this page with whisper.cpp, which is in hear.js and only loaded when it is needed. */
+let macEars=null,speechFile=null,listening=null;
+const TONGUES={en:'English',da:'Danish',nl:'Dutch',fi:'Finnish',fr:'French',de:'German',id:'Indonesian',it:'Italian',no:'Norwegian',pl:'Polish',pt:'Portuguese',ru:'Russian',es:'Spanish',sv:'Swedish',tr:'Turkish',uk:'Ukrainian'};
+const MODEL_AT='https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/',MODELS={base:{file:'ggml-base-q5_1.bin',mb:60,bytes:59707625,sum:'422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898'},tiny:{file:'ggml-tiny-q5_1.bin',mb:32,bytes:32152673,sum:'818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7'}};
+const tongue=()=>{let t='';try{t=localStorage.getItem('chop.tongue')||''}catch(e){}return Object.hasOwn(TONGUES,t)?t:'en'};
+const macHears=()=>macEars||(macEars=location.protocol!=='http:'?Promise.resolve(null):fetch('/words').then(async r=>{if(!r.ok)return null;const l=(await r.json()).langs.filter(l=>/^en-/.test(l));return l.includes(navigator.language)?navigator.language:l.includes('en-US')?'en-US':l[0]||null}).catch(()=>null).then(l=>{if(!l)macEars=null;return l}));
+const VOICE=SHELF+'/speech',voiceKept=()=>speechFile||(speechFile=db().then(d=>wrap(d.transaction('media').objectStore('media').get(VOICE))).then(r=>r&&MODELS[r.size]&&r.file?r:null).catch(()=>null).then(r=>{if(!r)speechFile=null;return r}));
+const canHear=async()=>{const[mac,v]=await Promise.all([macHears(),voiceKept()]);return mac&&tongue()==='en'?{mac}:v?{model:v.file}:null}; // null when nothing here understands the language
+async function keepVoice(rec){const tx=(await db()).transaction('media','readwrite'),done=new Promise((ok,no)=>{tx.oncomplete=ok;tx.onabort=()=>no(tx.error||new Error('not kept'))});rec?tx.objectStore('media').put(rec):tx.objectStore('media').delete(VOICE);await done;speechFile=null;earsOn=!!await canHear();renderAuto();await capWays()}
+async function addVoice(f){
+  const say=t=>$('capHint').textContent=t,size=Object.keys(MODELS).find(k=>MODELS[k].bytes===f.size);
+  if(!size){say(/^ggml-/.test(f.name)?`${f.name} is not complete, or it is another model. Use one of the two downloads below.`:`${f.name} is not a speech model. Use one of the two downloads below.`);return}
+  $('modelAdd').disabled=true;say('Checking the file…');
+  try{const b=await f.arrayBuffer(),sum=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(v=>v.toString(16).padStart(2,'0')).join('');if(sum!==MODELS[size].sum){say(`${f.name} is damaged. Download it again.`);return}
+    await keepVoice({key:VOICE,pid:SHELF,id:'speech',name:f.name,kind:'speech',size,file:new Blob([b])});chime('done');say('The speech model is ready. You can delete the downloaded file.')}
+  catch(e){console.warn('speech model',e);say(e&&e.name==='QuotaExceededError'?`There is not enough room on this ${HERE} for the speech model.`:"Scrublane couldn't keep the speech model. Try again.")}
+  finally{$('modelAdd').disabled=false}}
+const unpack=async s=>new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+const engine=()=>self.HEAR?Promise.resolve(self.HEAR):new Promise((ok,no)=>{const s=el('script',{src:'hear.js'});s.onload=()=>self.HEAR?ok(self.HEAR):no(new Error('hear.js is empty'));s.onerror=()=>{s.remove();no(new Error('hear.js is missing'))};document.head.append(s)});
+const HEARER=`if(!/^em-pthread/.test(self.name))onmessage=async e=>{const d=e.data;try{const M=await Hear({instantiateWasm:(needs,done)=>{WebAssembly.instantiate(d.wasm,needs).then(r=>done(r.instance,r.module),e=>postMessage({no:String(e)}));return{}},model:new Uint8Array(await d.model.arrayBuffer()),at:0,cores:d.cores,onStep:p=>postMessage({p})});
+if(!M._hear_open())throw new Error('the model does not open');M.model=null;const a=M._malloc(d.x.length*4);M.HEAPF32.set(d.x,a>>2);const r=M.UTF8ToString(M._hear_run(a,d.x.length,d.cores,M.stringToNewUTF8(d.lang)));if(!r)throw new Error('it stopped');postMessage({r:JSON.parse(r)})}catch(e){postMessage({no:String(e&&e.message||e)})}}`;
+async function modelHears(model,lang,x,signal,step){ // 16 kHz sound in, [language, sentences...] out
+  const all=await engine(),many=self.crossOriginIsolated&&typeof SharedArrayBuffer==='function',E=all[many?'many':'one'],[js,wasm]=await Promise.all([unpack(E.js),unpack(E.wasm)]);if(signal.aborted)return null;
+  const url=URL.createObjectURL(new Blob([js,'\n',HEARER],{type:'text/javascript'})),w=new Worker(url);let stop=null;
+  try{return await new Promise((ok,no)=>{stop=()=>ok(null);signal.addEventListener('abort',stop);w.onmessage=({data:d})=>d.r?ok(d.r):d.no?no(new Error(d.no)):step(d.p);w.onerror=e=>{e.preventDefault();no(new Error(e.message||'the engine did not start'))};w.postMessage({wasm,model,x,lang,cores:many?clamp(Math.floor((navigator.hardwareConcurrency||4)/2),2,6):1},[x.buffer])})}
+  finally{signal.removeEventListener('abort',stop);w.terminate();URL.revokeObjectURL(url)}}
+/* The model only gets the parts where someone talks, close together: it makes up words in silence and loses count of the time in a pause. `talks(t)` says if there is a voice at t. */
+async function modelWords(model,lang,x,talks,signal,step){
+  const R=16000,D=.05,T=x.length/R,L=[];for(let t=0;t<T;t+=D)if(talks(t)){const p=L.at(-1);if(p&&t-p[1]<.7)p[1]=t+D;else L.push([t,t+D])}
+  const parts=[];for(const[a,b]of L){if(b-a<.15)continue;const s=Math.max(0,a-.2,parts.length?parts.at(-1).b:0);parts.push({a:s,b:Math.min(T,b+.25)})}if(!parts.length)return[];
+  const gap=.4;let n=0;for(const p of parts){p.at=n;n+=p.b-p.a+gap}const y=new Float32Array(Math.ceil((n+1)*R));for(const p of parts)y.set(x.subarray(Math.floor(p.a*R),Math.floor(p.b*R)),Math.floor(p.at*R));
+  const r=await modelHears(model,lang,y,signal,step);if(!r)return[];
+  const out=[];let was='',same=0;
+  for(const S of r.slice(1)){const text=S.map(k=>k[2]).join('').trim(),W=tokens(text);if(!W.length||!/[\p{L}\p{N}]/u.test(text)||/^[[(♪*].*[\])♪*]$/u.test(text))continue;
+    if((S.at(-1)[1]-S[0][0])/W.length>1.3||S.reduce((a,k)=>a+k[3],0)/S.length<.3)continue; // made up: a few words spread over a long time, or wild guesses
+    same=text===was?same+1:0;was=text;if(same>1)continue; // stuck in a loop
+    for(const[s,e,t,p]of S){let q=parts[0];for(const o of parts)if(o.at<=(s+Math.max(s,e))/2+.02)q=o;const in_=v=>q.a+clamp(v-q.at,0,q.b-q.a);out.push([in_(s),Math.max(in_(e),in_(s)+.02),t,p])}}
+  return out}
 function heardWords(raw,x,rate){ // pieces of words put together, without the silence that is counted in front of a word after a pause
-  const out=[];let fresh=true;for(const[s,e,t]of raw){const w=tokens(t);if(!w.length){fresh=true;continue}const parts=share(w,s,e);if(!fresh&&!/^\s/.test(t)&&out.length){const l=out.at(-1),p=parts.shift();l.w+=p.w;l.e=p.e}out.push(...parts);fresh=/\s$/.test(t)}
+  const out=[];let fresh=true;for(const[s,e,t,sure=1]of raw){const w=tokens(t);if(!w.length){fresh=true;continue}const parts=share(w,s,e);for(const p of parts)p.p=sure;if(!fresh&&!/^\s/.test(t)&&out.length){const l=out.at(-1),p=parts.shift();l.w+=p.w;l.e=Math.max(l.e,p.e);if(/[\p{L}\p{N}]/u.test(p.w))l.p=Math.min(l.p,p.p)}out.push(...parts);fresh=/\s$/.test(t)}
   const hop=Math.round(rate*.02);for(const w of out){if(w.e-w.s<=.2+.07*w.w.length)continue;
     const a=Math.floor(w.s/.02),n=Math.floor((w.e-w.s)/.02),db=[];for(let i=0;i<n;i++){let q=0;for(let k=(a+i)*hop;k<(a+i+1)*hop&&k<x.length;k++)q+=x[k]*x[k];db.push(10*Math.log10(q/hop+1e-10))}
     const top=Math.max(...db),low=Math.min(...db);if(top-low<8)continue;const th=Math.max(top-25,low+(top-low)*.42);let j=n-1;while(j>0&&db[j]<th)j--;let i=j,quiet=0;for(let k=j;k>=0&&quiet<12;k--)if(db[k]>=th){i=k;quiet=0}else quiet++; // the last stretch of sound, with gaps up to a quarter of a second
@@ -2138,20 +2231,22 @@ function wordGroups(ws){ // what fits on one caption: up to the end of a sentenc
   return out}
 async function hearCaptions(){
   if(listening)return;const me=listening=new AbortController(),say=t=>{if(listening===me)$('capHint').textContent=t},T=total();
-  $('capHear').disabled=$('capGo').disabled=$('capOpen').disabled=$('capText').disabled=true;$('capHear').textContent='Listening…';say('This stays on your Mac.');
-  const done=()=>{if(listening!==me)return;listening=null;$('capHear').disabled=$('capGo').disabled=$('capOpen').disabled=$('capText').disabled=false;$('capHear').textContent='Write them for me'};
+  const busy=on=>{for(const id of['capHear','capGo','capOpen','capText','capLang','modelOff'])$(id).disabled=on;stayOn(on)};busy(true);$('capHear').textContent='Listening…';say(`This stays on your ${HERE}.`);
+  const done=()=>{if(listening!==me)return;listening=null;busy(false);$('capHear').textContent='Write them for me'};
   me.signal.addEventListener('abort',done);
   try{
-    const lang=await canHear();while(waking&&!me.signal.aborted)await new Promise(r=>setTimeout(r,200));if(me.signal.aborted)return;
+    const can=await canHear(),lang=tongue();if(me.signal.aborted)return;if(!can){done();capWays();return}if(can.model)say(`This stays on your ${HERE}. A long video can take a few minutes.`);while(waking&&!me.signal.aborted)await new Promise(r=>setTimeout(r,200));if(me.signal.aborted)return;
     // at 48 kHz, as everywhere: at another rate Chrome ends the sound of slow clips too early
     const real=realTime(T),rate=48000,off=new OfflineAudioContext(1,Math.max(1,Math.ceil(T*rate)),rate);scheduleSound(off,off.destination,0,0,true);
     const x=(await off.startRendering()).getChannelData(0);let top=0;for(const v of x)top=Math.max(top,Math.abs(v));if(me.signal.aborted)return;
     if(top<.003){say("There's nothing to listen to: the clips on your timeline are silent. Select a clip and turn up its Volume, or record your voice.");return}
     for(let i=0;i<x.length;i++)x[i]*=.9/top;
-    const r=await fetch('/words?lang='+lang,{method:'POST',body:wavFile(third(real?real.play(x,rate):x),rate/3,'edit.wav'),signal:me.signal});if(!r.ok)throw new Error('words '+r.status);
-    const K=capsFrom(wordGroups(heardWords((await r.json()).map(([s,e,t])=>real?[real.back(s),real.back(e),t]:[s,e,t]),x,rate).filter(w=>w.s<T)));if(me.signal.aborted)return;
-    if(!K.length){say("Scrublane heard no English words. You can still type what is said.");return}
-    done();$('caps').close();putCaptions(K,$('capHot').checked);chime('done');toast(`Wrote ${K.length} ${K.length===1?'caption':'captions'}. Correct any word under Captions.`,6500)}
+    const y=third(real?real.play(x,rate):x),still=()=>!me.signal.aborted;let raw;
+    if(can.mac){const r=await fetch('/words?lang='+can.mac,{method:'POST',body:wavFile(y,rate/3,'edit.wav'),signal:me.signal});if(!r.ok)throw new Error('words '+r.status);raw=await r.json()}
+    else{const on=said(T);raw=await modelWords(can.model,lang,y,t=>on[Math.floor((real?real.back(t):t)/STEP)],me.signal,p=>{if(still())$('capHear').textContent=`Listening… ${Math.min(99,p)}%`})}
+    if(!still())return;const K=capsFrom(wordGroups(heardWords(raw.map(([s,e,...t])=>real?[real.back(s),real.back(e),...t]:[s,e,...t]),x,rate).filter(w=>w.s<T)));
+    if(!K.length){say(`Scrublane heard no ${TONGUES[lang]} words. You can still type what is said.`);return}
+    done();$('caps').close();putCaptions(K,$('capHot').checked);chime('done');{const n=capsOf().reduce((a,g)=>a+doubts(g).length,0);toast(`Wrote ${K.length} ${K.length===1?'caption':'captions'}.`+(n?` ${n===1?'1 word':n+' words'} may be wrong. Check under Captions.`:' Correct any word under Captions.'),6500)}}
   catch(e){if(me.signal.aborted)return;console.warn('captions',e);say("Scrublane couldn't listen this time. Try again, or type what is said.")}
   finally{done()}}
 async function openSubs(f){
@@ -2249,7 +2344,7 @@ function renderClip(){
     ...(P.segs[0]===g?[]:[picker('Starts with',withExtras(TRANS,g.trans,'glsl','wipe'),g.trans,null,v=>pickExtra(g,'trans',v)),...pro(extraField(g,'trans')),...(g.trans==='none'||V.easy?[]:[slider('Transition length',g.transLen,.1,1.5,.05,v=>v.toFixed(2)+' s',set('transLen'))])]),
     ...(g.hold?[]:[slider('Speed',g.speed,.25,3,.05,v=>+v.toFixed(2)+'×',v=>{g.speed=v;const need=was.dur*v;if(need>m.dur){g.dur=m.dur/v;g.in=0}else{g.dur=was.dur;g.in=g.rev?clamp(was.in+was.dur*was.speed-need,0,m.dur-need):Math.min(was.in,m.dur-need)}clipInfo(g)},()=>was={in:g.in,dur:g.dur,speed:g.speed}),
       ...pro(tick_('Play backwards',g.rev,set('rev')))]),...(m.kind?[]:pro(steadyField(g))),
-    ...pro(tick_('Fade in and out',g.fade,set('fade'))),
+    ...pro(tick_('Fade in and out',g.fade,set('fade')),...(P.segs.length>1?[button('Move up on top of the clips',()=>onTop(g))]:[])),
     fold('Text',el('div',{className:'field'},tl_,txt),picker('Style',TEXTS,g.tstyle,set('tstyle')),picker('Position',SPOTS,g.tpos,set('tpos')),slider('Size',g.tsize,.5,1.6,.05,v=>Math.round(v*100)+'%',set('tsize'))),
     fold('Framing',picker('Shape',{fill:'Fill the frame',fit:'Show the whole picture'},g.fit?'fit':'fill',v=>g.fit=v==='fit'),poseSlider(g,'Zoom','zoom',1,3.75,.01,v=>Math.round(v*100)+'%'),...pro(poseSlider(g,'Left or right','x',-100,100,1,side),poseSlider(g,'Up or down','y',-100,100,1,side),poseSlider(g,'Tilt','rot',-45,45,.5,deg)),picker('Turn',TURNS,g.turn,v=>g.turn=+v),tick_('Mirror',g.mirror,set('mirror')),...(g.hold||g.fit||g.turn||!m.samples.some(s=>s.fx!=null)?[]:[button('Follow the action',()=>followIt(g),'Keeps what moves inside the frame')]),el('p',{className:'hint',textContent:'You can also drag the picture in the preview.'})),...pro(moveFold(g)),
     fold('Color',picker('Look',withExtras(LOOKS,g.look,'cube'),g.look,null,v=>pickExtra(g,'look',v)),...pro(extraField(g,'look')),...(extra(g.look)?[slider('Look strength',g.lookBy,0,1,.05,v=>Math.round(v*100)+'%',set('lookBy'))]:[]),button('Fix the colors',()=>fixColors([g]),'Evens out light, contrast and color casts'),...(P.segs.length>1?[button('Fix the colors of every clip',()=>fixColors(P.segs))]:[]),...(P.segs[0]===g?[]:pro(button('Match the clip before',()=>matchColors(g),'Gives it the light and color of the clip before it'))),adj('Brightness','light'),...pro(adj('Contrast','contrast'),adj('Color strength','color')),adj('Warmth','warm'),...pro(slider('Dark corners',g.vig,0,100,1,v=>v||'Off',set('vig')),slider('Blur',g.blur,0,100,1,v=>v||'Off',set('blur'))),...(P.segs.length>1?[button('Use on all clips',()=>{commit(()=>{for(const q of P.segs)for(const k of LOOKKEYS)q[k]=g[k]});toast('Every clip has this color now. Undo takes it back.')},'Gives every clip these colors. Blur stays on this clip only')]:[])),
@@ -2279,26 +2374,35 @@ let capView='words',capLive=null,capOn=null;const capRows=new Map();
 function openCaps(){if(!mine_()||!phone()&&!$('side').offsetWidth){askCaptions();return}if(phone())openSheet('caps');else showTab('caps')}
 function capDone(){if(!capLive)return;capLive=null;settle();renderButtons()} // typing in one caption is one undo step
 function capRow(g){
-  const id=g.id,at=el('button',{title:'Go there',onclick:()=>{select(id);const g=layer(id);jump(g.at+Math.min(.02,g.dur/2))}}),t=el('textarea',{rows:1,spellcheck:true}),out=el('button',{className:'out',title:'Takes the picture and sound of these words out too'}),d=el('div',{className:'cap'},at,t,out);
+  const id=g.id,at=el('button',{title:'Go there',onclick:()=>{select(id);const g=layer(id);jump(g.at+Math.min(.02,g.dur/2))}}),t=el('textarea',{rows:1,spellcheck:true}),out=el('button',{className:'out',title:'Takes the picture and sound of these words out too'}),note=el('div',{className:'doubt',hidden:true}),d=el('div',{className:'cap'},at,t,note,out);
   const some=()=>{const v=t.value,a=t.selectionStart,b=t.selectionEnd;return b>a&&v.slice(a,b).trim()&&v.slice(a,b).trim()!==v.trim()?[tokens(v.slice(0,a)+'\u0001').length-1,tokens(v.slice(0,b).trimEnd()).length]:null},name=()=>out.textContent=some()?'Cut these words out of the video':'Cut this out of the video';name();for(const k of['select','keyup','pointerup','focus'])t.addEventListener(k,()=>setTimeout(name));
   out.onclick=()=>{capDone();const g=layer(id);if(!g)return;const p=some(),W=wordsOf(g),K=p?W.slice(p[0],p[1]):W,n=K.length&&cutOut([[K[0].s,p&&p[1]<W.length?K.at(-1).e:g.at+g.dur]]);if(n){chime('gone');toast(`Cut ${n.toFixed(1)} seconds out of the video. Undo takes it back.`)}};
   t.onfocus=()=>{const g=layer(id);if(!g)return;stop();if(sel!==id)select(id);if(now<g.at||now>=g.at+g.dur)jump(g.at+Math.min(.02,g.dur/2))};
-  t.oninput=()=>{const g=layer(id);if(!g)return;if(!capLive||capLive.id!==id){capDone();stop();remember();renderButtons();capLive={id,was:{...g}}}g.text=t.value;g.times=refit(capLive.was,g.text);tallRow(t);touch();soon('timeline',renderTimeline);soon('paint',paint)};
+  t.oninput=()=>{const g=layer(id);if(!g)return;if(!capLive||capLive.id!==id){capDone();stop();remember();renderButtons();capLive={id,was:{...g}}}g.text=t.value;g.times=refit(capLive.was,g.text);tallRow(t);capNote(g,note);capCount();touch();soon('timeline',renderTimeline);soon('paint',paint)};
   t.onblur=capDone;
   t.onkeydown=e=>{const C=capsOf(),i=C.findIndex(g=>g.id===id),a=t.selectionStart,same=a===t.selectionEnd;if(i<0||e.isComposing)return;const go=(g,where)=>{const r=g&&capRows.get(g.id);if(!r)return;e.preventDefault();r.t.focus();r.t.setSelectionRange(where,where)};
     if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();capSplit(id,a)}
     else if(e.key==='Backspace'&&same&&!a&&C[i-1]){e.preventDefault();capJoin(C[i-1].id,id)}
     else if(e.key==='Delete'&&same&&a===t.value.length&&C[i+1]){e.preventDefault();capJoin(id,C[i+1].id)}
     else if(e.key==='ArrowUp'&&same&&!a)go(C[i-1],0);else if(e.key==='ArrowDown'&&same&&a===t.value.length)go(C[i+1],C[i+1]&&C[i+1].text.length)};
-  return{d,at,t}}
+  return{d,at,t,note}}
+// words the speech model was less sure of. Correct one or say it is right, and the mark goes
+const SURE=.6,doubts=g=>{const out=[];if(g.doubt&&g.doubt.length)for(const m of g.text.matchAll(/\S+/g))if(g.doubt.includes(plain(m[0])))out.push({g,w:m[0].replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')||m[0],a:m.index+(m[0].match(/^[^\p{L}\p{N}]+(?=.*[\p{L}\p{N}])/u)||[''])[0].length});return out};
+function capNote(g,note){
+  const L=doubts(g),key=L.map(q=>q.w+q.a).join('|');if(note.dataset.key===key)return;note.dataset.key=key;note.hidden=!L.length;
+  note.replaceChildren(...(L.length?['Not sure:',...L.map(q=>el('button',{className:'word',textContent:q.w,title:'Choose this word, then type over it',onclick:()=>toDoubt(q)})),el('button',{textContent:'Looks right',onclick:()=>{capDone();const h=layer(g.id);if(h)commit(()=>h.doubt=[]);renderCaps()}})]:[]))}
+function toDoubt(q){const r=capRows.get(q.g.id);if(!r)return;capCheck.at=[q.g.id,q.a];r.t.focus();r.t.onfocus();capMark();r.t.setSelectionRange(q.a,q.a+q.w.length);r.d.scrollIntoView({block:'nearest'})}
+function capCount(){const n=capsOf().reduce((a,g)=>a+doubts(g).length,0),b=$('capCheck');b.hidden=!n;b.textContent=n===1?'Check 1 word that may be wrong':`Check ${n} words that may be wrong`}
+function capCheck(){ // one after another, from where you were
+  capDone();if($('capFind').value){$('capFind').value='';renderCaps()}const L=capsOf().flatMap(doubts);if(!L.length)return;const[id,a]=capCheck.at||[],from=layer(id);toDoubt(from&&L.find(q=>q.g.at>from.at+1e-6||q.g===from&&q.a>a)||L[0])}
 const tallRow=CSS.supports('field-sizing','content')?()=>{}:t=>{t.style.height='0';t.style.height=t.scrollHeight+'px'};
 function capFocus(id,where){const r=capRows.get(id);if(r){r.t.focus();r.t.setSelectionRange(where,where)}}
 function capSplit(id,c){ // the words behind the cursor become the next caption, from the moment they are said
-  capDone();const g=layer(id),a=g.text.slice(0,c).trim(),b=g.text.slice(c).trim();if(!a||!b)return;if(g.dur<.11){toast('This caption is too short to split.');return}const all=a+' '+b,W=wordsOf({...g,text:all,times:refit(g,all)}),n=tokens(a).length,cut=clamp(W[n].s,g.at+Math.max(.05,g.dur*.1),g.at+g.dur-Math.max(.05,g.dur*.1)),timed=g.times.length>0,l=cut-g.at,end=g.at+g.dur;let q;
+  capDone();const g=layer(id);if(!g)return;const a=g.text.slice(0,c).trim(),b=g.text.slice(c).trim();if(!a||!b)return;if(g.dur<.11){toast('This caption is too short to split.');return}const all=a+' '+b,W=wordsOf({...g,text:all,times:refit(g,all)}),n=tokens(a).length,cut=clamp(W[n].s,g.at+Math.max(.05,g.dur*.1),g.at+g.dur-Math.max(.05,g.dur*.1)),timed=g.times.length>0,l=cut-g.at,end=g.at+g.dur;let q;
   commit(()=>{Object.assign(g,bake(g));q={...g,id:uid(),at:cut,dur:end-cut,text:b,times:timed?W.slice(n).map(w=>Math.max(0,w.s-cut)):[],keys:shifted(g.keys,l)};g.dur=l;g.text=a;g.times=timed?W.slice(0,n).map(w=>Math.min(l,w.s-g.at)):[];P.layers.push(q);sel=q.id});chime('cut');capFocus(q.id,0)}
 function capJoin(one,two){
-  capDone();const a=layer(one),b=layer(two),x=a.text.trim(),y=b.text.trim(),W=[...wordsOf({...a,text:x}),...wordsOf({...b,text:y})],timed=a.times.length+b.times.length>0;
-  commit(()=>{if(x&&y||!x){a.dur=Math.max(a.at+a.dur,b.at+b.dur)-a.at;a.times=timed?W.map(w=>w.s-a.at):[]}a.text=[x,y].filter(Boolean).join(' ');P.layers=P.layers.filter(g=>g!==b);sel=a.id;tidy()});capFocus(a.id,x.length)}
+  capDone();const a=layer(one),b=layer(two);if(!a||!b)return;const x=a.text.trim(),y=b.text.trim(),W=[...wordsOf({...a,text:x}),...wordsOf({...b,text:y})],timed=a.times.length+b.times.length>0;
+  commit(()=>{if(x&&y||!x){a.dur=Math.max(a.at+a.dur,b.at+b.dur)-a.at;a.times=timed?W.map(w=>w.s-a.at):[]}a.text=[x,y].filter(Boolean).join(' ');a.doubt=[...a.doubt||[],...b.doubt||[]];P.layers=P.layers.filter(g=>g!==b);sel=a.id;tidy()});capFocus(a.id,x.length)}
 function capMatch(){ // what is in the search box, as whole words where it starts and ends with a letter
   const q=$('capFind').value.trim();if(!q)return null;const w=/[\p{L}\p{N}]/u,e=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+');return new RegExp((w.test(q[0])?'(?<![\\p{L}\\p{N}])':'')+e+(w.test(q.at(-1))?'(?![\\p{L}\\p{N}])':''),'giu')}
 $('capTidy').onclick=()=>{capDone();const{ums,gaps}=slack(),n=cutOut([...ums,...gaps]);if(n){chime('gone');toast(`Your video is ${n.toFixed(1)} seconds shorter. Undo takes it back.`)}};
@@ -2314,7 +2418,7 @@ function renderCaps(){
   for(const b of $('capViews').children)b.setAttribute('aria-pressed',b.dataset.v===capView);$('capWords').hidden=capView!=='words';$('capStyle').hidden=capView!=='look';if(capView==='look'){renderCapStyle(C);return}
   const q=$('capFind').value.trim().toLowerCase(),box=$('capList'),live=new Set();$('capFind').hidden=C.length<4&&!q;$('capSwap').hidden=!q;let k=0;
   for(const g of C){if(q&&!g.text.toLowerCase().includes(q)&&!(capLive&&capLive.id===g.id))continue;live.add(g.id);let r=capRows.get(g.id);if(!r)capRows.set(g.id,r=capRow(g));if(box.children[k]!==r.d)box.insertBefore(r.d,box.children[k]||null);k++;
-    const at=fmt(g.at);if(r.at.textContent!==at){r.at.textContent=at;r.at.setAttribute('aria-label','Go to '+at);r.t.setAttribute('aria-label','Caption at '+at)}if(r.t.value!==g.text){r.t.value=g.text;tallRow(r.t)}}
+    const at=fmt(g.at);if(r.at.textContent!==at){r.at.textContent=at;r.at.setAttribute('aria-label','Go to '+at);r.t.setAttribute('aria-label','Caption at '+at)}if(r.t.value!==g.text){r.t.value=g.text;tallRow(r.t)}capNote(g,r.note)}capCount();
   for(const[id,r]of capRows)if(!live.has(id)){capRows.delete(id);r.d.remove()}
   if(!capRows.has(capOn))capOn=null;capMark();
   const{ums,gaps}=slack(),n=ums.length+gaps.length,say=(k,w)=>k?`${k} ${w}${k===1?'':'s'}`:'';$('capTidy').hidden=!n;if(n)$('capTidy').textContent='Cut out '+[say(ums.length,'um'),say(gaps.length,'pause')].filter(Boolean).join(' and ')}
@@ -2326,22 +2430,22 @@ function renderCapStyle(C){
   $('capStyle').replaceChildren(looks,picker('Show at once',CAPFIT,P.capFit,null,v=>{regroup(v);renderCaps()}),
     picker('Place',{...(own?{own:'Your own'}:{}),low:'Bottom',mid:'Middle',top:'Top'},own?'own':g.y===0?'mid':g.y<0?'top':'low',v=>{if(v==='own')return;still('x')(0);still('y')(v==='low'?lowY():v==='mid'?0:-66)}),
     slider('Size',g.size,.3,2,.05,v=>Math.round(v*100)+'%',still('size')),
-    slider('Timing',0,-2,2,.05,v=>v?Math.abs(v).toFixed(2)+' s '+(v<0?'earlier':'later'):'As it is',v=>{const C=capsOf(),by=Math.max(v-moved,-C[0].at);moved+=by;for(const q of C)q.at+=by},()=>{for(const q of P.layers)if(q.lane==='t'&&!q.cap&&clash(q,q.row))place(q);refresh()}),
+    slider('Timing',0,-2,2,.05,v=>v?Math.abs(v).toFixed(2)+' s '+(v<0?'earlier':'later'):'As it is',v=>{const C=capsOf(),by=clamp(v-moved,-C[0].at,Math.max(0,total()-.2-C.at(-1).at));moved+=by;for(const q of C)q.at+=by;for(const q of P.layers)if(q.lane==='t'&&!q.cap&&clash(q,q.row))place(q)},()=>refresh()),
     picker('Font',Object.fromEntries(Object.entries(FONTS).map(([k,f])=>[k,f[0]])),g.font,null,again(set('font'))),picker('Style',WORDS,g.tstyle,null,again(set('tstyle'))),picker('Animation',ANIMS,g.anim,null,again(set('anim'))),
     tint('Color',g.tint,set('tint')),...(wordy(g.anim)?[tint('Highlight',hueOf(g),set('hue'))]:[]),tick_('All capitals',g.upper,set('upper')))}
 function layerInfo(g){const e=$('segInfo');if(e)e.textContent=`${g.dur.toFixed(2)} seconds, starts at ${fmt(g.at)}`;choreInfo()}
 function renderLayer(g,p){
   const m=media.get(g.mid),set=k=>v=>g[k]=v,pct=v=>Math.round(v*100)+'%',side=v=>(v>0?'+':'')+Math.round(v),full=g.fit==='fill',secs=v=>v?v.toFixed(1)+' s':'Off';
   // faster means shorter, so the same part of the footage plays
-  const speed=slider('Speed',g.speed,.25,3,.05,v=>+v.toFixed(2)+'×',v=>{const k=g.speed/v;g.dur*=k;g.keys=g.keys.map(q=>({...q,t:q.t*k}));g.speed=v;layerInfo(g)},()=>{if(!place(g))toast('It now overlaps something on its track.');tidy();refresh()});
+  const speed=slider('Speed',g.speed,.25,3,.05,v=>+v.toFixed(2)+'×',v=>{const k=g.speed/v;g.dur*=k;g.keys=g.keys.map(q=>({...q,t:q.t*k}));g.speed=v;if(clash(g,g.row))place(g);layerInfo(g)},()=>refresh());
   p.replaceChildren(el('div',{className:'nm',textContent:m.name,style:'font-weight:500;overflow:hidden;text-overflow:ellipsis'}),el('div',{className:'hint',id:'segInfo'}),
     ...(g.lane==='v'?[picker('Shape',{box:'Smaller, on top',fill:'Fill the frame'},g.fit,v=>{g.fit=v;g.x=g.y=0}),
       ...(full?[poseSlider(g,'Zoom','zoom',1,3.75,.01,pct)]:[poseSlider(g,'Size','size',.1,2,.01,pct),picker('Corners',{none:'Square',soft:'Rounded',circle:'Circle'},g.round,set('round'))]),
       poseSlider(g,'Left or right','x',-100,100,1,side),poseSlider(g,'Up or down','y',-100,100,1,side),...(full?[]:[el('p',{className:'hint',textContent:'You can also drag it in the preview, or pull a corner.'})]),
-      ...pro(poseSlider(g,'See-through','alpha',0,1,.05,v=>v>0?pct(v):'Off',v=>1-v)),...(m.kind==='pic'?[]:[speed,...pro(tick_('Play backwards',g.rev,set('rev')),steadyField(g))]),
+      ...pro(poseSlider(g,'See-through','alpha',0,1,.05,v=>v>0?pct(v):'Off',v=>1-v)),...(m.kind==='pic'||g.hold?[]:[speed,...pro(tick_('Play backwards',g.rev,set('rev')),steadyField(g))]),
       ...pro(fold('Turn and mirror',poseSlider(g,'Tilt','rot',-180,180,1,deg),picker('Turn',TURNS,g.turn,v=>g.turn=+v),tick_('Mirror',g.mirror,set('mirror'))),moveFold(g),
       fold('Green screen and overlays',tick_('Remove a color',g.cut,v=>g.cut=v?cornerColor(m):''),...(g.cut?[tint('Color to remove',g.cut,set('cut')),slider('How much',g.cutBy,.05,1,.01,pct,set('cutBy'))]:[]),picker('Blend',BLENDS,g.blend,set('blend'))))]:[]),
-    ...(g.lane==='a'||m.audio?[slider('Volume',g.vol,0,2,.05,v=>v?pct(v):'Off',set('vol'))]:[]),...(g.lane==='a'?pro(tick_('Play backwards',g.rev,set('rev'))):[]),
+    ...(g.lane==='v'?pro(button('Move down between the clips',()=>between(g))):[]),...(g.lane==='a'||m.audio?[slider('Volume',g.vol,0,2,.05,v=>v?pct(v):'Off',set('vol'))]:[]),...(g.lane==='a'?pro(tick_('Play backwards',g.rev,set('rev'))):[]),
     slider('Fade in and out',g.fade,0,3,.1,secs,set('fade')),
     ...(g.lane==='a'||m.audio?[tick_('Clean up speech',g.clean,set('clean')),el('p',{className:'hint',textContent:'Cuts low rumble and turns the background down between words.'})]:[]),...allOf());layerInfo(g)}
 function clipInfo(g){const e=$('segInfo');if(e)e.textContent=g.hold?`${media.get(g.mid).kind?'Photo':'Still picture'}, ${g.dur.toFixed(2)} seconds`:`${g.dur.toFixed(2)} seconds, from ${fmt(srcTime(g,0))}${g.rev?' back':''}`;choreInfo()}
@@ -2596,7 +2700,7 @@ async function openProject(){
       const thumbs=[];try{const b=await createImageBitmap(r.sprite);for(let x=0;x<b.width;x+=r.tw){const c=el('canvas',{width:r.tw,height:b.height});c.getContext('2d').drawImage(b,-x,0);thumbs.push(c)}b.close()}catch(x){console.warn(r.name,x)}
       const{key,sprite,kind,tw,pid:_,...m}=r;media.set(r.id,{...m,url:URL.createObjectURL(r.file),state:'ready',thumbs,audio:null,progress:1})}
     for(const id in e.shake||{}){const m=media.get(id);if(m)m.shake=e.shake[id]}
-    P=drops(complete({...e.P,name:row.name}),id=>media.has(id));song=songs.get(P.songId)||null;versions=e.versions.map(v=>({style:v.style,P:JSON.stringify(complete(JSON.parse(v.P)))}));curVer=versions[e.curVer]?e.curVer:-1;seedN=e.seedN;style=e.style;$('len').value=e.len;
+    P=drops(complete({...e.P,name:row.name}),id=>media.has(id));tidy();song=songs.get(P.songId)||null;versions=e.versions.map(v=>({style:v.style,P:JSON.stringify(complete(JSON.parse(v.P)))}));curVer=versions[e.curVer]?e.curVer:-1;seedN=e.seedN;style=e.style;$('len').value=e.len;
     lastDoc=JSON.stringify(doc());waking=true;
     (async()=>{const bad=[];say('Loading sound…');
       for(const m of[...media.values(),...songs.values()])try{if(songs.has(m.id)){m.buf=await decode(m.file);if(m.finder!==FINDER){Object.assign(m,await findBeats(m.buf),{finder:FINDER,reheard:true,half:null});if(m===song){renderSong();renderTimeline()}}}else if(m.env&&!m.audio)m.audio=await(m.kind?decode:decodeClip)(m.file)}catch(x){console.warn(m.name,x);bad.push(m.name)}
@@ -2686,7 +2790,7 @@ $('expCancel').onclick=()=>{if(!$('expBar').hidden)cancelExp=true;else if(!expUr
 $('exp').addEventListener('cancel',e=>{e.preventDefault();$('expCancel').click()});
 const fileName=ext=>{const name=P.name==='Untitled project'?'scrublane':P.name.replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'-').replace(/^[.\s-]+|[.\s-]+$/g,'')||'scrublane',d=new Date(),p=n=>String(n).padStart(2,'0');return`${name} ${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}.${p(d.getMinutes())}.${ext}`};
 for(const[id,how]of[['expSave','save'],['expShare','share']])$(id).onclick=async()=>{$(id).disabled=true;try{await hand(expBlob,fileName('mp4'),how)}catch(e){giveUp(e)}$(id).disabled=false};$('expPic').onclick=savePicture;$('expSrt').onclick=()=>keepFile(new Blob([srtFile()],{type:'text/plain'}),'srt');
-$('askCams').onclick=askCams;$('camCancel').onclick=()=>$('cams').close();$('cams').onclose=()=>camWork=null;$('addText').onclick=addText;$('addCaps').onclick=openCaps;$('capFirst').onclick=$('capAgain').onclick=askCaptions;$('capGone').onclick=()=>{commit(()=>{P.layers=P.layers.filter(g=>!g.cap);tidy()});chime('gone');toast('The captions are gone. Undo brings them back.')};for(const x of $('capViews').children)x.onclick=()=>{capView=x.dataset.v;renderCaps()};$('capFind').oninput=renderCaps;$('capSwapGo').onclick=swapWords;$('capWith').onkeydown=e=>{if(e.key==='Enter')swapWords()};$('capCancel').onclick=()=>$('caps').close();$('capGo').onclick=makeCaptions;$('capHear').onclick=hearCaptions;$('capText').oninput=capColors;$('caps').onclose=()=>{if(listening&&!$('caps').open)listening.abort()};$('capOpen').onclick=()=>$('capFile').click();$('capFile').onchange=e=>{const f=e.target.files[0];if(f)openSubs(f);e.target.value=''};
+$('askCams').onclick=askCams;$('camCancel').onclick=()=>$('cams').close();$('cams').onclose=()=>camWork=null;$('addText').onclick=addText;$('addCaps').onclick=openCaps;$('capFirst').onclick=$('capAgain').onclick=askCaptions;$('capGone').onclick=()=>{commit(()=>{P.layers=P.layers.filter(g=>!g.cap);tidy()});chime('gone');toast('The captions are gone. Undo brings them back.')};for(const x of $('capViews').children)x.onclick=()=>{capView=x.dataset.v;renderCaps()};$('capFind').oninput=renderCaps;$('capSwapGo').onclick=swapWords;$('capWith').onkeydown=e=>{if(e.key==='Enter')swapWords()};$('capCancel').onclick=()=>$('caps').close();$('capGo').onclick=makeCaptions;$('capHear').onclick=hearCaptions;$('capCheck').onclick=capCheck;for(const[k,n]of Object.entries(TONGUES))$('capLang').append(el('option',{value:k,textContent:n}));$('capLang').value=tongue();$('capLang').onchange=()=>{try{localStorage.setItem('chop.tongue',$('capLang').value)}catch(e){}capWays();canHear().then(l=>{earsOn=!!l;renderAuto()})};$('modelGet').href=modelLink(MODELS.base);$('modelSmall').href=modelLink(MODELS.tiny);$('modelAdd').onclick=()=>$('modelFile').click();$('modelFile').onchange=()=>{const f=$('modelFile').files[0];$('modelFile').value='';if(f)addVoice(f)};$('modelOff').onclick=()=>keepVoice(null).then(()=>{$('capHint').textContent='The speech model is gone. Your captions stay.'}).catch(e=>console.warn('speech model',e));$('capText').oninput=capColors;$('caps').onclose=()=>{if(listening&&!$('caps').open)listening.abort()};$('capOpen').onclick=()=>$('capFile').click();$('capFile').onchange=e=>{const f=e.target.files[0];if(f)openSubs(f);e.target.value=''};
 const cinema=()=>{const on=document.body.classList.toggle('cinema');$('big').textContent=on?'Leave full screen':'Full screen'};
 const fullScreen=()=>{if(phone()||!document.fullscreenEnabled){if(P.segs.length)cinema();return}if(document.fullscreenElement)document.exitFullscreen();else if(P.segs.length)$('view').requestFullscreen().catch(()=>toast("This browser won't show the preview full screen."))};$('big').onclick=$('bigToo').onclick=$('full').onclick=fullScreen;$('cutBack').onclick=()=>hop(-1);$('cutNext').onclick=()=>hop(1);$('stepBack').onclick=()=>jump(now-1/FPS);$('stepNext').onclick=()=>jump(now+1/FPS);document.addEventListener('fullscreenchange',()=>$('big').textContent=document.fullscreenElement?'Leave full screen':'Full screen');
 // after a click with the mouse, the space bar goes back to playing
@@ -2716,7 +2820,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='backspace'||k==='delete'){e.preventDefault();removeSel()}
   else if((k==='arrowleft'||k==='arrowright')&&e.target.type!=='range'){e.preventDefault();jump(now+(k==='arrowleft'?-1:1)*(e.shiftKey?1:1/FPS))}
 });
-const KEYS=[['Space','Play or pause'],['J, K, L','Back, stop, forward. Again for faster'],['Shift and click','Choose several clips'],[(/Mac/.test(navigator.platform)?'⌘':'Ctrl')+' A','Choose all clips'],['Alt and drag','Move the footage inside a clip, or drag its edge to move the cut'],['← →','One frame back or forward'],['Shift ← →','One second back or forward'],['↑ ↓','Previous or next cut, marker or point'],['Home, End','Start or end'],['S','Split at the playhead'],['Q, W','Cut away everything before or after the playhead'],['D','Duplicate the selected clip'],['F','Freeze the picture at the playhead'],['T','Add text'],['1 to 9','Cut to that camera'],[/Mac/.test(navigator.userAgent)?'⌘ C, ⌘ X, ⌘ V':'Ctrl C, Ctrl X, Ctrl V','Copy, cut and paste'],['M','Add or remove a marker'],['R','Record your voice, or stop'],['P','Preview full screen'],['Delete','Delete the selected clip'],['Alt ← →','Move the selected clip'],['Alt ↑ ↓','Move something on another track up or down'],[/Mac/.test(navigator.userAgent)?'⌘ Z, ⇧ ⌘ Z':'Ctrl Z, Ctrl Y','Undo or redo']];
+const KEYS=[['Space','Play or pause'],['J, K, L','Back, stop, forward. Again for faster'],['Shift and click','Choose several clips'],[(/Mac/.test(navigator.platform)?'⌘':'Ctrl')+' A','Choose all clips'],['Drag a clip up or down','Put it on top of the others, or back between them'],['Alt and drag','Move the footage inside a clip, or drag its edge to move the cut'],['← →','One frame back or forward'],['Shift ← →','One second back or forward'],['↑ ↓','Previous or next cut, marker or point'],['Home, End','Start or end'],['S','Split at the playhead'],['Q, W','Cut away everything before or after the playhead'],['D','Duplicate the selected clip'],['F','Freeze the picture at the playhead'],['T','Add text'],['1 to 9','Cut to that camera'],[/Mac/.test(navigator.userAgent)?'⌘ C, ⌘ X, ⌘ V':'Ctrl C, Ctrl X, Ctrl V','Copy, cut and paste'],['M','Add or remove a marker'],['R','Record your voice, or stop'],['P','Preview full screen'],['Delete','Delete the selected clip'],['Alt ← →','Move the selected clip'],['Alt ↑ ↓','Move something on another track up or down'],[/Mac/.test(navigator.userAgent)?'⌘ Z, ⇧ ⌘ Z':'Ctrl Z, Ctrl Y','Undo or redo']];
 function showKeys(){if(!$('keyList').firstChild)$('keyList').append(...KEYS.flatMap(([k,t])=>[el('dt',{textContent:k}),el('dd',{textContent:t})]));$('keys').showModal();chime('open')}
 for(const b of document.querySelectorAll('[data-sheet]'))b.onclick=()=>openSheet(b.dataset.sheet);for(const b of document.querySelectorAll('[data-close]'))b.onclick=closeSheet;
 $('barText').onclick=addText;$('barCaps').onclick=openCaps;$('barSplit').onclick=splitHere;$('barDup').onclick=dupSel;$('barDel').onclick=removeSel;$('barBack').onclick=()=>{select(null);chime('shut')};
