@@ -103,6 +103,8 @@ public class Bridge {
 
   synchronized void close() { for (Piece p : open.values()) drop(p); open.clear(); stopSound(); }
 
+  @JavascriptInterface public void look(boolean dark) { app.runOnUiThread(() -> app.bars(dark)); }
+
   @JavascriptInterface public void awake(boolean on) {
     app.busy = on;
     app.runOnUiThread(() -> { if (on) app.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else app.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); });

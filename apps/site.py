@@ -48,8 +48,9 @@ STYLE = '''
 #ios{margin-top:24px;max-width:28em;font-size:18px}
 #install{position:relative;z-index:6;background:var(--navy);padding:clamp(72px,11vh,120px) var(--pad)}
 #install h2{font-size:clamp(34px,4vw,56px)}#install .lead{color:var(--dim);max-width:36em;margin-top:16px}#install a{color:var(--cream);text-underline-offset:3px}
-.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0}
-.ways>div{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(20px,2.2vw,32px)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin:40px 0}
+.ways>div{border-top:1px solid #f4ede040;padding-top:20px}
+#real{display:block;width:100%;height:auto;margin-top:clamp(32px,5vh,56px);border-radius:8px}
 .ways h3{font-size:26px;font-weight:400;letter-spacing:-.02em;margin-bottom:12px}.ways ol{padding-left:1.2em}.ways li+li{margin-top:8px}.ways p{color:var(--dim);margin-top:16px;font-size:16px}
 @media(max-width:860px){.ways{grid-template-columns:1fr}#gets{gap:16px}#gets li{max-width:none;gap:4px}#dawn{min-height:max(100vh,820px)}}
 </style>'''
@@ -70,10 +71,11 @@ home = change(home,
     ('<a class="open" href="projects.html">Open Scrublane</a></nav>', '<a class="open" href="#get">Download</a></nav>'),
     ('<section id="dawn">', '<section id="dawn"><span id="get"></span>'),
     ('<a class="open" href="projects.html">Open Scrublane</a></div>\n</section>\n', DOWNLOADS + '</div>\n</section>\n' + INSTALL),
+    ('then export in up to 4K.</p>', 'then export in up to 4K.</p>\n  <img id="real" src="editor.png" width="1440" height="860" loading="lazy" alt="The Scrublane editor, with clips on the left, the video in the middle and the timeline below">'),
     ('Scrublane runs right here.', 'Scrublane runs on your own computer or phone.'),
     ('\n</style>', STYLE), ('</script>\n</body>', DEVICE))
 about = change(read('about.html'), ('<a href="projects.html">Your projects</a>', '<a href="index.html">Home</a>'),
-    ('<h2>Names of others</h2>', f'<h2>Contact</h2>\n<p>Questions, a problem, or something here that belongs to you? <a href="https://github.com/{REPO}/issues">Write it on GitHub</a>. Everyone can read what you write there, so leave out private details.</p>\n\n<h2>Names of others</h2>'), ('\n</style>', '\nmain a{color:var(--cream);text-underline-offset:3px}\n</style>'))
+    ('<h2>Names of others</h2>', f'<h2>Contact</h2>\n<p>Questions, a problem, or something here that belongs to you? <a href="https://github.com/{REPO}/issues">Write it on GitHub</a>. Everyone can read what you write there, so leave out private details.</p>\n\n<h2>Names of others</h2>'), ('\n</style>', '\nmain a{color:var(--words);text-underline-offset:3px}\n</style>'))
 for name, page in (('index', home), ('about', about)):
     if 'projects.html' in page: sys.exit(f'{name} still opens the editor')
     write(name + '.html', page)

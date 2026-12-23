@@ -6,25 +6,33 @@
 <title>Your projects in Scrublane</title>
 <link rel="icon" href="data:,">
 <script>try{localStorage.setItem('chop.opened','1')}catch(e){} // from now on home.html comes straight here</script>
+<script>/* dark or light: what was picked under View, or else what the device uses */
+{const M=matchMedia('(prefers-color-scheme:dark)');window.paintTheme=()=>{let t='';try{t=localStorage.getItem('chop.theme')||''}catch(e){}const d=t?t==='dark':M.matches;document.documentElement.dataset.theme=d?'dark':'light';const A=window.ScrublanePhone;if(A&&A.look)A.look(true)};paintTheme();M.addEventListener('change',paintTheme);addEventListener('storage',paintTheme);addEventListener('pageshow',paintTheme)}</script>
 <style>
 :root{
   --ink:#0c1529; --navy:#14213D; --navy2:#1f2e50; --cream:#F4EDE0; --coral:#FF6B5B; --coral2:#ff8577; --dim:#b3bccd;
   --card:#1b2948; --lift:#22325a; --line:#f4ede01a;
   --font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
   --pad:clamp(20px,5vw,84px);
+  --page:#14213D; --words:#F4EDE0; --deep:#2e4170; --box:#1b2948; --press:#f4ede014; --edge:#f4ede033; color-scheme:dark;
 }
+[data-theme=light]{--page:#F4EDE0; --words:#14213D; --dim:#4a566f; --card:#fbf7ee; --lift:#fffdf8; --line:#14213d1f; --deep:#e8dfcd; --box:#F4EDE0; --press:#14213d14; --edge:#14213d33; color-scheme:light}
+/* the top keeps its night sky in both */
+[data-theme=light] #top{--dim:#b3bccd; --card:#1b2948; --lift:#22325a; --line:#f4ede01a; color:var(--cream)}[data-theme=light] #light{inset:0;-webkit-mask:none;mask:none}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:var(--navy)}
-body{min-height:100vh;display:flex;flex-direction:column;background:var(--navy);color:var(--cream);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{background:var(--page)}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--page);color:var(--words);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2{font-weight:400;letter-spacing:-.03em;line-height:1}
 button,input{font:inherit;color:inherit}
 button,.new{border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-weight:500;line-height:20px;cursor:pointer;background:var(--card);transition:background .16s,transform .16s,color .16s}
 button:hover{background:var(--lift)}
 button:active,.new:active{transform:scale(.97)}
+nav select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;background:none;border:0;border-radius:8px;padding:8px 28px 8px 12px;line-height:20px;cursor:pointer;field-sizing:content;transition:background .16s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23b3bccd' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l4 4 4-4'/%3E%3C/svg%3E") right 10px center no-repeat}nav select:hover{background-color:var(--lift)}nav select option{color:#14213D;background:#F4EDE0}
+
 .new{display:inline-block;border:0;background:var(--coral);color:var(--navy);text-decoration:none;padding:12px 20px}
 .new:hover{background:var(--coral2)}
-:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+:focus-visible{outline:2px solid var(--words);outline-offset:3px}#top :focus-visible{outline-color:var(--cream)}
 
 #top{position:relative;height:272px;flex:none}
 #light{position:absolute;inset:0 0 -64px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,#0000);mask-image:linear-gradient(#000 45%,#0000)}
@@ -46,56 +54,55 @@ h1{font-size:clamp(40px,4.5vw,64px);margin-left:-.05em}
 
 main{position:relative;flex:1;padding:32px var(--pad) 64px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px;padding:0;list-style:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:background .16s,border-color .16s,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
-.card:hover{background:var(--lift);transform:translateY(-3px);box-shadow:0 12px 28px #0c152980}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:background .16s,border-color .16s}
+.card:hover{background:var(--lift);border-color:var(--edge)}
 .card:has(.go:active){transform:translateY(-1px)}
-.card .go{display:block;color:inherit;text-decoration:none;outline-offset:-4px;border-radius:16px}
-.card .win{display:block;overflow:hidden;margin:8px 8px 0;border-radius:8px}
-.card .pic{transition:transform .4s cubic-bezier(.2,.8,.2,1);display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--navy2)}
-.card:hover .pic{transform:scale(1.03)}
+.card .go{display:block;color:inherit;text-decoration:none;outline-offset:-4px;border-radius:8px}
+.card .win{display:block;overflow:hidden;margin:8px 8px 0;border-radius:4px}
+.card .pic{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--navy2)}
 .card .txt{display:block;padding:12px 16px 0}
 .card .name{display:block;font-size:20px;line-height:28px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .meta{display:block;color:var(--dim);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
-.card input{display:block;width:calc(100% - 16px);margin:8px 8px 0;padding:4px 8px;border:0;border-radius:8px;background:var(--cream);color:var(--navy);font-size:20px;line-height:28px;letter-spacing:-.01em}
+.card input{display:block;width:calc(100% - 16px);margin:8px 8px 0;padding:4px 8px;border:0;border-radius:8px;background:var(--words);color:var(--page);font-size:20px;line-height:28px;letter-spacing:-.01em}
 .acts{display:flex;flex-wrap:wrap;gap:0;margin:12px 16px 0;padding:8px 0;border-top:1px solid var(--line)}
 .acts button{background:none;border:0;color:var(--dim);font-size:14px;padding:4px 6px}
 .acts button:first-child{margin-left:-6px}
-.acts button:hover{background:#2e4170;color:var(--cream)}
+.acts button:hover{background:var(--deep);color:var(--words)}
 #space{color:var(--dim);font-size:14px;margin-top:24px}
 #none{max-width:30em}
 #none h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:12px}
 #none p{color:var(--dim)}
 .two{display:flex;flex-wrap:wrap;gap:8px}
 .two button{padding:12px 20px;background:#0c1529d9}.two button:hover{background:var(--lift)}
-button:disabled{color:#97a1b7;cursor:default}
-footer{position:relative;padding:0 var(--pad) 32px;font-size:14px}footer a{color:var(--dim);text-underline-offset:3px}footer a:hover{color:var(--cream)}
+button:disabled{color:var(--dim);cursor:default}
+footer{position:relative;padding:0 var(--pad) 32px;font-size:14px}footer a{color:var(--dim);text-underline-offset:3px}footer a:hover{color:var(--words)}
 @keyframes appear{from{opacity:0}}
 body.over::after{animation:appear .14s ease-out;content:"Drop to open";position:fixed;inset:16px;z-index:8;display:grid;place-items:center;font-size:40px;letter-spacing:-.02em;background:#14213df2;border:1px solid var(--cream);border-radius:12px;pointer-events:none}
 .empty #top{height:max(320px,44vh)}
 .empty #head{padding-top:clamp(40px,8vh,80px)}
-#note{position:fixed;inset:auto auto 32px 50%;margin:0;border:0;overflow:visible;background:var(--cream);color:var(--navy);padding:12px 16px;border-radius:12px;width:max-content;max-width:calc(100vw - 40px);box-shadow:0 8px 30px #0c152966}
+#note{position:fixed;inset:auto auto 32px 50%;margin:0;border:0;overflow:visible;background:var(--words);color:var(--page);padding:12px 16px;border-radius:12px;width:max-content;max-width:calc(100vw - 40px);box-shadow:0 8px 30px #0c152966}
 #note{opacity:0;transform:translate(-50%,10px);transition:opacity .16s,transform .22s cubic-bezier(.2,.8,.2,1),display .22s allow-discrete,overlay .22s allow-discrete}
 #note:popover-open{opacity:1;transform:translate(-50%,0)}@starting-style{#note:popover-open{opacity:0;transform:translate(-50%,10px)}}
 dialog{position:fixed;inset:0;height:fit-content;opacity:0;transform:translateY(10px) scale(.98);pointer-events:none;transition:opacity .16s,transform .22s cubic-bezier(.2,.8,.2,1),display .22s allow-discrete,overlay .22s allow-discrete}
 dialog::backdrop{background:#0c152900;transition:background .22s,display .22s allow-discrete,overlay .22s allow-discrete}
 dialog[open]{opacity:1;transform:none;pointer-events:auto}dialog[open]::backdrop{background:#0c1529cc}
 @starting-style{dialog[open]{opacity:0;transform:translateY(10px) scale(.98)}dialog[open]::backdrop{background:#0c152900}}
-dialog{margin:auto;border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32px));background:var(--cream);color:var(--navy)}
+dialog{margin:auto;border:0;border-radius:12px;padding:24px;width:min(420px,calc(100vw - 32px));background:var(--box);color:var(--words);box-shadow:0 0 0 1px var(--line)}
 dialog h2{font-size:28px;line-height:1.15;margin-bottom:8px;overflow-wrap:anywhere}
 dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
-dialog button{border-color:#14213d33;background:none}
-dialog button:hover{background:#14213d14}
-dialog :focus-visible{outline-color:var(--navy)}
-#yes{background:var(--navy);color:var(--cream);border-color:var(--navy)}
-#yes:hover{background:#2c3e66}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}.card:hover,.card:hover .pic{transform:none}}
+dialog button{border-color:var(--edge);background:none}
+dialog button:hover{background:var(--press)}
+#yes{background:var(--words);color:var(--page);border-color:var(--words)}
+#yes:hover{background:var(--words);opacity:.88}
+@media(max-width:600px){nav .side{gap:0}nav label{padding:8px 6px;gap:6px;font-size:14px}nav select{padding:8px 22px 8px 8px;background-position:right 6px center;font-size:14px}nav .side a{padding:8px 6px;font-size:14px;white-space:nowrap}nav .side a{margin-right:-6px}.lg{display:none}}@media(min-width:601px){.sm{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}::view-transition-group(root){animation-duration:.2s}
 </style>
 </head>
 <body class="empty">
 <header id="top">
   <div id="light" aria-hidden="true"></div>
-  <nav><span class="mark">Scrublane</span><div class="side"><label><input type="checkbox" id="chimes"> Click sounds</label><a href="home.html?intro">Watch intro</a></div></nav>
+  <nav><span class="mark">Scrublane</span><div class="side"><select id="theme" aria-label="Dark or light"><option value="">Theme: auto</option><option value="light">Theme: light</option><option value="dark">Theme: dark</option></select><label><input type="checkbox" id="chimes"><span class="lg">Click sounds</span><span class="sm">Sounds</span></label><a href="home.html?intro">Watch intro</a></div></nav>
   <div id="head"><h1>Your projects</h1><div class="two"><a class="new" href="index.html">New project</a><button id="openFile" title="A project saved as a file, here or on another computer">Open project file</button></div><input type="file" id="file" accept=".scrublane" multiple hidden></div>
 </header>
 <main>
@@ -108,6 +115,7 @@ dialog :focus-visible{outline-color:var(--navy)}
 <dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText">You can't undo this.</p><div class="row"><button id="no">Keep it</button><button id="yes">Delete project</button></div></dialog>
 
 <script>
+{const t=document.getElementById('theme');try{t.value=localStorage.getItem('chop.theme')||''}catch(e){}t.onchange=()=>{try{t.value?localStorage.setItem('chop.theme',t.value):localStorage.removeItem('chop.theme')}catch(e){}if(t.value)document.documentElement.dataset.theme=t.value;paintTheme()}}
 const HERE=matchMedia('(pointer:coarse)').matches?/iPad|Tablet/.test(navigator.userAgent)?'tablet':'phone':'computer';window.phoneBack=()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}return false};window.phoneSaid=t=>note(t,7000);
 'use strict';
 const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};

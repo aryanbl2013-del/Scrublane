@@ -19,6 +19,7 @@ Everything runs on your own computer or phone. There is no account, and nothing 
 - Steadies shaky clips, removes green screens, and lines up several cameras by their sound.
 - Exports MP4 from 720p to 4K.
 - Shows which parts of a vertical video phone apps cover with buttons.
+- Has a dark and a light mode, and a layout you can change: resize, hide or swap the panels and pick which buttons you see.
 - Works with touch on phones and tablets.
 - Saves a project as one file, to open on another device.
 

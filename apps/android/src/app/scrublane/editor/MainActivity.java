@@ -104,7 +104,6 @@ public class MainActivity extends Activity {
       return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", RULES, new ByteArrayInputStream(new byte[0]));
     }
     @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest q) { return !HOST.equals(q.getUrl().getHost()); } // the app never leaves its own pages
-    @Override public void onPageCommitVisible(WebView v, String url) { bars(url != null && url.startsWith(HOME + "home.html")); }
     @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { // out of memory: start the page again; the project was saved along the way
       String was = v.getUrl();
       if (picking != null) { picking.onReceiveValue(null); picking = null; }
@@ -117,7 +116,9 @@ public class MainActivity extends Activity {
     }
   }
 
-  private void bars(boolean dark) {
+  /* the page says if it is dark, so the bars of the phone match it */
+  void bars(boolean dark) {
+    if (root == null || web == null) return;
     root.setBackgroundColor(dark ? NAVY : CREAM);
     web.setBackgroundColor(dark ? NAVY : CREAM);
     if (Build.VERSION.SDK_INT >= 30) {
