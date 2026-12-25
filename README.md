@@ -44,6 +44,8 @@ Everything runs on your own computer or phone. There is no account, and nothing 
 
 ## How it is made
 
+Scrublane is a project by Str8yGemini, built with help from [Claude](https://claude.com), Anthropic's AI assistant.
+
 Each page is one HTML file with its own CSS and JavaScript, except the editor, whose code is in `js/`. There are no libraries, except the optional speech recognition, and no build step. Video is decoded and encoded with the browser's WebCodecs, and beat finding, stabilizing, camera matching and the MP4 writer are written from scratch.
 
 | File | What it is |
@@ -86,4 +88,4 @@ Scrublane used to be called Chop. Some hidden names still use it, so that older 
 
 ## License
 
-Made by Str8yGemini. Scrublane is free to use, change and share under the [MIT license](LICENSE).
+Made by Str8yGemini with a little help from Claude. Scrublane is free to use, change and share under the [MIT license](LICENSE).
