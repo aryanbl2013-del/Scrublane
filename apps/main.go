@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-//go:embed web/*.html web/hear.js
+//go:embed web/*.html web/hear.js web/js/*.js
 var web embed.FS
 
 // The browser files projects under this address, so it must never change.

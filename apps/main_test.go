@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -38,6 +39,24 @@ func TestPages(t *testing.T) {
 	for _, p := range []string{"/nope", "/../main.go", "/web", "/main.go", "/sub/index.html"} {
 		if w := ask(&app{}, "GET", p, nil); w.Code != 404 {
 			t.Error(p, w.Code)
+		}
+	}
+}
+
+// every script the editor asks for is inside the app
+func TestScripts(t *testing.T) {
+	page, err := os.ReadFile("web/index.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := regexp.MustCompile(`<script src="(js/[a-z]+\.js)">`).FindAllStringSubmatch(string(page), -1)
+	if len(found) == 0 {
+		t.Fatal("the editor names no scripts")
+	}
+	for _, f := range found {
+		w := ask(&app{}, "GET", "/"+f[1], nil)
+		if w.Code != 200 || !strings.HasPrefix(w.Header().Get("Content-Type"), "text/javascript") {
+			t.Error(f[1], w.Code, w.Header().Get("Content-Type"))
 		}
 	}
 }

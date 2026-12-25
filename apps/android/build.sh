@@ -8,8 +8,9 @@ SDK="${ANDROID_HOME:?Set ANDROID_HOME to the folder of the Android SDK}"; [ -z "
 KEYS="${SCRUBLANE_KEYS:-$HOME/Scrublane signing key}"; PAGES="${PAGES:-../..}"; OUT="${OUT:-$HERE/../Scrublane.apk}"
 T="$(ls -d "$SDK"/build-tools/* | tail -1)"; JAR="$(ls -d "$SDK"/platforms/android-*/android.jar | tail -1)"
 W="$(mktemp -d "${TMPDIR:-/tmp}/scrublane-apk.XXXXXX")"; trap 'rm -rf "$W"' EXIT
+for p in index projects about; do grep -qF "Version $(cat ../version.txt)" "$PAGES/$p.html" || { echo "$p.html does not say Version $(cat ../version.txt)"; exit 1; }; done
 mkdir -p "$W/assets" "$W/src" "$W/classes" "$W/dex"
-for p in index home projects about; do cp "$PAGES/$p.html" "$W/assets/"; done; cp "$PAGES/hear.js" "$W/assets/"
+for p in index home projects about; do cp "$PAGES/$p.html" "$W/assets/"; done; cp "$PAGES/hear.js" "$W/assets/"; cp -R "$PAGES/js" "$W/assets/"
 cp -R src/. "$W/src/"
 # the page rules come from the computer version, so there is one place to change them
 python3 -I - "$W/src/app/scrublane/editor/MainActivity.java" ../main.go <<'P'

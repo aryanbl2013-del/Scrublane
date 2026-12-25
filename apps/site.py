@@ -34,7 +34,7 @@ INSTALL = f'''<section id="install">
     <div data-for="windows"><h3>Windows</h3><ol><li>Open Scrublane.exe. There is nothing to install.</li><li>If a blue window appears, press More info.</li><li>Press Run anyway.</li></ol><p>Uses Microsoft Edge, which Windows already has.</p></div>
     <div data-for="android"><h3>Android</h3><ol><li>Open the APK from your downloads.</li><li>Allow your browser to install apps when Android asks.</li><li>Go back and press Install.</li></ol><p>The app can't use the internet at all.</p></div>
   </div>
-  <p class="lead">Every download has the whole editor in it, with a page that keeps all your projects. You can read <a href="https://github.com/{REPO}">all the code on GitHub</a>.</p>
+  <p class="lead">Every download has the whole editor in it, with a page that keeps all your projects. You can read <a href="https://github.com/{REPO}">all the code on GitHub</a>. Found a problem? <a href="https://github.com/aryanbl2013-del/Scrublane/issues/new" target="_blank" rel="noopener">Send feedback</a>.</p>
 </section>
 '''
 
@@ -74,8 +74,7 @@ home = change(home,
     ('then export in up to 4K.</p>', 'then export in up to 4K.</p>\n  <img id="real" src="editor.png" width="1440" height="860" loading="lazy" alt="The Scrublane editor, with clips on the left, the video in the middle and the timeline below">'),
     ('Scrublane runs right here.', 'Scrublane runs on your own computer or phone.'),
     ('\n</style>', STYLE), ('</script>\n</body>', DEVICE))
-about = change(read('about.html'), ('<a href="projects.html">Your projects</a>', '<a href="index.html">Home</a>'),
-    ('<h2>Names of others</h2>', f'<h2>Contact</h2>\n<p>Questions, a problem, or something here that belongs to you? <a href="https://github.com/{REPO}/issues">Write it on GitHub</a>. Everyone can read what you write there, so leave out private details.</p>\n\n<h2>Names of others</h2>'), ('\n</style>', '\nmain a{color:var(--words);text-underline-offset:3px}\n</style>'))
+about = change(read('about.html'), ('<a href="projects.html">Your projects</a>', '<a href="index.html">Home</a>'))
 for name, page in (('index', home), ('about', about)):
     if 'projects.html' in page: sys.exit(f'{name} still opens the editor')
     write(name + '.html', page)

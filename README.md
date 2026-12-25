@@ -34,6 +34,8 @@ Everything runs on your own computer or phone. There is no account, and nothing 
 
 **The easy way:** download the app for Mac, Windows or Android from the [releases page](../../releases/latest). The Mac and Windows apps need Google Chrome or Microsoft Edge.
 
+**Found a problem?** [Send feedback](https://github.com/aryanbl2013-del/Scrublane/issues/new). It needs a free GitHub account, and everyone can read what you write.
+
 **From the source:** download this repository and open `home.html` in Chrome or Edge.
 
 **Building the apps yourself:** see below. The Mac and Windows apps are not signed yet, so both systems warn you before opening them on another computer.
@@ -42,11 +44,11 @@ Everything runs on your own computer or phone. There is no account, and nothing 
 
 ## How it is made
 
-Each page is one HTML file with its own CSS and JavaScript. There are no libraries, except the optional speech recognition, and no build step. Video is decoded and encoded with the browser's WebCodecs, and beat finding, stabilizing, camera matching and the MP4 writer are written from scratch.
+Each page is one HTML file with its own CSS and JavaScript, except the editor, whose code is in `js/`. There are no libraries, except the optional speech recognition, and no build step. Video is decoded and encoded with the browser's WebCodecs, and beat finding, stabilizing, camera matching and the MP4 writer are written from scratch.
 
 | File | What it is |
 |---|---|
-| `index.html` | The editor |
+| `index.html`, `js/` | The editor: the page and its look, and its code in one file per part |
 | `projects.html` | The page with your projects |
 | `home.html` | The intro |
 | `about.html` | Terms, privacy and licenses |
@@ -54,6 +56,12 @@ Each page is one HTML file with its own CSS and JavaScript. There are no librari
 | `apps/` | A small Go program that shows the pages in a window of their own, and a Swift helper for captions |
 | `apps/android/` | A small Java app that shows the same pages on Android, saves videos to the gallery and shares them |
 | `docs/` | The website, made from `home.html` and `about.html` by `apps/site.py` |
+
+To test the editor (Node 22 or newer and Google Chrome):
+
+```bash
+node apps/test/run.mjs
+```
 
 To build the Mac and Windows apps on a Mac with Go 1.27 and Xcode:
 
@@ -78,4 +86,4 @@ Scrublane used to be called Chop. Some hidden names still use it, so that older 
 
 ## License
 
-Made by Aryan Barooah-Lodding. Scrublane is free to use, change and share under the [MIT license](LICENSE).
+Made by Str8yGemini. Scrublane is free to use, change and share under the [MIT license](LICENSE).

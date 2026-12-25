@@ -75,7 +75,7 @@ main{position:relative;flex:1;padding:32px var(--pad) 64px}
 .two{display:flex;flex-wrap:wrap;gap:8px}
 .two button{padding:12px 20px;background:#0c1529d9}.two button:hover{background:var(--lift)}
 button:disabled{color:var(--dim);cursor:default}
-footer{position:relative;padding:0 var(--pad) 32px;font-size:14px}footer a{color:var(--dim);text-underline-offset:3px}footer a:hover{color:var(--words)}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--dim);position:relative;padding:0 var(--pad) 32px;font-size:14px}footer a{color:var(--dim);text-underline-offset:3px}footer a:hover{color:var(--words)}
 @keyframes appear{from{opacity:0}}
 body.over::after{animation:appear .14s ease-out;content:"Drop to open";position:fixed;inset:16px;z-index:8;display:grid;place-items:center;font-size:40px;letter-spacing:-.02em;background:#14213df2;border:1px solid var(--cream);border-radius:12px;pointer-events:none}
 .empty #top{height:max(320px,44vh)}
@@ -110,7 +110,7 @@ dialog button:hover{background:var(--press)}
   <p id="space" hidden></p>
   <div id="none" hidden><h2 id="noneTitle">No projects yet</h2><p id="noneText">Start one, and Scrublane saves it here while you work.</p></div>
 </main>
-<footer><a href="about.html">Terms, privacy and licenses</a></footer>
+<footer><span>Version 1.5.1</span><a href="https://github.com/aryanbl2013-del/Scrublane/issues/new" target="_blank" rel="noopener">Send feedback</a><a href="https://github.com/aryanbl2013-del/Scrublane/releases/latest" target="_blank" rel="noopener">Get the newest version</a><a href="about.html">Terms, privacy and licenses</a></footer>
 <div id="note" role="status" popover="manual"></div>
 <dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText">You can't undo this.</p><div class="row"><button id="no">Keep it</button><button id="yes">Delete project</button></div></dialog>
 

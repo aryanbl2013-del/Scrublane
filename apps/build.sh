@@ -7,9 +7,10 @@ cd "$(dirname "$0")"; HERE="$PWD"
 GO="${GO:-$(command -v go)}"
 W="$(mktemp -d "${TMPDIR:-/tmp}/chop-build.XXXXXX")"
 trap 'chmod -R u+w "$W"; rm -rf "$W"' EXIT
-mkdir -p "$W/src/web" "$W/win" "$W/Scrublane.iconset" "$W/Scrublane.app/Contents/MacOS" "$W/Scrublane.app/Contents/Resources"
+mkdir -p "$W/src/web/js" "$W/win" "$W/Scrublane.iconset" "$W/Scrublane.app/Contents/MacOS" "$W/Scrublane.app/Contents/Resources"
 VERSION="$(cat version.txt)"; [ -n "$VERSION" ]
-cp go.mod ./*.go "$W/src/"; cp ../index.html ../home.html ../projects.html ../about.html ../hear.js "$W/src/web/"
+for p in index projects about; do grep -qF "Version $VERSION" "../$p.html" || { echo "$p.html does not say Version $VERSION"; exit 1; }; done
+cp go.mod ./*.go "$W/src/"; cp ../index.html ../home.html ../projects.html ../about.html ../hear.js "$W/src/web/"; cp ../js/*.js "$W/src/web/js/"
 
 # icons: the Mac one has a margin around the tile, the Windows one fills the square
 for n in 16 32 128 256 512; do
