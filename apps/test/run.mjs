@@ -48,7 +48,11 @@ async function connect() {
   await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
   ws.onmessage = ({ data }) => {
     const m = JSON.parse(data);
-    if (m.id) return waiting.get(m.id)?.(m);
+    if (m.id) {
+      const done = waiting.get(m.id);
+      if (typeof done === 'function') done(m);
+      return;
+    }
     if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map(a => a.value ?? a.description).join(' '));
     if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: true });
